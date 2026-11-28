@@ -100,5 +100,5 @@
 
   programs.steam.enable = true;
 
-  system.stateVersion = "26.11";
+  system.stateVersion = "27.05";
 }

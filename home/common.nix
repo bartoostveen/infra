@@ -28,7 +28,7 @@ in
     nixpkgs.config.allowUnfree = true;
 
     home = {
-      stateVersion = "26.05";
+      stateVersion = "27.05";
 
       sessionVariables = {
         EDITOR = "nano";
