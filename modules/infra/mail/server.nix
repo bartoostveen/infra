@@ -43,6 +43,10 @@ in
 
     useUTF8FolderNames = mkForce true;
 
+    # TODO: remove this once such a commit gets made:
+    # https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/commit/da16ebd4b5f8c2867f0a5220780f87d94d979626
+    assertions.nixpkgsRelease = mkForce false;
+
     stateVersion = mkDefault 5; # Only change this line after performing state migrations!
   };
 
