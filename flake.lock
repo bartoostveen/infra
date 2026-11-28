@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795737530,
-        "narHash": "sha256-6+X+MMaXw1Z+gI5qXBGfV6MW7C/fPtUoMlp+el7aSzA=",
+        "lastModified": 1795894609,
+        "narHash": "sha256-SMEgBxr+/tFuOHtnIKTytLmUG798yzVK9i2HhsTDwko=",
         "ref": "refs/heads/master",
-        "rev": "daca706f8a0904b3aae294c2e5e8bfb8c1ed9c6c",
-        "revCount": 435,
+        "rev": "439cffbe5ee551f6c866806c7c2f997c87744aee",
+        "revCount": 437,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/nix-packages.git"
       },
@@ -339,11 +339,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795748630,
-        "narHash": "sha256-J1iQ1QMnkFwZFXnlPt2t3Qx7TsGjw08/0L3QMqNt+Wg=",
+        "lastModified": 1795827905,
+        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "54f903fdaaf5d5720ed36706fe75332af69eb793",
+        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
         "type": "github"
       },
       "original": {
@@ -518,11 +518,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795689922,
-        "narHash": "sha256-8mDUa5Jc50oFfZ2BLmgDtqXsCP+pPyZqCoDRm7Gdbfw=",
+        "lastModified": 1795860631,
+        "narHash": "sha256-Kgdi2mx1KHKgZDaLT978TR6VIhYOxPzfsMFk0cg1Fog=",
         "owner": "numtide",
         "repo": "nix-auth",
-        "rev": "3dd7988ae9ca4e85c7937cd5f963dbcc45746e2a",
+        "rev": "3941735859d6d5c39df0883b2ae28d2d62a7f306",
         "type": "github"
       },
       "original": {
@@ -619,11 +619,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795449756,
-        "narHash": "sha256-MkNs+vYB5gpIUl7Dyrb3zUvJYS4yqUFbNuWAOoWFyHk=",
+        "lastModified": 1795894321,
+        "narHash": "sha256-h7PXdHDbuYVky4+ZIVO0Bi59o0ebgUgLMJtqbOxod8Y=",
         "ref": "ldap/email",
-        "rev": "df7cb80b2c6dbac3519b66c5821a9f539b0940ff",
-        "revCount": 1100,
+        "rev": "e85e376af5b549040a1a115eb9c34b6b98c7db6b",
+        "revCount": 1109,
         "type": "git",
         "url": "https://git.bartoostveen.nl/mirror/nixos-mailserver.git"
       },
@@ -635,11 +635,11 @@
     },
     "nixos-small": {
       "locked": {
-        "lastModified": 1795772528,
-        "narHash": "sha256-d0N1WvnGFNxDKfdB1J1iqm/Y41qDWqw6DkIH7rwdyNM=",
+        "lastModified": 1795868413,
+        "narHash": "sha256-HHSq+Q9cN3lnqXlmYCehOk+OKvvo7j3qyYBsw/d1iv8=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "7387b85bd88ea125935fc231d98dbeec84ca33da",
+        "rev": "eb477848b18c1376153a351fb087dd886213b889",
         "type": "github"
       },
       "original": {
@@ -680,11 +680,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
         "type": "github"
       },
       "original": {
@@ -991,11 +991,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795615686,
-        "narHash": "sha256-/C0FK2Fwq0aWE/GADYyYbAIdQeGfYBbWMin3tfks1NA=",
+        "lastModified": 1795894162,
+        "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "b7b56d3c8833016c650ca542b1230e6130299741",
+        "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
         "type": "github"
       },
       "original": {
