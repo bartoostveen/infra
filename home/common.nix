@@ -8,21 +8,29 @@
 
 let
   cfg = config.common;
-  inherit (builtins) fromJSON readFile;
+
+  inherit (builtins)
+    # keep-sorted start
+    fromJSON
+    readFile
+    # keep-sorted end
+    ;
+
+  inherit (lib)
+    # keep-sorted start
+    mkDefault
+    mkEnableOption
+    mkIf
+    optionals
+    # keep-sorted end
+    ;
 in
 {
   imports = [
     inputs.sops-nix.homeManagerModules.sops
   ];
 
-  options.common = {
-    gui = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      example = true;
-      description = "Whether to add gui packages";
-    };
-  };
+  options.common.gui = mkEnableOption "GUI packages";
 
   config = {
     nixpkgs.config.allowUnfree = true;
@@ -41,60 +49,58 @@ in
         cat = "bat";
       };
 
-      packages =
-        with pkgs;
-        [
-          # keep-sorted start
-          bat
-          btop
-          curl
-          dust
-          ffmpeg
-          forgejo-cli
-          gh
-          glab
-          gopass
-          htop
-          incus
-          invoice
-          jq
-          meteor-git
-          nano
-          nix-init
-          nurl
-          resolvematrix
-          ripgrep
-          tomlq
-          unzip
-          wget
-          zip
-          # keep-sorted end
-        ]
-        ++ lib.optionals cfg.gui [
-          # keep-sorted start
-          discord
-          kdePackages.kate
-          kdePackages.krdc
-          kdePackages.krfb
-          libreoffice
-          local.sable-next-desktop
-          localsend
-          mpv
-          nerd-fonts.jetbrains-mono
-          nextcloud-client
-          pavucontrol
-          pdfarranger
-          pwvucontrol
-          signal-desktop
-          teams-for-linux
-          telegram-desktop
-          vlc
-          wl-clipboard
-          # keep-sorted end
-        ];
+      packages = [
+        # keep-sorted start
+        pkgs.bat
+        pkgs.btop
+        pkgs.curl
+        pkgs.dust
+        pkgs.ffmpeg
+        pkgs.forgejo-cli
+        pkgs.gh
+        pkgs.glab
+        pkgs.gopass
+        pkgs.htop
+        pkgs.incus
+        pkgs.invoice
+        pkgs.jq
+        pkgs.meteor-git
+        pkgs.nano
+        pkgs.nix-init
+        pkgs.nurl
+        pkgs.resolvematrix
+        pkgs.ripgrep
+        pkgs.tomlq
+        pkgs.unzip
+        pkgs.wget
+        pkgs.zip
+        # keep-sorted end
+      ]
+      ++ optionals cfg.gui [
+        # keep-sorted start
+        pkgs.discord
+        pkgs.kdePackages.kate
+        pkgs.kdePackages.krdc
+        pkgs.kdePackages.krfb
+        pkgs.libreoffice
+        pkgs.local.sable-next-desktop
+        pkgs.localsend
+        pkgs.mpv
+        pkgs.nerd-fonts.jetbrains-mono
+        pkgs.nextcloud-client
+        pkgs.pavucontrol
+        pkgs.pdfarranger
+        pkgs.pwvucontrol
+        pkgs.signal-desktop
+        pkgs.teams-for-linux
+        pkgs.telegram-desktop
+        pkgs.vlc
+        pkgs.wl-clipboard
+        # keep-sorted end
+      ];
     };
 
-    xdg.configFile."google-chrome/NativeMessagingHosts" = lib.mkIf cfg.gui {
+    xdg.configFile."google-chrome/NativeMessagingHosts" = mkIf cfg.gui {
       source = "${pkgs.kdePackages.plasma-browser-integration}/etc/chromium/native-messaging-hosts";
       recursive = true;
     };
@@ -115,38 +121,38 @@ in
     programs.home-manager.enable = true;
 
     programs.oh-my-posh = {
-      enable = lib.mkDefault true;
+      enable = mkDefault true;
       enableBashIntegration = true;
       settings = fromJSON (readFile ./oh-my-posh.json);
     };
 
     programs.direnv = {
-      enable = lib.mkDefault true;
+      enable = mkDefault true;
       enableBashIntegration = true;
       nix-direnv.enable = true;
       config.hide_env_diff = true;
     };
 
     services.nextcloud-client = {
-      enable = lib.mkDefault cfg.gui;
-      startInBackground = lib.mkDefault true;
+      enable = mkDefault cfg.gui;
+      startInBackground = mkDefault true;
     };
 
     programs.thunderbird = {
-      enable = lib.mkDefault cfg.gui;
+      enable = mkDefault cfg.gui;
       settings."mail.openpgp.allow_external_gnupg" = true;
     };
 
-    programs.google-chrome.enable = lib.mkDefault cfg.gui;
-    programs.vscode.enable = lib.mkDefault cfg.gui;
+    programs.google-chrome.enable = mkDefault cfg.gui;
+    programs.vscode.enable = mkDefault cfg.gui;
 
     programs.yt-dlp = {
-      enable = lib.mkDefault true;
+      enable = mkDefault true;
       settings.sponsorblock-mark = "all,-preview";
     };
 
     programs.bash = {
-      enable = lib.mkDefault true;
+      enable = mkDefault true;
       enableCompletion = true;
       historyControl = [ "erasedups" ];
       sessionVariables.PROMPT_COMMAND = "history -a; history -n";
