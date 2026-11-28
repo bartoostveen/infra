@@ -29,9 +29,8 @@
 
   hardware.sane = {
     enable = true;
-    extraBackends = with pkgs; [
-      sane-airscan
-      ipp-usb
+    extraBackends = [
+      pkgs.sane-airscan
     ];
   };
 
