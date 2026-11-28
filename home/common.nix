@@ -28,7 +28,9 @@ in
     nixpkgs.config.allowUnfree = true;
 
     home = {
+      # TODO: upgrade to 27.05
       stateVersion = "26.11";
+      enableNixpkgsReleaseCheck = false;
 
       sessionVariables = {
         EDITOR = "nano";
