@@ -55,13 +55,8 @@ in
 
       nixpkgsPatches = with patchFetchers; [
         (nixpkgsPr 576589 "sha256-QQhY0YEqbix/6mSyNPrOuJI/vvm3T6W9NykrDbO64p4=")
-        (nixpkgsPr 582217 "sha256-4uKbdw9vC0qeAJh4PS33JUdf6WxDkOkCmA6AqsEF47A=")
-        (nixpkgsPr 589890 "sha256-lfusFpFQTw1DEYRJ4MOLJu0HTPaRJtQDWP3OUsUTO4o=")
-        (nixpkgsPr 592164 "sha256-LiQdNql6NuovSVaE7s+IOeGhT14K5pdRDsFpIclMlpo=")
-        (nixpkgsPr 591118 "sha256-XVL1fxmirZ8NhGYqnajTNIb4y1Nn9srokEkopcmE+6k=")
         (nixpkgsPr 593788 "sha256-iTeDhVc2HVHpaRxciH/q3RJINtYZ3Acz85NqR5BKt5Y=")
         ./revert-direnv-bump.patch
-        ./revert-mtce-smtp-patch.patch
       ];
 
       patchedNixpkgs = patchInput smallPkgs nixpkgsPatches inputs.nixpkgs;
