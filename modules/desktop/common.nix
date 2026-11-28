@@ -37,18 +37,15 @@ in
   environment.systemPackages = with pkgs; [
     # keep-sorted start
     age
-    attic-client
     copyparty
     curl
     deploy-rs
     file
     git
     man-pages
-    nil
     nix-auth
     nix-inspect
     nix-output-monitor
-    nix-update
     nixd
     nixfmt
     sops

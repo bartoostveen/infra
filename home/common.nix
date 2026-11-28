@@ -54,45 +54,35 @@ in
         pkgs.bat
         pkgs.btop
         pkgs.curl
-        pkgs.dust
         pkgs.ffmpeg
         pkgs.forgejo-cli
         pkgs.gh
-        pkgs.glab
         pkgs.gopass
         pkgs.htop
         pkgs.incus
         pkgs.invoice
         pkgs.jq
-        pkgs.meteor-git
         pkgs.nano
         pkgs.nix-init
+        pkgs.nix-update
         pkgs.nurl
         pkgs.resolvematrix
         pkgs.ripgrep
-        pkgs.tomlq
-        pkgs.unzip
         pkgs.wget
-        pkgs.zip
         # keep-sorted end
       ]
       ++ optionals cfg.gui [
         # keep-sorted start
-        pkgs.discord
         pkgs.kdePackages.kate
         pkgs.kdePackages.krdc
         pkgs.kdePackages.krfb
         pkgs.libreoffice
         pkgs.local.sable-next-desktop
-        pkgs.localsend
         pkgs.mpv
         pkgs.nerd-fonts.jetbrains-mono
-        pkgs.nextcloud-client
         pkgs.pavucontrol
         pkgs.pdfarranger
         pkgs.pwvucontrol
-        pkgs.signal-desktop
-        pkgs.teams-for-linux
         pkgs.telegram-desktop
         pkgs.vlc
         pkgs.wl-clipboard
@@ -118,7 +108,7 @@ in
 
     fonts.fontconfig.enable = true;
 
-    programs.home-manager.enable = true;
+    programs.home-manager.enable = mkDefault true;
 
     programs.oh-my-posh = {
       enable = mkDefault true;
@@ -131,11 +121,6 @@ in
       enableBashIntegration = true;
       nix-direnv.enable = true;
       config.hide_env_diff = true;
-    };
-
-    services.nextcloud-client = {
-      enable = mkDefault cfg.gui;
-      startInBackground = mkDefault true;
     };
 
     programs.thunderbird = {
