@@ -2,7 +2,6 @@
   config,
   inputs,
   lib,
-  pkgs,
   flakeRoot,
   ...
 }:
@@ -39,7 +38,6 @@ in
 
   services.git-pages = {
     enable = true;
-    package = pkgs.local.git-pages;
     settings = {
       server = {
         pages = "tcp/127.0.0.1:${toString port}";
