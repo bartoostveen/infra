@@ -87,8 +87,7 @@ in
               php85Packages
               php86
               php86Packages
-              # TOOD: add back
-              # nginxStable
+              nginxStable
               ;
 
             inherit (inputs'.nix-auth.packages) nix-auth;
