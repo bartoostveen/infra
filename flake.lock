@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795910901,
-        "narHash": "sha256-X/Dp66pCX3jHaSy0Q9jREnJOM0oL8Ran91+bnOLFCH4=",
+        "lastModified": 1795988491,
+        "narHash": "sha256-tWSUNmL9OIdnJx8FenEXz4FDJwdF1lO1lsjsVZYNCL4=",
         "ref": "refs/heads/master",
-        "rev": "cb1ee403c415afb64385cc0a503c7b01d9d09fb7",
-        "revCount": 441,
+        "rev": "2298b51c81145ff2a419136ec620159a69a161f2",
+        "revCount": 442,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/nix-packages.git"
       },
@@ -150,11 +150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795481920,
-        "narHash": "sha256-lyhyE184BmQ1VvTeTAa6BCbxH2/45YCaNUqGs6V1AjQ=",
+        "lastModified": 1795982659,
+        "narHash": "sha256-fiweQfHqwEaYXDzVtqWlgJr08HDGGCfXBIAYXijB4L8=",
         "owner": "9001",
         "repo": "copyparty",
-        "rev": "5a2d8e02137078eb97b0268c73ca8665307e1497",
+        "rev": "a0a2d5211d7196c5fdc485a58b3e4fb94aa0b177",
         "type": "github"
       },
       "original": {
@@ -680,11 +680,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
         "type": "github"
       },
       "original": {
