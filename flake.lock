@@ -664,16 +664,16 @@
     },
     "nixpkgs-continuwuity": {
       "locked": {
-        "lastModified": 1794689173,
-        "narHash": "sha256-PMqPQyNf0VIWH/jaurGejpqF0QB+434sYB+i8R7ObZ8=",
-        "owner": "bartoostveen",
+        "lastModified": 1796073081,
+        "narHash": "sha256-EuIT6m2ByHivKPtqQJoBsSgJhhVoCXKVto6Ald2LvgM=",
+        "owner": "thetayloredman",
         "repo": "nixpkgs",
-        "rev": "11a9e9faa4eb7dc54b3e3ee852c8d34e2a107975",
+        "rev": "e284928e1b5c14dd5979b6ea7a5394d2faddf853",
         "type": "github"
       },
       "original": {
-        "owner": "bartoostveen",
-        "ref": "matrix-continuwuity-26.11.0-unstable-2026-11-10",
+        "owner": "thetayloredman",
+        "ref": "continuwuity/26.11",
         "repo": "nixpkgs",
         "type": "github"
       }

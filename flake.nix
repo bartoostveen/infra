@@ -15,7 +15,7 @@
     nixos-small.url = "github:nixos/nixpkgs/nixos-unstable-small"; # Generally more up-to-date kernel
     # nixpkgs-continuwuity.follows = "nixos-small"; # .url = "github:bartoostveen/nixpkgs/matrix-continuwuity-26.9.-";
     # TODO: remove
-    nixpkgs-continuwuity.url = "github:bartoostveen/nixpkgs/matrix-continuwuity-26.11.0-unstable-2026-11-10";
+    nixpkgs-continuwuity.url = "github:thetayloredman/nixpkgs/continuwuity/26.11";
 
     ip-bans = {
       url = "git+ssh://forgejo@git.bartoostveen.nl/bart/ip-bans.git";
