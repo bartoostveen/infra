@@ -31,6 +31,7 @@ let
     "test.nix-vert.bartoostveen.nl"
     "nix-oci-lock.bartoostveen.nl"
     "test.nix-oci-lock.bartoostveen.nl"
+    "build-helm-chart.bartoostveen.nl"
   ];
 in
 {
