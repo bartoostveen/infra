@@ -662,22 +662,6 @@
         "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
       }
     },
-    "nixpkgs-continuwuity": {
-      "locked": {
-        "lastModified": 1796073081,
-        "narHash": "sha256-EuIT6m2ByHivKPtqQJoBsSgJhhVoCXKVto6Ald2LvgM=",
-        "owner": "thetayloredman",
-        "repo": "nixpkgs",
-        "rev": "e284928e1b5c14dd5979b6ea7a5394d2faddf853",
-        "type": "github"
-      },
-      "original": {
-        "owner": "thetayloredman",
-        "ref": "continuwuity/26.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796087880,
@@ -846,7 +830,9 @@
         "nixos-mailserver": "nixos-mailserver",
         "nixos-small": "nixos-small",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-continuwuity": "nixpkgs-continuwuity",
+        "nixpkgs-continuwuity": [
+          "nixos-small"
+        ],
         "omeduostuurcentenneef-web": "omeduostuurcentenneef-web",
         "onboarding": "onboarding",
         "plasma-manager": "plasma-manager",
