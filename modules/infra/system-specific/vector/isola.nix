@@ -12,6 +12,8 @@
     package = inputs'.software-systems-project.packages.isola-server;
   };
 
+  networking.firewall.allowedTCPPorts = [ 4444 ];
+
   # systemd.sockets.isola-proxy = {
   #   description = "Temporary TCP listener for the Isola Server over WireGuard";
   #   wantedBy = [ "sockets.target" ];
