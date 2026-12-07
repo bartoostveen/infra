@@ -901,11 +901,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796649568,
-        "narHash": "sha256-1DFbU7zr4XYJxa0pSCXDk/ACCvxuQ/C/r0/em8NNTYM=",
+        "lastModified": 1796649978,
+        "narHash": "sha256-twIUnRgXAMcur2SQs+qOHK4mjUZlYmLq3uMByeGScGM=",
         "ref": "refs/heads/ta",
-        "rev": "15a4b90c94ed4a40530e2ed44395fbb335c7413a",
-        "revCount": 138,
+        "rev": "7a71174e2884d1bfc06ba47b65eba473d85bee22",
+        "revCount": 139,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/software-systems-project.git"
       },
