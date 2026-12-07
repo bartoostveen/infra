@@ -50,6 +50,15 @@
       };
     };
 
+    software-systems-project = {
+      url = "git+https://git.bartoostveen.nl/bart/software-systems-project.git";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+        flake-parts.follows = "flake-parts";
+      };
+    };
+
     copyparty = {
       url = "github:9001/copyparty";
       inputs = {
