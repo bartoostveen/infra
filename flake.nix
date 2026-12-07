@@ -51,7 +51,7 @@
     };
 
     software-systems-project = {
-      url = "git+https://git.bartoostveen.nl/bart/software-systems-project.git";
+      url = "git+ssh://forgejo@git.bartoostveen.nl/bart/software-systems-project.git";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
