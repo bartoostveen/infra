@@ -55,7 +55,6 @@ in
 
       nixpkgsPatches = with patchFetchers; [
         (nixpkgsPr 576589 "sha256-QQhY0YEqbix/6mSyNPrOuJI/vvm3T6W9NykrDbO64p4=")
-        (nixpkgsPr 593788 "sha256-iTeDhVc2HVHpaRxciH/q3RJINtYZ3Acz85NqR5BKt5Y=")
         ./revert-direnv-bump.patch
       ];
 
