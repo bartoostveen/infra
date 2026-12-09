@@ -4,9 +4,9 @@
 # Add `-Dawt.toolkit.name=XToolkit` to idea64.vmoptions (or another IDEs equivalent)
 
 {
-  home.packages = with pkgs; [
-    jetbrains.idea
-    jetbrains.pycharm
-    jetbrains.rust-rover
+  home.packages = [
+    pkgs.intellij-idea
+    pkgs.pycharm
+    pkgs.rust-rover
   ];
 }
