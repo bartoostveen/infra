@@ -9,6 +9,10 @@
     # ../modules/infra/hydra/builder.nix
     # keep-sorted end
 
+    # keep-sorted start
+    ../modules/infra/system-specific/bart-pc/renovate.nix
+    # keep-sorted end
+
     ../modules/gitlab-runner.nix
     ../modules/wireguard.nix
 

@@ -38,10 +38,6 @@ in
 
       cacheTtlOverride.datasource-forgejo-tags = 0;
 
-      allowedCommands = [
-        "^bash\\s+\\.forgejo/scripts/generate-renovate-changelog\\.sh\\s+.*$"
-      ];
-
       packageRules = [
         {
           matchManagers = [ "github-actions" ];
@@ -94,7 +90,7 @@ in
     owner = "renovate";
     group = "renovate";
     mode = "0400";
-    sopsFile = /${flakeRoot}/secrets/renovate/renovate-access-token.vector.secret;
+    sopsFile = /${flakeRoot}/secrets/renovate/renovate-access-token.bart-pc.secret;
     restartUnits = [ "renovate.service" ];
   };
 
@@ -103,7 +99,7 @@ in
     owner = "renovate";
     group = "renovate";
     mode = "0400";
-    sopsFile = /${flakeRoot}/secrets/renovate/renovate-gpg-private.vector.secret;
+    sopsFile = /${flakeRoot}/secrets/renovate/renovate-gpg-private.bart-pc.secret;
     restartUnits = [ "renovate.service" ];
   };
 
@@ -112,7 +108,7 @@ in
     owner = "renovate";
     group = "renovate";
     mode = "0400";
-    sopsFile = /${flakeRoot}/secrets/renovate/renovate-github-pat.vector.secret;
+    sopsFile = /${flakeRoot}/secrets/renovate/renovate-github-pat.bart-pc.secret;
     restartUnits = [ "renovate.service" ];
   };
 }
