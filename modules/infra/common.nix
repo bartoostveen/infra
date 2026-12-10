@@ -103,6 +103,14 @@ in
       '';
     };
 
+    swapDevices = [
+      {
+        device = "/var/lib/swapfile";
+        size = 4096;
+      }
+    ];
+    zramSwap.enable = true;
+
     documentation.nixos.enable = false;
 
     environment = {
