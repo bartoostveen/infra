@@ -148,6 +148,7 @@ in
               proxyUrl = "gifs.sable.moe";
               klipyApiKey = "IfeIBlDMvq0av2BcKPDuxwRqbnYRbS90yNqFHEkK2Ja207tkR5nssh3NIlJRCr76";
             };
+            settingsDefaults.matrixLinkSelector = "matrix";
           };
         };
         locations = {
