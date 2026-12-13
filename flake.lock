@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796995989,
-        "narHash": "sha256-YGHLXIMEIA3CufZhr2ZNU33dE+7hryCpOdksWyt4Kk8=",
+        "lastModified": 1797184743,
+        "narHash": "sha256-fClg1UQrwZbVcMzooPYSxwAriaKskGA7WpX/jhwz23g=",
         "ref": "refs/heads/master",
-        "rev": "ecedef8c40a005fd9af354e502dfcb3da087c44d",
-        "revCount": 461,
+        "rev": "d54874141fbdb3be26b0e9bc00e0fba8ff10b917",
+        "revCount": 465,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/nix-packages.git"
       },
@@ -339,11 +339,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797138132,
+        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
         "type": "github"
       },
       "original": {
@@ -392,11 +392,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796601630,
-        "narHash": "sha256-uCiq1jpRCdEgzUj4e+7wX8MtzH92bOX57UXU4Oe87tA=",
+        "lastModified": 1797120112,
+        "narHash": "sha256-N2jG/8o7jhS0Uw3aPLPp5SgzpXFy8SPlDl3k7F2QxSE=",
         "ref": "refs/heads/master",
-        "rev": "594bf48cd802f164f98fd157d364d4cb7e7bcb51",
-        "revCount": 130,
+        "rev": "f8946338a17ec93574b412ffa95037f097885f37",
+        "revCount": 131,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/ical-proxy.git"
       },
@@ -433,11 +433,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796770997,
-        "narHash": "sha256-k+CpVu785PWSZglif2TjRogTj6R+TRj4fdBfPfBOBFU=",
+        "lastModified": 1797120063,
+        "narHash": "sha256-DzP8hweo/pffaDG7h3I15V3Epc20qNKs2F8WgoEX41U=",
         "ref": "refs/heads/master",
-        "rev": "92638bad2db5b8f91fa626a846f60dd60559153d",
-        "revCount": 164,
+        "rev": "7e1435cd1a956f24808031777fc9ad3f3ccbb7d5",
+        "revCount": 165,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/invoice.git"
       },
@@ -475,11 +475,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795913340,
-        "narHash": "sha256-7Z3Hd+eH7uuwLmecNB2Xqd4STv7mY6r5vLMJ5VTuGXY=",
+        "lastModified": 1797120268,
+        "narHash": "sha256-wZ80wXOFhao1IfqAAy7y06evdzTnvQPByJa2DMLaQuw=",
         "ref": "refs/heads/master",
-        "rev": "70ed769141b17e57fc7dd8d888558ff523d9d956",
-        "revCount": 134,
+        "rev": "39b4fcf2bb41131234d2437eb9f65a0bfa67a4ba",
+        "revCount": 135,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/meowbot.git"
       },
@@ -555,11 +555,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796554698,
-        "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
+        "lastModified": 1797180189,
+        "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
+        "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
         "type": "github"
       },
       "original": {
@@ -581,11 +581,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796399640,
-        "narHash": "sha256-bIgZn+ZZFy2SuoPwNkFyBkB5uVi50q+hhAa7KGGg2Ss=",
+        "lastModified": 1797123530,
+        "narHash": "sha256-O3+J7Dhde3FU2geqM36JzR0O5cO2WCHrpYxUNoATxKE=",
         "ref": "refs/heads/master",
-        "rev": "988ed978f89d2b39330f79fbcf759dab0615358f",
-        "revCount": 100,
+        "rev": "997947459c68bb3f6b539b3c31bed2e13502392e",
+        "revCount": 102,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/nix-oci-lock.git"
       },
@@ -635,11 +635,11 @@
     },
     "nixos-small": {
       "locked": {
-        "lastModified": 1796955874,
-        "narHash": "sha256-Cp9flll0WlGs+JNiJbSKSEmRm5LSktk0iMPLIYk7Ba8=",
+        "lastModified": 1797167217,
+        "narHash": "sha256-SLqFLjIXIVGZqYQIufJX9RZ37xT6YQOW2HhmAkyE2RE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "fcfc24a6d8662cc14837411e5a2bcfbe2161bf2f",
+        "rev": "3584e7fe41e00d8de92772dde2fd18ea69eb3696",
         "type": "github"
       },
       "original": {
@@ -691,11 +691,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796659050,
-        "narHash": "sha256-Z+uy+dYJUmjgRmKMrdBN7s4rjDois5Bji8ZODDSolXY=",
+        "lastModified": 1797120111,
+        "narHash": "sha256-/7EzN6lpJ+tideCzQsEefc8VlQiFI398awB9E+gzBf0=",
         "ref": "refs/heads/master",
-        "rev": "a8d69a1e26fc6e5038922b5fe904a8fcb602fef8",
-        "revCount": 222,
+        "rev": "2962eb27269ec355a1d1f64dc57438c2eeb6c856",
+        "revCount": 223,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/omeduoweb"
       },
@@ -854,11 +854,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796466421,
-        "narHash": "sha256-INKS/ZtvjXLYYer6IiYuZWTOlThOO5mYU5YprZkA4jc=",
+        "lastModified": 1797093872,
+        "narHash": "sha256-qGbmxE1eJOYSeCiJwKjpc6Szh4Fn/G4E13Gd55hGqew=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "3c1261f35bbe790053bfd44c4878ff968f70842e",
+        "rev": "4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3",
         "type": "github"
       },
       "original": {
@@ -875,11 +875,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796466421,
-        "narHash": "sha256-INKS/ZtvjXLYYer6IiYuZWTOlThOO5mYU5YprZkA4jc=",
+        "lastModified": 1797093872,
+        "narHash": "sha256-qGbmxE1eJOYSeCiJwKjpc6Szh4Fn/G4E13Gd55hGqew=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "3c1261f35bbe790053bfd44c4878ff968f70842e",
+        "rev": "4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3",
         "type": "github"
       },
       "original": {
@@ -901,11 +901,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796908319,
-        "narHash": "sha256-/XmBjxYhTwM86bwaucy3Zh2sGUkpbGO+lYphrAOC8t4=",
+        "lastModified": 1796997356,
+        "narHash": "sha256-6hm56EGnbXFOtoufNTz9yHeaZU9tikKwTmctH5iSes4=",
         "ref": "refs/heads/ta",
-        "rev": "628c4fdd7fa047807bee609f1bf12d8b88ea03f2",
-        "revCount": 153,
+        "rev": "39ca0e376cc047447b1429a6a1f67b32e27935af",
+        "revCount": 154,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/software-systems-project.git"
       },
@@ -984,11 +984,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796601709,
-        "narHash": "sha256-69JNAmyI68taEBeHr69B0oJhlZX5VqhrBT/jzAxNNvc=",
+        "lastModified": 1797123738,
+        "narHash": "sha256-RZHT811R9gRigEFieY8NzDF0GFFnJ6ga11IU+RND118=",
         "ref": "refs/heads/master",
-        "rev": "a5299651588fa531cbc2f37ea7e939c28be9c0bd",
-        "revCount": 78,
+        "rev": "ee8ef52b4dc3ac12cd80d1eb1128e3b703b076b9",
+        "revCount": 80,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/ta-schedule.git"
       },
@@ -1076,11 +1076,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796544707,
-        "narHash": "sha256-iyP54Zllxb+xLTICuf7Eg2jgLh4HHgUYfNVQGh+oUYQ=",
+        "lastModified": 1797121495,
+        "narHash": "sha256-SDW9z85rZbVSA9181efh8RV0V7wR8blufZCNa/K/QSM=",
         "ref": "release",
-        "rev": "342ffa09adfcac859e3c108ff104a51d62141f9e",
-        "revCount": 109,
+        "rev": "43f3ec9f4e8b445d166826afa3dd19c0ef2a2cfe",
+        "revCount": 111,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/vert-nix.git"
       },
