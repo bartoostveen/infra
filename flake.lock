@@ -22,16 +22,15 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796413961,
-        "narHash": "sha256-2pqND3zzzDvBjsGIONC+02lBGrG2QpN8Gg5ZCuCFcNk=",
-        "owner": "SamuelPalubaCZ",
+        "lastModified": 1797253649,
+        "narHash": "sha256-OyrvzWvpQcnpkjfPOkIB5H/p7Uo303wVn76uTjTWvlE=",
+        "owner": "nix-community",
         "repo": "authentik-nix",
-        "rev": "757e8d45349cc8fa41f890cb86b9d57c5803d8de",
+        "rev": "43ecfa7c29318a1ee93250d48551ecee11f065a3",
         "type": "github"
       },
       "original": {
-        "owner": "SamuelPalubaCZ",
-        "ref": "native-authentik-2026-11",
+        "owner": "nix-community",
         "repo": "authentik-nix",
         "type": "github"
       }
@@ -39,16 +38,16 @@
     "authentik-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796308576,
-        "narHash": "sha256-gJ1X7xLwbergDwA04Csa3FSTPuVwWEkyW8RurjMKWnU=",
+        "lastModified": 1795625680,
+        "narHash": "sha256-O76dXzlBCc5L7Ewry7Kl2FRhYZ/GBw7O5JCKgLRVI6M=",
         "owner": "goauthentik",
         "repo": "authentik",
-        "rev": "0973e7e14c9c021f68d9bd30abea6dceb076a70a",
+        "rev": "37f6d5ecba4c29ad63bb60b1f0fe742560dcb050",
         "type": "github"
       },
       "original": {
         "owner": "goauthentik",
-        "ref": "version/2026.11.0",
+        "ref": "version/2026.8.7",
         "repo": "authentik",
         "type": "github"
       }
@@ -128,11 +127,11 @@
     "client-ts-generator-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795438551,
-        "narHash": "sha256-ErSUTsHDDChfZkZ/WKzqRueE/Zwvnx+caII35f0/SY0=",
+        "lastModified": 1796652272,
+        "narHash": "sha256-8QVvNem561fPMuL1vkThEE880VCLqYqOS2HhMvt2hT4=",
         "owner": "goauthentik",
         "repo": "client-ts",
-        "rev": "ba7f2f42f438cca186bb42c5a8ea89bf7fcd7a54",
+        "rev": "806b2aed84c5697aa10688875c0b8d11794dd056",
         "type": "github"
       },
       "original": {

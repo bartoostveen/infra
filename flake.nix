@@ -31,9 +31,7 @@
     };
 
     authentik = {
-      # url = "github:nix-community/authentik-nix";
-      # authentik 2026.11.0
-      url = "github:SamuelPalubaCZ/authentik-nix/native-authentik-2026-11"; # TODO: remove
+      url = "github:nix-community/authentik-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "";
