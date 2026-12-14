@@ -86,8 +86,8 @@ in
       "${config.networking.hostName}:host"
     ]
     ++ optionals config.virtualisation.podman.enable [
-      "ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-24.04"
-      "nix:docker://docker.io/nixos/nix:2.32.8"
+      "ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-26.04"
+      "nix:docker://docker.io/nixos/nix:2.36.1"
       "lix:docker://git.toostveen.nl/tom/lix-with-node:latest"
     ]
     ++ (map (feat: "${feat}:host") config.nix.settings.system-features)
