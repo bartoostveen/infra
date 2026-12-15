@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797184743,
-        "narHash": "sha256-fClg1UQrwZbVcMzooPYSxwAriaKskGA7WpX/jhwz23g=",
+        "lastModified": 1797367904,
+        "narHash": "sha256-+Dvgf2d4E798NiNlPncCq7GE86zO/8G4OqADdpyYfNQ=",
         "ref": "refs/heads/master",
-        "rev": "d54874141fbdb3be26b0e9bc00e0fba8ff10b917",
-        "revCount": 465,
+        "rev": "c03f9e0ae60d43e43f7f5663c38c450bd25e28f3",
+        "revCount": 467,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/nix-packages.git"
       },
@@ -217,11 +217,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1797269416,
-        "narHash": "sha256-kOsxcpzWUT68U0WxUbkYLR209opCydyDJRb2/jpbptI=",
+        "lastModified": 1797272072,
+        "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "07701b40fba193c5c924ad3687f22ee964dcf316",
+        "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
         "type": "github"
       },
       "original": {
@@ -339,11 +339,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797138132,
-        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+        "lastModified": 1797319809,
+        "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+        "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
         "type": "github"
       },
       "original": {
@@ -364,11 +364,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796924461,
-        "narHash": "sha256-IOWyiJfqYupzZaIsXkbpoJGVQnCg8oIOr5kmVrwCfqs=",
+        "lastModified": 1797367015,
+        "narHash": "sha256-F1P1QT+hHvucDYq70BaWwGz53g2LO99fzcCL0GA/o+8=",
         "owner": "NixOS",
         "repo": "hydra",
-        "rev": "2485b9e7dee7fc9664166f2c9bfb4887562eec97",
+        "rev": "8037347261c9477469e5ccdf75ac9edd903c1207",
         "type": "github"
       },
       "original": {
@@ -491,16 +491,16 @@
     "nix": {
       "flake": false,
       "locked": {
-        "lastModified": 1796393636,
-        "narHash": "sha256-lKTIbCtklfJMtPGz9RqF5Fr6GGNuxzRN7FVAKpY2Y9A=",
+        "lastModified": 1797188363,
+        "narHash": "sha256-CjvipPJ0aDtROtG9A9M/hKnP13+ZJCgei31KsIwUMN4=",
         "owner": "NixOS",
         "repo": "nix",
-        "rev": "9fe16e7dc99db212b9842149c043193ebb01d1e1",
+        "rev": "0b61cd2e80319adff5ff233b1dd0149424b5440c",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "2.35-maintenance",
+        "ref": "2.36-maintenance",
         "repo": "nix",
         "type": "github"
       }
@@ -534,16 +534,16 @@
     "nix-eval-jobs": {
       "flake": false,
       "locked": {
-        "lastModified": 1789638029,
-        "narHash": "sha256-t1FbcjvTWQ1WO3hJNKN+viNXuz4BX9Pte5K4F+IJLDk=",
+        "lastModified": 1797236212,
+        "narHash": "sha256-hagMdrmYvx2TunYM5u53o11/M2CYVV59BIThROt62Lo=",
         "owner": "NixOS",
         "repo": "nix-eval-jobs",
-        "rev": "9f1553afabd95f9f59951f5c946e86005af7196a",
+        "rev": "f0ca8d0e720cfda6960d4b7ea9d369a8be5cbb73",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "v2.35.4",
+        "ref": "v2.36.0",
         "repo": "nix-eval-jobs",
         "type": "github"
       }
@@ -635,11 +635,11 @@
     },
     "nixos-small": {
       "locked": {
-        "lastModified": 1797286804,
-        "narHash": "sha256-8UCA6jZQhuk+7ikPsGF16PQnuSCjqpGvkctO2bS37Ys=",
+        "lastModified": 1797314405,
+        "narHash": "sha256-2VVwU8LVi3pCaTKz7EF8w75z/H5ATOS0bn8xeiRgv70=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "63df4301d94b939a851131ba574e2b2a37494f38",
+        "rev": "082643466abda56ec087bdb1279e1e1777d9c5ca",
         "type": "github"
       },
       "original": {
@@ -651,11 +651,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796465000,
-        "narHash": "sha256-hCvvJHIIXqLkWF3s8ea3wXsDV8QvGEtaSucBEtKTRHg=",
-        "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
+        "lastModified": 1797243615,
+        "narHash": "sha256-5iNoC53gzONtiKbsxHUvdIbzsE0UNRlivtGxvkfwNRM=",
+        "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1344.c8885d2a398f/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2553.58ac2f0e900f/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -664,11 +664,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797189117,
+        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
         "type": "github"
       },
       "original": {
@@ -901,11 +901,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797250194,
-        "narHash": "sha256-WVd6b6N9+CcYYhbnkrmPKbeAqHCsfrKKxRuU9iX9eNU=",
+        "lastModified": 1797368000,
+        "narHash": "sha256-BdYloUVZT+R/TJUe0EiztZnMA0p5vVwhNHjg4ATp+rE=",
         "ref": "refs/heads/ta",
-        "rev": "8e105a8d9e6ab00327a2c03053286654f95093e6",
-        "revCount": 155,
+        "rev": "6720f6e0f967f39be4a3ec2e2e4a626172d78c81",
+        "revCount": 156,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/software-systems-project.git"
       },
