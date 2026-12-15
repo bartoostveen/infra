@@ -901,11 +901,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797368000,
-        "narHash": "sha256-BdYloUVZT+R/TJUe0EiztZnMA0p5vVwhNHjg4ATp+rE=",
+        "lastModified": 1797378086,
+        "narHash": "sha256-bCgv8oDJcsyQ9ojVH4tmeBrMxWMbQi7qWdTaTPOSaD4=",
         "ref": "refs/heads/ta",
-        "rev": "6720f6e0f967f39be4a3ec2e2e4a626172d78c81",
-        "revCount": 156,
+        "rev": "6f33af98d61850d98b22e627ca8b5100a790c45e",
+        "revCount": 158,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/software-systems-project.git"
       },
