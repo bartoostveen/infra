@@ -635,11 +635,11 @@
     },
     "nixos-small": {
       "locked": {
-        "lastModified": 1797223575,
-        "narHash": "sha256-kXjBohkbcz6aBCk43wU2CrCVwp7RJqLMkkSb2QxD/cQ=",
+        "lastModified": 1797286804,
+        "narHash": "sha256-8UCA6jZQhuk+7ikPsGF16PQnuSCjqpGvkctO2bS37Ys=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "f56b7191d809249788d7f197f635b2526b860bca",
+        "rev": "63df4301d94b939a851131ba574e2b2a37494f38",
         "type": "github"
       },
       "original": {
