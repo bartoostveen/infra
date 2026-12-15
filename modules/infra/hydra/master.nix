@@ -38,28 +38,20 @@ in
     useSubstitutes = true;
     # TODO
     # store_uri =
-    extraConfig = ''
-      max_concurrent_evals = 1
-      max_db_connections = 350
+    settings = {
+      max_concurrent_evals = 1;
+      max_db_connections = 350;
 
-      evaluator_workers = 2
-      evaluator_max_memory_size = 4096
+      evaluator_workers = 2;
+      evaluator_max_memory_size = 4096;
 
-      upload_logs_to_binary_cache = false
-      allow_import_from_derivation = true
+      upload_logs_to_binary_cache = false;
+      allow_import_from_derivation = true;
 
-      <dynamicruncommand>
-        enable = 1
-      </dynamicruncommand>
-
-      queue_runner_endpoint = http://${config.services.hydra-queue-runner-dev.rest.address}:${toString config.services.hydra-queue-runner-dev.rest.port}
-
-      <hydra_notify>
-        <prometheus>
-          listen_address = 0.0.0.0
-        </prometheus>
-      </hydra_notify>
-    '';
+      dynamicruncommand.enable = 1;
+      queue_runner_endpoint = "http://${config.services.hydra-queue-runner-dev.rest.address}:${toString config.services.hydra-queue-runner-dev.rest.port}";
+      hydra_notify.prometheus.listen_address = "0.0.0.0";
+    };
   };
 
   services.hydra-queue-runner-dev = {
