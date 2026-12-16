@@ -364,11 +364,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797367015,
-        "narHash": "sha256-F1P1QT+hHvucDYq70BaWwGz53g2LO99fzcCL0GA/o+8=",
+        "lastModified": 1797427289,
+        "narHash": "sha256-/0leAcfDwNSXV1lDt/j+2X2q2SnaUfTyGj6ObnDqoU4=",
         "owner": "NixOS",
         "repo": "hydra",
-        "rev": "8037347261c9477469e5ccdf75ac9edd903c1207",
+        "rev": "609d67374251cf70584e7fa3c6162be0fb26f9aa",
         "type": "github"
       },
       "original": {
@@ -635,11 +635,11 @@
     },
     "nixos-small": {
       "locked": {
-        "lastModified": 1797374197,
-        "narHash": "sha256-7pW1Susf0i9cws/FI+EnQHUTZ3ESSM0Xhw6TGPZn5sk=",
+        "lastModified": 1797400420,
+        "narHash": "sha256-172I6F4aQr3hI9yP4RK5djM72/xgyZ3RV0NwvHslQwM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "769f2ab92916da6447ebc1c8568d247cf60b6dc9",
+        "rev": "dab4bb3309c761dbe4c8fec6626053983fe8159c",
         "type": "github"
       },
       "original": {
