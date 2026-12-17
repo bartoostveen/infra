@@ -85,8 +85,8 @@
   sops.secrets.rustypaste-auth-tokens = {
     format = "binary";
     sopsFile = /${flakeRoot}/secrets/rustypaste-auth-tokens.vector.secret;
-    mode = "0600";
+    mode = "0400";
     owner = "bart";
-    group = "bart";
+    group = "users";
   };
 }
