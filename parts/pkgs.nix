@@ -57,6 +57,7 @@ in
         (nixpkgsPr 576589 "sha256-QQhY0YEqbix/6mSyNPrOuJI/vvm3T6W9NykrDbO64p4=")
         (nixpkgsPr 599846 "sha256-DZmQEfmMKpmLlMm5xMT+q8OrAXi3n/A6IwbLmhYGGw4=")
         (nixpkgsPr 603790 "sha256-+94OZ7LU6/0k4mzy1mVCt8PK6X8d+K76gfi60n4wLe8=")
+        (nixpkgsPr 603918 "sha256-j/ME2G1PcwemLAiMOpL9q2v/xPojN9da42/9hofEqPI=")
         ./revert-direnv-bump.patch
       ];
 
