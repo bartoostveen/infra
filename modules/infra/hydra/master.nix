@@ -33,11 +33,11 @@ in
 
   services.hydra-dev = {
     enable = true;
-    hydraURL = "https://${domain}";
-    notificationSender = "hydra@${fqdn}";
     # TODO
     # store_uri =
     settings = {
+      base_uri = "https://${domain}";
+
       max_concurrent_evals = 1;
       max_db_connections = 350;
 
@@ -51,6 +51,7 @@ in
       queue_runner_endpoint = "http://${config.services.hydra-queue-runner-dev.rest.address}:${toString config.services.hydra-queue-runner-dev.rest.port}";
       hydra_notify.prometheus.listen_address = "0.0.0.0";
       use-substitutes = true;
+      notification-sender = "hydra@${fqdn}";
     };
   };
 
