@@ -34,4 +34,12 @@ in
     sopsFile = /${flakeRoot}/secrets/rustypaste-auth-tokens.vector.secret;
     reloadUnits = [ "rustypaste.service" ];
   };
+
+  systemd.services.nginx.serviceConfig.SupplementaryGroups = [ "rustypaste" ];
+
+  users.users.rustypaste = {
+    isSystemUser = true;
+    group = "rustypaste";
+  };
+  users.groups.rustypaste = { };
 }
