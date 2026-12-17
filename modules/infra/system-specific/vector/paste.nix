@@ -27,6 +27,14 @@ in
     locations."/" = {
       proxyPass = "http://${config.services.rustypaste.settings.server.address}";
       proxyWebsockets = true;
+      extraConfig = ''
+        client_max_body_size 0;
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_buffers 32 8k;
+        proxy_buffer_size 16k;
+        proxy_busy_buffers_size 24k;
+      '';
     };
   };
 
