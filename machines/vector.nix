@@ -39,6 +39,7 @@
     ../modules/infra/system-specific/vector/mail
     ../modules/infra/system-specific/vector/monitoring.nix
     ../modules/infra/system-specific/vector/onboarding.nix
+    ../modules/infra/system-specific/vector/paste.nix
     ../modules/infra/system-specific/vector/vault.nix
     ../modules/infra/system-specific/vector/vert.nix
     ../modules/infra/system-specific/vector/wordpress.nix
