@@ -5,16 +5,22 @@
   ...
 }:
 
+let
+  domain = "paste.boostveen.nl";
+in
 {
   imports = [ inputs.bart-packages.nixosModules.rustypaste ];
 
   services.rustypaste = {
     enable = true;
     authTokensFile = config.sops.secrets.rustypaste-auth-tokens.path;
-    settings.landing_page.text = "I probably share some files here, how did you get here?";
+    settings = {
+      landing_page.text = "I probably share some files here, how did you get here?";
+      server.url = "https://${domain}";
+    };
   };
 
-  services.nginx.virtualHosts."paste.boostveen.nl" = {
+  services.nginx.virtualHosts.${domain} = {
     enableACME = true;
     forceSSL = true;
     locations."/" = {
