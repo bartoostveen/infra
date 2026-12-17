@@ -23,8 +23,10 @@ in
     queueRunnerAddr = "https://queue.hydra.bartoostveen.nl";
     authorizationFile = config.sops.secrets.queue-runner-token.path;
     inherit maxJobs;
-    useSubstitutes = true;
     supportedFeatures = config.nix.settings.system-features;
+    settings = {
+      use-substitutes = true;
+    };
   };
 
   sops.secrets.queue-runner-token = {
