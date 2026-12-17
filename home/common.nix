@@ -47,6 +47,7 @@ in
 
       shellAliases = {
         cat = "bat";
+        pasteclip = "rpaste <(wl-paste) | wl-copy";
       };
 
       packages = [
