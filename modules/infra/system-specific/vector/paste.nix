@@ -17,7 +17,7 @@ in
     settings = {
       landing_page.text = "I probably share some files here, how did you get here?";
       server.url = "https://${domain}";
-      paste.random_url = "alphanumeric";
+      paste.random_url.type = "alphanumeric";
     };
   };
 
