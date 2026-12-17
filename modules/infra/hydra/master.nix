@@ -35,7 +35,6 @@ in
     enable = true;
     hydraURL = "https://${domain}";
     notificationSender = "hydra@${fqdn}";
-    useSubstitutes = true;
     # TODO
     # store_uri =
     settings = {
@@ -51,6 +50,7 @@ in
       dynamicruncommand.enable = 1;
       queue_runner_endpoint = "http://${config.services.hydra-queue-runner-dev.rest.address}:${toString config.services.hydra-queue-runner-dev.rest.port}";
       hydra_notify.prometheus.listen_address = "0.0.0.0";
+      use-substitutes = true;
     };
   };
 
