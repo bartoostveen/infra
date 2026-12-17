@@ -154,7 +154,7 @@ in
     ];
 
     globalConfig.scrape_interval = "15s";
-    retentionTime = "180d";
+    retentionTime = "90d";
 
     exporters = {
       systemd.enable = true;
