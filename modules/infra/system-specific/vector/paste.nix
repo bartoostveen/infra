@@ -24,7 +24,7 @@ in
     enableACME = true;
     forceSSL = true;
     locations."/" = {
-      proxyPass = "http://unix://${config.services.rustypaste.settings.server.address}";
+      proxyPass = "http://${config.services.rustypaste.settings.server.address}";
       proxyWebsockets = true;
     };
   };
