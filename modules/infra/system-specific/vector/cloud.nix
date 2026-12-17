@@ -35,6 +35,7 @@ in
       "overwrite.cli.url" = "https://${fqdn}";
       maintenance_window_start = 1;
       default_phone_region = "NL";
+      trashbin_retention_obligation = "30, 60";
     };
     phpOptions = {
       "opcache.memory_consumption" = "128";
