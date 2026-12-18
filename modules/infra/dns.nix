@@ -2,17 +2,20 @@
   lib,
   config,
   pkgs,
+  wireguard,
   ...
 }:
 
 let
   inherit (pkgs.stdenv.hostPlatform) system;
-  inherit (lib) mkIf;
+  inherit (lib) optionals;
 in
 {
   services.resolved.enable = lib.mkForce false;
   systemd.services.systemd-resolved.enable = lib.mkForce false;
   services.kresd.enable = lib.mkForce false;
+
+  networking.search = [ "infra" ];
 
   services.unbound = {
     enable = true;
@@ -24,8 +27,21 @@ in
         discard-timeout = 4800;
         extended-statistics = true;
         log-servfail = true;
+        domain-insecure = [ "infra." ];
+        private-domain = [ "infra." ];
       };
-      forward-zone = mkIf (system != "x86_64-linux") [
+      forward-zone = [
+        {
+          name = "infra.";
+          forward-addr = [
+            # TODO: look for better solution here
+            (wireguard.primaryIpOf "sentinel")
+            (wireguard.primaryIpOf "vector")
+            (wireguard.primaryIpOf "prism")
+          ];
+        }
+      ]
+      ++ optionals (system != "x86_64-linux") [
         {
           name = ".";
           forward-addr = [

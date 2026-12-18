@@ -3,6 +3,7 @@
   lib,
   wireguard,
   flakeRoot,
+  inputs,
   ...
 }:
 
@@ -10,16 +11,44 @@ let
   cfg = config.infra.wireguard;
 
   inherit (lib)
-    mkOption
-    mkEnableOption
-    types
-    mkIf
-    mkDefault
-    mkForce
+    # keep-sorted start
     attrsToList
+    filterAttrs
+    flatten
+    mapAttrsToList
+    mkDefault
+    mkEnableOption
+    mkForce
+    mkIf
+    mkOption
+    splitString
+    types
+    # keep-sorted end
+    ;
+
+  inherit (types)
+    # keep-sorted start
+    bool
+    listOf
+    str
+    # keep-sorted end
     ;
 
   inherit (wireguard) listenPort nodes;
+
+  configs = inputs.self.nixosConfigurations;
+
+  defaultDnsServers =
+    filterAttrs (
+      name: _:
+      let
+        c = configs.${name}.config;
+      in
+      configs ? ${name} && c ? infra && c.infra ? dnsCluster && c.infra.dnsCluster.enable
+    ) nodes
+    |> mapAttrsToList (_: n: n.ips)
+    |> flatten
+    |> map (cidr: builtins.head (splitString "/" cidr));
 
   peersFor =
     hostname:
@@ -46,23 +75,44 @@ in
     enable = mkEnableOption "WireGuard integration";
     host = mkOption {
       description = "Hostname of this host";
-      type = types.str;
+      type = str;
       default = config.networking.hostName;
       defaultText = "networking.hostName";
       example = "foo";
     };
     interface = mkOption {
       description = "Name of the WireGuard interface";
-      type = types.str;
+      type = str;
       default = "wg-infra";
       example = "wg0";
     };
+    dns = {
+      enable = mkOption {
+        description = "Whether to configure DNS servers and search domains on the WireGuard networkd unit";
+        type = bool;
+        default = true;
+      };
+      servers = mkOption {
+        description = "Authoritative DNS servers for the WireGuard interface";
+        type = listOf str;
+        default = [ ];
+      };
+      domains = mkOption {
+        description = "Search and routing domains for the WireGuard interface";
+        type = listOf str;
+        default = [ "infra" ];
+      };
+    };
   };
+
   config = mkIf cfg.enable {
+    infra.wireguard.dns.servers = mkDefault defaultDnsServers;
+
     networking.firewall = {
       allowedUDPPorts = [ listenPort ];
       trustedInterfaces = [ cfg.interface ];
     };
+
     networking.wireguard = {
       useNetworkd = mkDefault true;
       interfaces.${cfg.interface} = {
@@ -86,5 +136,12 @@ in
       requires = [ "sops-install-secrets.service" ];
       after = [ "sops-install-secrets.service" ];
     };
+
+    systemd.network.networks."40-${cfg.interface}" =
+      mkIf (config.networking.wireguard.useNetworkd && cfg.dns.enable)
+        {
+          dns = cfg.dns.servers;
+          inherit (cfg.dns) domains;
+        };
   };
 }

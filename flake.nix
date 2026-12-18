@@ -81,6 +81,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    dns = {
+      url = "github:nix-community/dns.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
+
     dtomvan-packages = {
       url = "git+https://git.toostveen.nl/tom/nur-packages.git";
       inputs = {

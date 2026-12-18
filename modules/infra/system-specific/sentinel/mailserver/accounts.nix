@@ -9,6 +9,7 @@
     "bart@bartoostveen.nl" = {
       hashedPasswordFile = config.sops.secrets.bart-email-password-encrypted.path;
       aliases = [
+        "hostmaster@bartoostveen.nl"
         "postmaster@bartoostveen.nl"
         "security@bartoostveen.nl"
         "root@bartoostveen.nl"

@@ -19,6 +19,7 @@
     ../modules/infra/autokuma-config.nix
     ../modules/infra/backup
     ../modules/infra/common.nix
+    ../modules/infra/dns-cluster.nix
     ../modules/infra/dns.nix
     ../modules/infra/fail2ban.nix
     ../modules/infra/forgejo-actions.nix
@@ -50,6 +51,11 @@
   systemd.network.networks."10-uplink".networkConfig.Address = "2a01:4f8:1c19:1cd2::1/128";
 
   infra.wireguard.enable = true;
+
+  infra.dnsCluster = {
+    enable = true;
+    role = "autosecondary";
+  };
 
   infra.forgejo-actions = {
     enable = true;
