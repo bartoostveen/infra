@@ -54,22 +54,3 @@ in
     locations."/".proxyPass = "http://127.0.0.1:${toString port}";
   };
 }
-
-# {
-#   bulkmailer = {
-#     import_path = "go.bartoostveen.nl/bulkmailer";
-#     repo_url = "https://git.bartoostveen.nl/bart/bulkmailer";
-#   };
-#   cpanel-matrix = {
-#     import_path = "go.bartoostveen.nl/cpanel-matrix";
-#     repo_url = "https://git.bartoostveen.nl/bart/cpanel-matrix";
-#   };
-#   invoice = {
-#     import_path = "go.bartoostveen.nl/invoice";
-#     repo_url = "https://git.bartoostveen.nl/bart/invoice";
-#   };
-#   meowbot = {
-#     import_path = "go.bartoostveen.nl/meowbot";
-#     repo_url = "https://git.bartoostveen.nl/bart/meowbot";
-#   };
-# }
