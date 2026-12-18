@@ -37,7 +37,6 @@ in
             # TODO: look for better solution here
             (wireguard.primaryIpOf "sentinel")
             (wireguard.primaryIpOf "vector")
-            (wireguard.primaryIpOf "prism")
           ];
         }
       ]

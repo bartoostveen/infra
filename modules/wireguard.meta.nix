@@ -72,7 +72,7 @@ rec {
         "10.0.0.8/32"
         "fd42:42:42::8/128"
       ];
-      endpoint = "${connectivity.ipsFor "prism" |> first}:${toString listenPort}";
+      # endpoint = "${connectivity.ipsFor "prism" |> first}:${toString listenPort}";
     };
   };
 
