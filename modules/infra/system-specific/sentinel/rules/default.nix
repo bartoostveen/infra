@@ -36,12 +36,12 @@ in
               };
             });
             default = { };
-            example = { }; # TODO
+            example = { };
           };
         };
       });
       default = { };
-      example = { }; # TODO
+      example = { };
     };
     additionalPrometheusRules = mkOption {
       description = ''

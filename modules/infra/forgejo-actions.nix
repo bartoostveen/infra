@@ -7,7 +7,7 @@
   ...
 }:
 
-# TODO: this module is not really neccesary anymore
+
 let
   inherit (builtins)
     readFile

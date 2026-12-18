@@ -133,8 +133,6 @@ in
         "flakes"
         "pipe-operators"
       ];
-      # TODO: conditional if using Lix
-      # log-format = "bar-with-logs";
     };
 
     channel.enable = lib.mkForce false;

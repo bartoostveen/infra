@@ -11,7 +11,7 @@ in
     description = "Git remote-specific user config";
     type = attrsOf attrs;
     default = { };
-    example = { }; # TODO
+    example = { };
   };
   config.programs.git.includes = mapAttrsToList (remote: c: {
     condition = "hasconfig:remote.*.url:${remote}:*/**";

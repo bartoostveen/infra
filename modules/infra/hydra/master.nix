@@ -33,8 +33,6 @@ in
 
   services.hydra-dev = {
     enable = true;
-    # TODO
-    # store_uri =
     settings = {
       base_uri = "https://${domain}";
 
