@@ -62,6 +62,8 @@ in
 
     services.dbus.implementation = "dbus";
 
+    services.journald.settings.Journal.SystemMaxUse = "1G";
+
     services.openssh.enable = lib.mkDefault true;
     systemd.services.sshd.serviceConfig.MemoryMin = "100M";
 
