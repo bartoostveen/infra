@@ -22,12 +22,12 @@ let
   dockerImage = pkgs.dockerTools.streamLayeredImage {
     name = imageName;
     tag = pkg.version;
-    contents = with pkgs; [
+    contents = [
       pkg
-      cacert
-      curl
-      coreutils-full
-      bashInteractive
+      pkgs.cacert
+      pkgs.curl
+      pkgs.coreutils-full
+      pkgs.bashInteractive
     ];
     config = {
       Cmd = [ "/bin/omeduoweb" ];
@@ -40,9 +40,9 @@ let
   readmeStatsDockerImage = pkgs.dockerTools.streamLayeredImage {
     name = readmeStatsName;
     tag = readmeStatsPkg.version;
-    contents = with pkgs; [
+    contents = [
       readmeStatsPkg
-      cacert
+      pkgs.cacert
     ];
     config = {
       Cmd = [ "/bin/${readmeStatsPkg.meta.mainProgram}" ];

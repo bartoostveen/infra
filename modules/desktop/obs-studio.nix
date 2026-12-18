@@ -13,11 +13,11 @@ in
 {
   programs.obs-studio = {
     enable = true;
-    enableVirtualCamera = mkDefault false; # TODO: set to true again
+    enableVirtualCamera = mkDefault true;
 
-    plugins = with pkgs.obs-studio-plugins; [
-      wlrobs
-      obs-tuna
+    plugins = [
+      pkgs.obs-studio-plugins.wlrobs
+      pkgs.obs-studio-plugins.obs-tuna
     ];
 
     package = pkgs.obs-studio.override {

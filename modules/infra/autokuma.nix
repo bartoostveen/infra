@@ -580,7 +580,7 @@ in
             |> concatStringsSep "\n"
           }
         '';
-        path = with pkgs; [ cacert ];
+        path = [ pkgs.cacert ];
         environment = {
           XDG_CONFIG_HOME = dir; # yes this is required
           RUST_LOG = instance.logLevel;

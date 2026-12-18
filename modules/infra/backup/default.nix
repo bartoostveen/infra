@@ -93,17 +93,14 @@ let
         };
 
         environment.systemPackages = [
-          (
-            with pkgs;
-            writeShellApplication {
-              name = "borg-${name}";
-              runtimeInputs = [ borgbackup ];
-              runtimeEnv = config.systemd.services."borgbackup-job-${name}".environment;
-              text = ''
-                borg "$@"
-              '';
-            }
-          )
+          (pkgs.writeShellApplication {
+            name = "borg-${name}";
+            runtimeInputs = [ pkgs.borgbackup ];
+            runtimeEnv = config.systemd.services."borgbackup-job-${name}".environment;
+            text = ''
+              borg "$@"
+            '';
+          })
         ];
       }
     )

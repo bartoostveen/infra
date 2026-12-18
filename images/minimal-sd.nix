@@ -52,8 +52,8 @@
     hashedPassword = "$y$j9T$qb381.vDe3NbC2o9CJDxa.$vbvi8oPqkV49kmCuluAgzUGLrY9mfOjtP3LnBfp1ui0";
   };
 
-  environment.systemPackages = with pkgs; [
-    git
+  environment.systemPackages = [
+    pkgs.git
   ];
 
   system.stateVersion = "27.05";

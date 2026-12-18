@@ -7,12 +7,12 @@
     fontconfig.useEmbeddedBitmaps = true;
     fontDir.enable = true;
 
-    packages = with pkgs; [
-      nerd-fonts.jetbrains-mono
-      scientifica
-      atkinson-hyperlegible
-      (scientifica.overrideAttrs (_o: {
-        nativeBuildInputs = [ nerd-font-patcher ];
+    packages = [
+      pkgs.nerd-fonts.jetbrains-mono
+      pkgs.scientifica
+      pkgs.atkinson-hyperlegible
+      (pkgs.scientifica.overrideAttrs (_o: {
+        nativeBuildInputs = [ pkgs.nerd-font-patcher ];
         postInstall = ''
           mkdir -p $out/share/fonts/truetype/{scientifica,scientifica-nerd}
           for f in $out/share/fonts/truetype/scientifica/*.ttf; do

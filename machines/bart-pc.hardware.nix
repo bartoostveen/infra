@@ -26,7 +26,7 @@
   ];
 
   hardware.enableAllFirmware = true;
-  hardware.firmware = with pkgs; [ linux-firmware ];
+  hardware.firmware = [ pkgs.linux-firmware ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/e1fff2dc-ef0b-4cec-bd8b-8d8017fb7fb0";

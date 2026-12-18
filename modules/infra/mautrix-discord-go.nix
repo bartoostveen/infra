@@ -101,10 +101,10 @@ in
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
       requires = optional cfg.setupPostgres "postgresql.target";
-      path = with pkgs; [
-        lottieconverter
-        ffmpeg-headless
-        envsubst
+      path = [
+        pkgs.lottieconverter
+        pkgs.ffmpeg-headless
+        pkgs.envsubst
       ];
       preStart = ''
         # cp ${settingsFile} ${runtimeSettingsFile}

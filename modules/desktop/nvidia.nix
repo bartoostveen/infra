@@ -3,11 +3,11 @@
 {
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  hardware.graphics = with pkgs; {
+  hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    package = mesa;
-    package32 = pkgsi686Linux.mesa;
+    package = pkgs.mesa;
+    package32 = pkgs.pkgsi686Linux.mesa;
   };
 
   hardware.nvidia = {

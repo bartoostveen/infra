@@ -18,9 +18,8 @@
   common.gui = true;
 
   home = {
-    packages = with pkgs; [
-      wrk
-      local.gloriousctl
+    packages = [
+      pkgs.local.gloriousctl
     ];
 
     file = {

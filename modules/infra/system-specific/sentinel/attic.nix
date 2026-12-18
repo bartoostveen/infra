@@ -96,7 +96,7 @@ in
     format = "binary";
   };
 
-  environment.systemPackages = with pkgs; [
-    attic-client
+  environment.systemPackages = [
+    pkgs.attic-client
   ];
 }

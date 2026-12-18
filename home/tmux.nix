@@ -36,13 +36,13 @@ in
         bind S run-shell "tmux setw synchronize-panes && tmux display 'Synchronize panes toggled'"
       '';
 
-    plugins = with pkgs.tmuxPlugins; [
-      cpu
-      battery
-      tmux-sessionx
-      tmux-which-key
+    plugins = [
+      pkgs.tmuxPlugins.cpu
+      pkgs.tmuxPlugins.battery
+      pkgs.tmuxPlugins.tmux-sessionx
+      pkgs.tmuxPlugins.tmux-which-key
       {
-        plugin = catppuccin;
+        plugin = pkgs.tmuxPlugins.catppuccin;
         extraConfig = attrsToGlobals {
           "@catppuccin_flavor" = "'mocha'";
         };

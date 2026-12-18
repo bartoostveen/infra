@@ -56,21 +56,21 @@ in
         }
       ];
     };
-    runtimePackages = with pkgs; [
-      bash
-      cargo
-      nix
-      git
-      gnupg
-      nodejs
-      bun
-      pnpm
-      go
-      phpPackages.composer
-      gradle
-      openjdk25_headless
-      python314
-      uv
+    runtimePackages = [
+      pkgs.bash
+      pkgs.cargo
+      pkgs.nix
+      pkgs.git
+      pkgs.gnupg
+      pkgs.nodejs
+      pkgs.bun
+      pkgs.pnpm
+      pkgs.go
+      pkgs.phpPackages.composer
+      pkgs.gradle
+      pkgs.openjdk25_headless
+      pkgs.python314
+      pkgs.uv
     ];
   };
 

@@ -110,50 +110,48 @@ in
     documentation.nixos.enable = false;
 
     environment = {
-      systemPackages =
-        with pkgs;
-        [
-          curl
-          iftop
-          wget
-          # https://nixos.org/manual/nixos/unstable/#module-services-postgres-upgrading
-        ]
-        ++ (
-          let
-            cfg = config.services.postgresql;
-            # nixos/modules/services/databases/postgresql.nix
-            newPostgresUnwrapped = pkgs.postgresql_19;
-            withJit = if cfg.enableJIT then newPostgresUnwrapped.withJIT else newPostgresUnwrapped.withoutJIT;
-            newPostgres = if cfg.extensions == [ ] then withJit else withJit.withPackages cfg.extensions;
-          in
-          lib.optional (newPostgres.version != cfg.finalPackage.version && config.services.postgresql.enable)
-            (
-              pkgs.writeScriptBin "upgrade-pg-cluster" ''
-                set -eux
+      systemPackages = [
+        pkgs.curl
+        pkgs.iftop
+        pkgs.wget
+        # https://nixos.org/manual/nixos/unstable/#module-services-postgres-upgrading
+      ]
+      ++ (
+        let
+          cfg = config.services.postgresql;
+          # nixos/modules/services/databases/postgresql.nix
+          newPostgresUnwrapped = pkgs.postgresql_19;
+          withJit = if cfg.enableJIT then newPostgresUnwrapped.withJIT else newPostgresUnwrapped.withoutJIT;
+          newPostgres = if cfg.extensions == [ ] then withJit else withJit.withPackages cfg.extensions;
+        in
+        lib.optional (newPostgres.version != cfg.finalPackage.version && config.services.postgresql.enable)
+          (
+            pkgs.writeScriptBin "upgrade-pg-cluster" ''
+              set -eux
 
-                pushd /var/lib/postgresql
-                systemctl stop postgresql
+              pushd /var/lib/postgresql
+              systemctl stop postgresql
 
-                export NEWDATA="/var/lib/postgresql/${newPostgres.psqlSchema}"
-                export NEWBIN="${newPostgres}/bin"
+              export NEWDATA="/var/lib/postgresql/${newPostgres.psqlSchema}"
+              export NEWBIN="${newPostgres}/bin"
 
-                export OLDDATA="${cfg.dataDir}"
-                export OLDBIN="${cfg.finalPackage}/bin"
+              export OLDDATA="${cfg.dataDir}"
+              export OLDBIN="${cfg.finalPackage}/bin"
 
-                install -d -m 0700 -o postgres -g postgres "$NEWDATA"
-                cd "$NEWDATA"
-                sudo -u postgres "$NEWBIN/initdb" -D "$NEWDATA" ${lib.escapeShellArgs cfg.initdbArgs}
+              install -d -m 0700 -o postgres -g postgres "$NEWDATA"
+              cd "$NEWDATA"
+              sudo -u postgres "$NEWBIN/initdb" -D "$NEWDATA" ${lib.escapeShellArgs cfg.initdbArgs}
 
-                sudo -u postgres "$NEWBIN/pg_upgrade" \
-                  --old-datadir "$OLDDATA" --new-datadir "$NEWDATA" \
-                  --old-bindir "$OLDBIN" --new-bindir "$NEWBIN" \
-                  "$@"
+              sudo -u postgres "$NEWBIN/pg_upgrade" \
+                --old-datadir "$OLDDATA" --new-datadir "$NEWDATA" \
+                --old-bindir "$OLDBIN" --new-bindir "$NEWBIN" \
+                "$@"
 
-                rm delete_old_cluster.sh || true
-                popd
-              ''
-            )
-        );
+              rm delete_old_cluster.sh || true
+              popd
+            ''
+          )
+      );
       variables.NH_SHOW_ACTIVATION_LOGS = 1;
     };
   };

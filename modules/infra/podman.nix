@@ -25,8 +25,8 @@
     allowedTCPPorts = [ 53 ];
   };
 
-  environment.systemPackages = with pkgs; [
-    dive
-    podman-compose
+  environment.systemPackages = [
+    pkgs.dive
+    pkgs.podman-compose
   ];
 }

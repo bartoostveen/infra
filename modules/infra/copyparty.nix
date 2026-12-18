@@ -208,6 +208,6 @@ in
       restartUnits = [ "copyparty.service" ];
     };
 
-    environment.systemPackages = with pkgs; [ copyparty ];
+    environment.systemPackages = [ pkgs.copyparty ];
   };
 }

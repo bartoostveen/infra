@@ -22,10 +22,10 @@
   isoImage.squashfsCompression = "gzip -Xcompression-level 1";
 
   environment = {
-    systemPackages = with pkgs; [
-      alacritty
-      gh
-      git
+    systemPackages = [
+      pkgs.alacritty
+      pkgs.gh
+      pkgs.git
     ];
     variables.NH_SHOW_ACTIVATION_LOGS = 1;
   };

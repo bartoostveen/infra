@@ -10,9 +10,9 @@
     inputs.plasma-manager.homeModules.plasma-manager
   ];
 
-  home.packages = with pkgs; [
-    kdePackages.breeze-gtk
-    kdePackages.kde-gtk-config
+  home.packages = [
+    pkgs.kdePackages.breeze-gtk
+    pkgs.kdePackages.kde-gtk-config
   ];
 
   programs.plasma = {

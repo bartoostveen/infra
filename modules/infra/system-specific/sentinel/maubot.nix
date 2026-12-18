@@ -10,19 +10,6 @@ let
   domain = "maubot.bartoostveen.nl";
 
   inherit (config.services.maubot.package) plugins;
-
-  sed = plugins.sed.overrideAttrs {
-    src = pkgs.fetchFromGitHub {
-      owner = "maubot";
-      repo = "sed";
-      rev = "44865efc916c41ddfdfccadf72a2d8372381d064";
-      hash = "sha256-j1/vqJPnOWRDqiRVW947HgZW/HvsHli20+q0cP4mj7E=";
-    };
-  };
-
-  factorial = plugins.factorial.overrideAttrs {
-    patches = [ ./0001-fix-don-t-respond-to-notices.patch ];
-  };
 in
 {
   imports = [
@@ -32,35 +19,35 @@ in
   services.maubot = {
     enable = true;
     configMutable = false;
-    pythonPackages = with pkgs.python3Packages; [
-      semver
-      sqlalchemy_1_4
+    pythonPackages = [
+      pkgs.python3Packages.semver
+      pkgs.python3Packages.sqlalchemy_1_4
     ];
-    plugins = with plugins; [
+    plugins = [
       # keep-sorted start
-      alertbot
-      autoreply
-      choose
-      communitybot
-      dice
-      disruptor
-      echo
-      factorial
-      github
-      gitlab
-      join
-      karma
-      media
       pkgs.local.maubot-alternatingcaps
       pkgs.local.maubot-forgejo
-      reactbot
-      reminder
-      rss
-      rsvc
-      sed
-      tex
-      urlpreview
-      wolframalpha
+      plugins.alertbot
+      plugins.autoreply
+      plugins.choose
+      plugins.communitybot
+      plugins.dice
+      plugins.disruptor
+      plugins.echo
+      plugins.factorial
+      plugins.github
+      plugins.gitlab
+      plugins.join
+      plugins.karma
+      plugins.media
+      plugins.reactbot
+      plugins.reminder
+      plugins.rss
+      plugins.rsvc
+      plugins.sed
+      plugins.tex
+      plugins.urlpreview
+      plugins.wolframalpha
       # keep-sorted end
     ];
     settings = {

@@ -100,23 +100,23 @@ in
 
         nameValuePair "runner${n}" {
           enable = true;
-          hostPackages = with pkgs; [
+          hostPackages = [
             # keep-sorted start
-            bash
             config.nix.package
-            coreutils
-            curl
-            gawk
-            gitFull
-            gnupg
-            gnused
-            jq
-            nodejs
-            openssh
-            unzip
-            wget
-            which
-            zip
+            pkgs.bash
+            pkgs.coreutils
+            pkgs.curl
+            pkgs.gawk
+            pkgs.gitFull
+            pkgs.gnupg
+            pkgs.gnused
+            pkgs.jq
+            pkgs.nodejs
+            pkgs.openssh
+            pkgs.unzip
+            pkgs.wget
+            pkgs.which
+            pkgs.zip
             # keep-sorted end
           ];
           secrets.server.connections.default.token_url =

@@ -34,7 +34,7 @@
     ];
   };
 
-  environment.systemPackages = with pkgs; [
-    kdePackages.skanpage
+  environment.systemPackages = [
+    pkgs.kdePackages.skanpage
   ];
 }

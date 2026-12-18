@@ -23,9 +23,9 @@
     allowedTCPPorts = [ 53 ];
   };
 
-  environment.systemPackages = with pkgs; [
-    distrobox
-    boxbuddy
-    podman-compose
+  environment.systemPackages = [
+    pkgs.distrobox
+    pkgs.boxbuddy
+    pkgs.podman-compose
   ];
 }

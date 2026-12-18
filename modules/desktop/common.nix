@@ -24,8 +24,8 @@ in
   boot.plymouth = {
     enable = true;
     theme = "nixos-bgrt";
-    themePackages = with pkgs; [
-      nixos-bgrt-plymouth
+    themePackages = [
+      pkgs.nixos-bgrt-plymouth
     ];
   };
 
@@ -34,29 +34,29 @@ in
   services.resolved.enable = lib.mkDefault true;
   services.kresd.enable = lib.mkForce false;
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = [
     # keep-sorted start
-    age
-    copyparty
-    curl
-    deploy-rs
-    file
-    git
-    man-pages
-    nix-auth
-    nix-inspect
-    nix-output-monitor
-    nixd
-    nixfmt
-    sops
-    wget
+    pkgs.age
+    pkgs.copyparty
+    pkgs.curl
+    pkgs.deploy-rs
+    pkgs.file
+    pkgs.git
+    pkgs.man-pages
+    pkgs.nix-auth
+    pkgs.nix-inspect
+    pkgs.nix-output-monitor
+    pkgs.nixd
+    pkgs.nixfmt
+    pkgs.sops
+    pkgs.wget
     # keep-sorted end
-    (writeShellApplication {
+    (pkgs.writeShellApplication {
       name = "minikube";
-      runtimeEnv.LD_LIBRARY_PATH = makeLibraryPath [ libvirt ];
+      runtimeEnv.LD_LIBRARY_PATH = makeLibraryPath [ pkgs.libvirt ];
       runtimeInputs = [
-        libvirt
-        minikube
+        pkgs.libvirt
+        pkgs.minikube
       ];
       text = ''
         minikube "$@"

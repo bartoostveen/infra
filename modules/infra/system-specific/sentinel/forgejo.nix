@@ -112,7 +112,7 @@ in
     requires = [ "sops-install-secrets.service" ];
 
     environment.GNUPGHOME = config.systemd.services.forgejo.environment.GNUPGHOME;
-    path = with pkgs; [ gnupg ];
+    path = [ pkgs.gnupg ];
 
     script = "gpg --import ${config.sops.secrets.forgejo-signing-key.path}";
 

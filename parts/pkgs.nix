@@ -53,13 +53,17 @@ in
         nixpkgsPr = ghPr "NixOS" "nixpkgs";
       };
 
-      nixpkgsPatches = with patchFetchers; [
-        (nixpkgsPr 576589 "sha256-QQhY0YEqbix/6mSyNPrOuJI/vvm3T6W9NykrDbO64p4=")
-        (nixpkgsPr 599846 "sha256-DZmQEfmMKpmLlMm5xMT+q8OrAXi3n/A6IwbLmhYGGw4=")
-        (nixpkgsPr 603790 "sha256-+94OZ7LU6/0k4mzy1mVCt8PK6X8d+K76gfi60n4wLe8=")
-        (nixpkgsPr 603918 "sha256-j/ME2G1PcwemLAiMOpL9q2v/xPojN9da42/9hofEqPI=")
-        ./revert-direnv-bump.patch
-      ];
+      nixpkgsPatches =
+        let
+          inherit (patchFetchers) nixpkgsPr;
+        in
+        [
+          (nixpkgsPr 576589 "sha256-QQhY0YEqbix/6mSyNPrOuJI/vvm3T6W9NykrDbO64p4=")
+          (nixpkgsPr 599846 "sha256-DZmQEfmMKpmLlMm5xMT+q8OrAXi3n/A6IwbLmhYGGw4=")
+          (nixpkgsPr 603790 "sha256-+94OZ7LU6/0k4mzy1mVCt8PK6X8d+K76gfi60n4wLe8=")
+          (nixpkgsPr 603918 "sha256-j/ME2G1PcwemLAiMOpL9q2v/xPojN9da42/9hofEqPI=")
+          ./revert-direnv-bump.patch
+        ];
 
       patchedNixpkgs = patchInput smallPkgs nixpkgsPatches inputs.nixpkgs;
     in
@@ -126,44 +130,42 @@ in
           '';
           runtimeInputs = [
             inputs.dtomvan-packages.packages.${pkgs.stdenv.hostPlatform.system}.sshp
+
             pkgs.jq
             pkgs.nix
           ];
         };
-        sops-rotate =
-          with pkgs;
-          writeShellApplication {
-            name = "sops-rotate";
-            text = ''
-              set -x
-              find secrets/**/*.secret -exec sops rotate -i {} ";"
-            '';
-            runtimeInputs = [
-              sops
-              findutils
-            ];
-          };
 
-        yaml2nix =
-          with pkgs;
-          writeShellApplication {
-            name = "yaml2nix";
-            text = ''
-              temp=$(mktemp)
-              yq . "$1" > "$temp"
-              nix \
-                --extra-experimental-features 'nix-command' \
-                eval --impure \
-                --expr "builtins.fromJSON (builtins.readFile \"""$temp""\")" | nixfmt | bat -l nix
-              rm "$temp"
-            '';
-            runtimeInputs = [
-              yq
-              nix
-              nixfmt
-              bat
-            ];
-          };
+        sops-rotate = pkgs.writeShellApplication {
+          name = "sops-rotate";
+          text = ''
+            set -x
+            find secrets/**/*.secret -exec sops rotate -i {} ";"
+          '';
+          runtimeInputs = [
+            pkgs.sops
+            pkgs.findutils
+          ];
+        };
+
+        yaml2nix = pkgs.writeShellApplication {
+          name = "yaml2nix";
+          text = ''
+            temp=$(mktemp)
+            yq . "$1" > "$temp"
+            nix \
+              --extra-experimental-features 'nix-command' \
+              eval --impure \
+              --expr "builtins.fromJSON (builtins.readFile \"""$temp""\")" | nixfmt | bat -l nix
+            rm "$temp"
+          '';
+          runtimeInputs = [
+            pkgs.bat
+            pkgs.nix
+            pkgs.nixfmt
+            pkgs.yq
+          ];
+        };
       };
     };
 }
