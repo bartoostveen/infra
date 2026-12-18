@@ -362,7 +362,7 @@ in
       compactor = {
         retention_enabled = true;
         compaction_interval = "10m";
-        delete_request_store = "gcs";
+        delete_request_store = "filesystem";
       };
       storage_config.filesystem.directory = "${config.services.loki.dataDir}/chunks";
     };
