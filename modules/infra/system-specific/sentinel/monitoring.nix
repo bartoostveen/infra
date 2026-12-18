@@ -344,7 +344,7 @@ in
           kvstore.store = "inmemory";
         };
         replication_factor = 1;
-        path_prefix = "/tmp/loki";
+        path_prefix = config.services.loki.dataDir;
       };
       schema_config.configs = [
         {
@@ -358,7 +358,12 @@ in
           };
         }
       ];
-      storage_config.filesystem.directory = "/tmp/loki/chunks";
+      limits_config.retention_period = "744h";
+      compactor = {
+        retention_enabled = true;
+        compaction_interval = "10m";
+      };
+      storage_config.filesystem.directory = "${config.services.loki.dataDir}/chunks";
     };
   };
 
