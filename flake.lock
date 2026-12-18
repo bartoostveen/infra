@@ -568,32 +568,6 @@
         "type": "github"
       }
     },
-    "nix-oci-lock": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797123530,
-        "narHash": "sha256-O3+J7Dhde3FU2geqM36JzR0O5cO2WCHrpYxUNoATxKE=",
-        "ref": "refs/heads/master",
-        "rev": "997947459c68bb3f6b539b3c31bed2e13502392e",
-        "revCount": 102,
-        "type": "git",
-        "url": "ssh://forgejo@git.bartoostveen.nl/bart/nix-oci-lock.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://forgejo@git.bartoostveen.nl/bart/nix-oci-lock.git"
-      }
-    },
     "nixos-facter-modules": {
       "locked": {
         "lastModified": 1773858690,
@@ -825,7 +799,6 @@
         "meowbot": "meowbot",
         "nix-auth": "nix-auth",
         "nix-index-database": "nix-index-database",
-        "nix-oci-lock": "nix-oci-lock",
         "nixos-facter-modules": "nixos-facter-modules",
         "nixos-mailserver": "nixos-mailserver",
         "nixos-small": "nixos-small",
