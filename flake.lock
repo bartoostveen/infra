@@ -593,11 +593,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796322278,
-        "narHash": "sha256-iRaTG8+VxU+vqKWbVaSTX0X30hR6IW7HfIoQww7UYfg=",
+        "lastModified": 1797554412,
+        "narHash": "sha256-14FrdJqjTwZYtwNJ5GEYg02bqYLMEBudjXyDnocLi44=",
         "ref": "ldap/email",
-        "rev": "a5618afb15c2e5336c88e7277c3383083f5f0cf9",
-        "revCount": 1111,
+        "rev": "d4c2c296e9261894d0795333cb68c7998b156df2",
+        "revCount": 1125,
         "type": "git",
         "url": "https://git.bartoostveen.nl/mirror/nixos-mailserver.git"
       },
