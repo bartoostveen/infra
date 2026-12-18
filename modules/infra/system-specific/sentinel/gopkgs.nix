@@ -37,7 +37,6 @@ in
           "cpanel-matrix"
           "invoice"
           "meowbot"
-          "nix-oci-lock"
           # keep-sorted end
         ]
         (
@@ -72,9 +71,5 @@ in
 #   meowbot = {
 #     import_path = "go.bartoostveen.nl/meowbot";
 #     repo_url = "https://git.bartoostveen.nl/bart/meowbot";
-#   };
-#   nix-oci-lock = {
-#     import_path = "go.bartoostveen.nl/nix-oci-lock";
-#     repo_url = "https://git.bartoostveen.nl/bart/nix-oci-lock";
 #   };
 # }
