@@ -23,6 +23,7 @@ in
 {
   imports = [
     inputs.sops-nix.nixosModules.sops
+    ../sops-age-keygen.nix
   ];
 
   options.infra = {
@@ -108,6 +109,8 @@ in
     zramSwap.enable = true;
 
     documentation.nixos.enable = false;
+
+    sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
     environment = {
       systemPackages = [

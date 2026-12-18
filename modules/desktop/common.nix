@@ -14,6 +14,7 @@ in
 {
   imports = [
     inputs.nix-index-database.nixosModules.default
+    ../sops-age-keygen.nix
   ];
 
   boot.loader.grub = {
@@ -142,6 +143,8 @@ in
     nixos.enable = false;
     dev.enable = true;
   };
+
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
   systemd.services.nix-daemon.serviceConfig.Slice = "-.slice";
   environment.variables = {
