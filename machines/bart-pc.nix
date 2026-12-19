@@ -64,7 +64,10 @@
 
   programs.steam.enable = true;
 
-  infra.wireguard.enable = true;
+  infra.wireguard = {
+    enable = true;
+    wgap = true;
+  };
 
   hardware.ckb-next.enable = true;
 

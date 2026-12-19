@@ -4,24 +4,37 @@
   wireguard,
   flakeRoot,
   inputs,
+  inputs',
   ...
 }:
 
 let
   cfg = config.infra.wireguard;
 
+  inherit (builtins)
+    # keep-sorted start
+    filter
+    head
+    pathExists
+    readFile
+    # keep-sorted end
+    ;
+
   inherit (lib)
     # keep-sorted start
     attrsToList
     filterAttrs
     flatten
+    listToAttrs
     mapAttrsToList
     mkDefault
     mkEnableOption
     mkForce
     mkIf
     mkOption
+    nameValuePair
     splitString
+    trim
     types
     # keep-sorted end
     ;
@@ -48,31 +61,49 @@ let
     ) nodes
     |> mapAttrsToList (_: n: n.ips)
     |> flatten
-    |> map (cidr: builtins.head (splitString "/" cidr));
+    |> map (cidr: head (splitString "/" cidr));
+
+  pubkeyOf = hostname: readFile /${flakeRoot}/secrets/wireguard/${hostname}.public |> trim;
 
   peersFor =
     hostname:
     attrsToList nodes
-    |> builtins.filter (
-      { name, value }: name != hostname && (nodes.${hostname} ? endpoint || value ? endpoint)
-    )
     |> map (
       { name, value }:
+
       {
         inherit name;
-        publicKey = builtins.readFile ../secrets/wireguard/${name}.public;
+        publicKey = pubkeyOf name;
         allowedIPs =
           if (value ? allowedIPs && !(nodes.${hostname} ? allowedIPs)) then value.allowedIPs else value.ips;
-        endpoint = mkIf (value ? endpoint) value.endpoint;
+        endpoint = if (value ? endpoint) then value.endpoint else null;
         persistentKeepalive = 25;
       }
     );
 
+  wgapPubkeys =
+    nodes
+    |> attrsToList
+    |> map (
+      { name, ... }:
+      let
+        path = /${flakeRoot}/secrets/wireguard/${name}.wgap.public;
+      in
+      if pathExists path then nameValuePair (pubkeyOf name) (readFile path |> trim) else null
+    )
+    |> filter (v: v != null)
+    |> listToAttrs;
+
   sopsSecret = "wg-${cfg.host}";
 in
 {
+  imports = [
+    inputs.bart-packages.nixosModules.wgap
+  ];
+
   options.infra.wireguard = {
     enable = mkEnableOption "WireGuard integration";
+    wgap = mkEnableOption "wgap peering integration";
     host = mkOption {
       description = "Hostname of this host";
       type = str;
@@ -130,6 +161,11 @@ in
         sopsFile = /${flakeRoot}/secrets/wireguard/private.${cfg.host}.secret;
         restartUnits = mkIf config.networking.wireguard.useNetworkd [ "systemd-networkd.service" ];
       };
+      secrets.wgap-secrets = mkIf cfg.wgap {
+        format = "binary";
+        sopsFile = /${flakeRoot}/secrets/wireguard/wgap.toml.${cfg.host}.secret;
+        reloadUnits = [ "wgap.service" ];
+      };
     };
 
     systemd.services.systemd-networkd = mkIf config.networking.wireguard.useNetworkd {
@@ -143,5 +179,15 @@ in
           dns = cfg.dns.servers;
           inherit (cfg.dns) domains;
         };
+
+    services.wgap = mkIf cfg.wgap {
+      enable = true;
+      package = inputs'.bart-packages.packages.wgap;
+      secretsFile = config.sops.secrets.wgap-secrets.path;
+      extraPeeringPubkeys = wgapPubkeys;
+      settings.local = {
+        inherit (cfg) interface;
+      };
+    };
   };
 }

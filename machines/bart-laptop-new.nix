@@ -69,7 +69,7 @@
         "172.30.149.116/32"
         "fd0d:c7a1:e166:ca6c::116/128"
       ];
-      listenPort = 51821;
+      listenPort = 51822;
       privateKeyFile = config.sops.secrets.wg-secret.path;
       peers = [
         {
@@ -95,7 +95,10 @@
     reloadUnits = [ "systemd-networkd.service" ];
   };
 
-  infra.wireguard.enable = true;
+  infra.wireguard = {
+    enable = true;
+    wgap = true;
+  };
   infra.backup.enableDefaults = true;
 
   programs.steam.enable = true;
