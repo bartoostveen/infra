@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797649081,
-        "narHash": "sha256-o7RJKAqiLNo+bWiu7kgk3W4drp3RHoj6RRYkFHGb5r0=",
+        "lastModified": 1797649636,
+        "narHash": "sha256-p1yZR5L1HlwahTe4P1M5sjkIwzO1pzsLoFJPyHnTs6c=",
         "ref": "refs/heads/master",
-        "rev": "73198a70e2f8926a2ccccb5f4415e211c30b8835",
-        "revCount": 479,
+        "rev": "8de96e0bdb11d8e6badc988591820359f9a6e404",
+        "revCount": 481,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/nix-packages.git"
       },

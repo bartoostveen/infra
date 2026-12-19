@@ -185,6 +185,10 @@ in
       package = inputs'.bart-packages.packages.wgap;
       secretsFile = config.sops.secrets.wgap-secrets.path;
       extraPeeringPubkeys = wgapPubkeys;
+      host = {
+        enable = true;
+        fallback = "remove";
+      };
       settings.local = {
         inherit (cfg) interface;
       };
