@@ -27,9 +27,10 @@ in
         AUTOMATIC_UPDATER_DISABLED = true;
       };
       plugins = {
+        antispam-bee = pkgs.local.wordpressPackages.plugins.antispam-bee.rc;
+
         inherit (pkgs.local.wordpressPackages.plugins)
           # keep-sorted start
-          antispam-bee
           contact-form-7
           generic-oidc
           gutenberg
