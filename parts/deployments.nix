@@ -8,7 +8,7 @@
         "bart-pc"
       ];
       server = [
-        "atlas"
+        # "atlas"
         "vector"
         "prism"
         "sentinel"
@@ -28,11 +28,11 @@
         sshUser = "bart";
         ip = wireguard.primaryIpOf "bart-pc";
       };
-      atlas = {
-        sshUser = "root";
-        system = "aarch64-linux";
-        ip = wireguard.primaryIpOf "atlas";
-      };
+      # atlas = {
+      #   sshUser = "root";
+      #   system = "aarch64-linux";
+      #   ip = wireguard.primaryIpOf "atlas";
+      # };
       sentinel = {
         sshUser = "root";
         ip = "sentinel.bartoostveen.nl";
