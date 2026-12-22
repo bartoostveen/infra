@@ -30,7 +30,7 @@ in
     ];
   };
 
-  boot.kernelPackages = smallPkgs.linuxKernel.packages.linux_7_3;
+  boot.kernelPackages = smallPkgs.linuxKernel.packages.linux_7_4;
 
   services.resolved.enable = lib.mkDefault true;
   services.kresd.enable = lib.mkForce false;
