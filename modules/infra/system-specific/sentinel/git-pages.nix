@@ -55,6 +55,8 @@ in
     };
   };
 
+  systemd.services.git-pages.serviceConfig.SystemCallFilter = "~uname:EPERM";
+
   security.acme.certs = genAttrs wildcardVHosts (h: {
     domain = "*.${h}";
     extraDomainNames = [ h ];
