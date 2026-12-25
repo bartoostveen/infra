@@ -112,8 +112,8 @@ in
           add_header Cache-Control "no-cache, no-store, must-revalidate";
           add_header Pragma "no-cache";
           add_header Expires "0";
+          add_header Accept-Encoding "";
           ${subFilter}
-          proxy_set_header Accept-Encoding "";
         '';
         locations."/static/".extraConfig = ''
           ${subFilter}

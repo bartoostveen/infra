@@ -42,7 +42,6 @@ in
           proxy_buffer_size 16k;
           proxy_busy_buffers_size 24k;
           proxy_pass_request_body off;
-          proxy_set_header content-length "";
           auth_request off;
         '';
       };

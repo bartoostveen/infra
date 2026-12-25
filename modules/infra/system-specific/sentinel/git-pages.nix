@@ -77,8 +77,8 @@ in
         proxyPass = "http://localhost:${toString port}";
         extraConfig = ''
           ssi on;
+          add_header Accept-Encoding "";
           proxy_pass_header Server;
-          proxy_set_header Accept-Encoding "";
           proxy_intercept_errors on;
         '';
       };

@@ -64,7 +64,6 @@ in
     rateLimit.enable = false;
     enableHSTS = true;
     serverAliases = [ "www.${domain}" ];
-    locations."/".proxyWebsockets = true;
   });
 
   infra.backup.jobs.state.paths = map (domain: "/var/lib/wordpress/${domain}") domains;
