@@ -132,7 +132,7 @@ in
           direct_media_auto_request = true;
           disable_status_broadcast_send = true;
           disable_view_once = false;
-          displayname_template = "{{or .BusinessName .PushName .Phone .RedactedPhone \"Unknown user\"}} (WA)";
+          displayname_template = "{{or .FullName .BusinessName .PushName .Phone .RedactedPhone \"Unknown user\"}} (WA)";
           enable_status_broadcast = true;
           extev_polls = false;
           force_active_delivery_receipts = false;
