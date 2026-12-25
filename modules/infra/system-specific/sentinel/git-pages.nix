@@ -55,7 +55,10 @@ in
     };
   };
 
-  systemd.services.git-pages.serviceConfig.SystemCallFilter = "~uname:EPERM";
+  systemd.services.git-pages.serviceConfig = {
+    SystemCallFilter = "~uname:EPERM";
+    ProcSubset = "pid";
+  };
 
   security.acme.certs = genAttrs wildcardVHosts (h: {
     domain = "*.${h}";
