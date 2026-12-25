@@ -39,6 +39,7 @@ in
     discord.enable = false;
     signal.enable = true;
     telegram.enable = true;
+    whatsapp.enable = true;
     cinny = {
       enable = true;
       package = pkgs.local.sable.override {

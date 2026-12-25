@@ -28,6 +28,7 @@ in
     ./livekit.nix
     ./signal.nix
     ./telegram.nix
+    ./whatsapp.nix
   ];
 
   options.infra.matrix = {
@@ -58,6 +59,7 @@ in
     discord.enable = mkEnableOption "Discord bridge";
     signal.enable = mkEnableOption "Signal bridge";
     telegram.enable = mkEnableOption "Telegram bridge";
+    whatsapp.enable = mkEnableOption "WhatsApp bridge";
     element = {
       enable = mkEnableOption "Element web client";
       package = mkPackageOption pkgs "element-web" { };
