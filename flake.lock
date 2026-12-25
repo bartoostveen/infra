@@ -872,11 +872,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797666009,
-        "narHash": "sha256-gPhZtT84P9Pfr4iiGoQPn3jgxgXrdl/mejqc9wBjgiU=",
+        "lastModified": 1798188568,
+        "narHash": "sha256-zR9G53h4TAvsmN52sMBS+rL/vtlmomckxqg9Fj0D1aY=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "de366177c8e99842f0abb5cc74fcff8dadda5e9e",
+        "rev": "cd348bd66904e06aa4b086710f02488146d47b65",
         "type": "github"
       },
       "original": {
@@ -981,11 +981,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798150581,
-        "narHash": "sha256-vlB0gSmWK+73q0eUC8vEENIR7KQ5+zS2vB6MQ45ytWo=",
+        "lastModified": 1798205031,
+        "narHash": "sha256-SHm2ivNnSoNl3ow7kYaicge6gpO9r6/JhYc0V/MNypk=",
         "ref": "refs/heads/master",
-        "rev": "3d2776f0db229173ed1ba02c37b0ed622ce18257",
-        "revCount": 87,
+        "rev": "735167161b0f618c1d0a48ec4cf412aaed9af590",
+        "revCount": 89,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/ta-schedule.git"
       },
