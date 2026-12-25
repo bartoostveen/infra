@@ -623,6 +623,8 @@ in
           RestrictSUIDSGID = true;
           SystemCallArchitectures = "native";
           UMask = 27;
+          # Nothing in AutoKuma handles SIGTERM/SIGINT
+          KillSignal = "SIGKILL";
         };
       }
     ) (filterAttrs (_: value: value.enable) cfg.instances);
