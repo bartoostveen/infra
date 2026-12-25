@@ -102,6 +102,8 @@ in
   };
 
   config.services.nginx.commonHttpConfig = ''
+    add_header_inherit merge;
+
     geo $whitelist {
       default 0;
       127.0.0.0/24 1;
