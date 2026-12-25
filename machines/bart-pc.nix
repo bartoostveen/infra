@@ -62,6 +62,11 @@
     options nvidia NVreg_PreserveVideoMemoryAllocations=1
   '';
 
+  services.prometheus.exporters = {
+    systemd.enable = true;
+    node.enable = true;
+  };
+
   programs.steam.enable = true;
 
   infra.wireguard = {
