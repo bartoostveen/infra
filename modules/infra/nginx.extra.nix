@@ -110,7 +110,7 @@ in
     }
 
     map $whitelist $limit {
-      0 $binary_remote_addr;
+      default $binary_remote_addr;
       1 "";
     }
 
