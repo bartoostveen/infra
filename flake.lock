@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798022307,
-        "narHash": "sha256-ng0eooisZMOjJFHK4SnWzIM06XSvW9cfgdT/kBplqow=",
+        "lastModified": 1798202713,
+        "narHash": "sha256-K5PqDLDyD0GRaLGGxro/AGDALbxfujSgFRgkqrIWYcQ=",
         "ref": "refs/heads/master",
-        "rev": "b41f4396a089efcc232b9702be77d2e02b3e5a61",
-        "revCount": 488,
+        "rev": "02650500f0fd23242e613609d05b298ddc997293",
+        "revCount": 499,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/nix-packages.git"
       },
@@ -661,11 +661,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
@@ -688,11 +688,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797811438,
-        "narHash": "sha256-9MGZFuUV2cVJapznpO3KelR3CIw0FWKHALJm8hTqF/Y=",
+        "lastModified": 1798200739,
+        "narHash": "sha256-0LaaCei2HbId8stkfek9q88u1Fx7gyWwGuAzMICD1+o=",
         "ref": "refs/heads/master",
-        "rev": "3022608ea69c46edc3e0fbeb0ad73e29ed4555db",
-        "revCount": 228,
+        "rev": "f24991828c8b00ef6f83eabe231e37b577ce371b",
+        "revCount": 229,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/omeduoweb"
       },
@@ -938,11 +938,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797820607,
-        "narHash": "sha256-sDyYFPVn1+oMbMQyTBemFY7yQUg9gdIXWDh8FCm2Bro=",
+        "lastModified": 1798169884,
+        "narHash": "sha256-GVPBVf1W/HwaICYmiPqXqTSns9tFxEB5FKj8tI9dzRQ=",
         "owner": "nix-community",
         "repo": "srvos",
-        "rev": "bcaa6266427d0390704e6c72058037130a656864",
+        "rev": "09c824a3f9fa15ba4c6a9cfd6a7242cdc8e50a69",
         "type": "github"
       },
       "original": {
@@ -981,11 +981,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797807709,
-        "narHash": "sha256-lHfHN19BH1EBYs57NWVIWyFy8lRTBopYuODxRlgV8Cc=",
+        "lastModified": 1798150581,
+        "narHash": "sha256-vlB0gSmWK+73q0eUC8vEENIR7KQ5+zS2vB6MQ45ytWo=",
         "ref": "refs/heads/master",
-        "rev": "72549c6e4c85355be83c413546d207346988cad9",
-        "revCount": 86,
+        "rev": "3d2776f0db229173ed1ba02c37b0ed622ce18257",
+        "revCount": 87,
         "type": "git",
         "url": "ssh://forgejo@git.bartoostveen.nl/bart/ta-schedule.git"
       },
