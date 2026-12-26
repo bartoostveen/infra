@@ -1,4 +1,5 @@
 {
+  options,
   config,
   flakeRoot,
   ...
@@ -36,7 +37,7 @@ in
     interfaces.wg-infra.ips = config.networking.wireguard.interfaces.wg-koen.ips;
   };
 
-  infra.wireguardDns.extraRecords.wg-koen = {
+  infra.${if options ? infra.wireguardDns then "wireguardDns" else null}.extraRecords.wg-koen = {
     rammelbak = [ "10.96.4.2" ];
   };
 
