@@ -15,8 +15,8 @@ let
     mkIf
     mkOption
     optionalAttrs
-    splitString
     removePrefix
+    splitString
     types
     # keep-sorted end
     ;
