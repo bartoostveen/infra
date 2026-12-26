@@ -21,10 +21,11 @@ in
       privateKeyFile = config.sops.secrets.wg-secret-koen.path;
       peers = [
         {
+          name = "trekbak";
           publicKey = "Ej7DYCwaF2RM5PuspVTmIXtgvEozgwMapUBfXClVtxE=";
           presharedKeyFile = config.sops.secrets.wg-psk-koen.path;
           allowedIPs = [
-            "10.94.8.0/25"
+            "10.94.8.1/25"
           ];
           endpoint = "46.224.181.108:51822";
           persistentKeepalive = 25;
@@ -33,6 +34,10 @@ in
     };
 
     interfaces.wg-infra.ips = config.networking.wireguard.interfaces.wg-koen.ips;
+  };
+
+  infra.wireguardDns.extraRecords.wg-koen = {
+    rammelbak = [ "10.96.4.2" ];
   };
 
   sops.secrets.wg-secret-koen = {

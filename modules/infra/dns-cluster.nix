@@ -53,12 +53,6 @@ in
       description = "Replication role of this authoritative DNS server.";
     };
 
-    interface = mkOption {
-      type = str;
-      default = config.infra.wireguard.interface or "wg-infra";
-      description = "WireGuard interface name to read host IPs from.";
-    };
-
     domain = mkOption {
       type = str;
       default = "infra";
@@ -83,16 +77,8 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = config.networking.wireguard.interfaces ? ${cfg.interface};
-        message = "infra.dnsCluster requires networking.wireguard.interfaces.${cfg.interface} to be configured.";
-      }
-    ];
-
     infra.wireguardDns = {
       enable = cfg.role == "primary";
-      interfaces = [ cfg.interface ];
       inherit (cfg)
         domain
         nameservers

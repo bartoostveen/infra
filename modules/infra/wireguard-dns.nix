@@ -11,24 +11,26 @@ let
   inherit (lib)
     # keep-sorted start
     hasInfix
-    hasSuffix
     mkEnableOption
     mkIf
     mkOption
     optionalAttrs
+    splitString
     removePrefix
-    removeSuffix
     types
     # keep-sorted end
     ;
 
   inherit (types)
     # keep-sorted start
+    attrsOf
     int
     listOf
     str
     # keep-sorted end
     ;
+
+  stripCidr = cidr: builtins.head (splitString "/" cidr);
 
   entriesForInterface =
     iface:
@@ -39,25 +41,46 @@ let
         |> builtins.filter (
           name: inputs.self.nixosConfigurations.${name}.config.networking.wireguard.interfaces ? ${iface}
         );
+      hostsWithExtra =
+        inputs.self.nixosConfigurations
+        |> builtins.attrNames
+        |> builtins.filter (
+          name:
+          let
+            c = inputs.self.nixosConfigurations.${name}.config;
+          in
+          c ? infra && c.infra ? wireguardDns && c.infra.wireguardDns.extraRecords ? ${iface}
+        );
+      ifaceEntries = builtins.concatMap (
+        name:
+        let
+          wgIface = inputs.self.nixosConfigurations.${name}.config.networking.wireguard.interfaces.${iface};
+          localEntry = {
+            inherit name;
+            value = extractRecords wgIface.ips;
+          };
+          peerEntries =
+            wgIface.peers
+            |> builtins.filter (peer: peer.name != null)
+            |> map (peer: {
+              inherit (peer) name;
+              value = extractRecords peer.allowedIPs;
+            });
+        in
+        [ localEntry ] ++ peerEntries
+      ) hostsWithIface;
+      extraEntries = builtins.concatMap (
+        name:
+        let
+          records = inputs.self.nixosConfigurations.${name}.config.infra.wireguardDns.extraRecords.${iface};
+        in
+        lib.mapAttrsToList (host: ips: {
+          name = host;
+          value = extractRecords ips;
+        }) records
+      ) hostsWithExtra;
     in
-    builtins.concatMap (
-      name:
-      let
-        wgIface = inputs.self.nixosConfigurations.${name}.config.networking.wireguard.interfaces.${iface};
-        localEntry = {
-          inherit name;
-          value = extractRecords wgIface.ips;
-        };
-        peerEntries =
-          wgIface.peers
-          |> builtins.filter (peer: peer.name != null)
-          |> map (peer: {
-            inherit (peer) name;
-            value = extractRecords peer.allowedIPs;
-          });
-      in
-      [ localEntry ] ++ peerEntries
-    ) hostsWithIface;
+    ifaceEntries ++ extraEntries;
 
   zoneForInterface =
     iface:
@@ -123,21 +146,10 @@ let
       map (ip: mkPtrZone { inherit ip fqdn; }) (v4s ++ v6s)
     ) entries;
 
-  stripHostCidr =
-    cidr:
-    if hasSuffix "/32" cidr then
-      removeSuffix "/32" cidr
-    else if hasSuffix "/128" cidr then
-      removeSuffix "/128" cidr
-    else if !(hasInfix "/" cidr) then
-      cidr
-    else
-      null;
-
   extractRecords =
     ips:
     let
-      hostIps = builtins.filter (x: x != null) (map stripHostCidr ips);
+      hostIps = builtins.filter (x: x != null) (map stripCidr ips);
       ipv4s = builtins.filter (ip: !(hasInfix ":" ip)) hostIps;
       ipv6s = builtins.filter (ip: hasInfix ":" ip) hostIps;
     in
@@ -156,11 +168,14 @@ let
 in
 {
   options.infra.wireguardDns = {
-    enable = mkEnableOption "Synchronize WireGuard interface peers to PowerDNS";
+    enable = mkEnableOption "synchronizing WireGuard interface peers to PowerDNS";
 
     interfaces = mkOption {
       type = listOf str;
-      default = [ (config.infra.wireguard.interface or "wg-infra") ];
+      default = [
+        "wg-infra"
+        "wg-koen"
+      ];
       description = "WireGuard interfaces in networking.wireguard.interfaces to read hosts and peers from.";
     };
 
@@ -197,6 +212,17 @@ in
       type = str;
       default = "hostmaster@bartoostveen.nl";
       description = "SOA admin email address.";
+    };
+
+    extraRecords = mkOption {
+      type = attrsOf (attrsOf (listOf str));
+      default = { };
+      example = {
+        wg-koen = {
+          rammelbak = [ "10.96.4.2" ];
+        };
+      };
+      description = "Additional hostname to IP mappings per WireGuard interface (e.g. hosts routed behind a peer).";
     };
   };
 
