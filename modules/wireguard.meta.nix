@@ -49,6 +49,8 @@ let
       ips = [
         "10.0.0.5/32"
         "fd42:42:42::5/128"
+        # Route wg-koen to everyone who peers with vector through wg-infra
+        "10.94.8.128/24"
       ];
       endpoint = endpointFor "vector";
     };

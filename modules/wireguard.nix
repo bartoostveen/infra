@@ -72,11 +72,21 @@ let
     |> map (
       { name, value }:
 
+      let
+        endpoint = if (value ? endpoint) then value.endpoint else null;
+      in
       {
         inherit name;
         publicKey = pubkeyOf name;
         allowedIPs =
-          (if (value ? allowedIPs && !(nodes.${hostname} ? allowedIPs)) then value.allowedIPs else value.ips)
+          (
+            if endpoint == null then
+              [ ]
+            else if (value ? allowedIPs && !(nodes.${hostname} ? allowedIPs)) then
+              value.allowedIPs
+            else
+              value.ips
+          )
           ++ (
             # Route wg-koen ips through wg-infra, if wg-koen exists, this is nasty, TODO: maybe clean up
             let
@@ -84,7 +94,7 @@ let
             in
             if (configs ? ${name} && wg ? wg-koen) then wg.wg-koen.ips else [ ]
           );
-        endpoint = if (value ? endpoint) then value.endpoint else null;
+        inherit endpoint;
         persistentKeepalive = 25;
       }
     );
