@@ -1,0 +1,47 @@
+{
+  config,
+  flakeRoot,
+  ...
+}:
+
+let
+  ip = {
+    vector = "10.94.8.128/32";
+    beacon = "10.94.8.129/32";
+  };
+in
+{
+  networking.wireguard = {
+    useNetworkd = true;
+    interfaces.wg-koen = {
+      ips = [
+        ip.${config.networking.hostName}
+      ];
+      listenPort = 51822;
+      privateKeyFile = config.sops.secrets.wg-secret-koen.path;
+      peers = [
+        {
+          publicKey = "Ej7DYCwaF2RM5PuspVTmIXtgvEozgwMapUBfXClVtxE=";
+          presharedKeyFile = config.sops.secrets.wg-psk-koen.path;
+          allowedIPs = [
+            "10.94.8.0/25"
+          ];
+          endpoint = "46.224.181.108:51822";
+          persistentKeepalive = 25;
+        }
+      ];
+    };
+  };
+
+  sops.secrets.wg-secret-koen = {
+    sopsFile = /${flakeRoot}/secrets/wireguard/koen/${config.networking.hostName}.secret;
+    format = "binary";
+    reloadUnits = [ "systemd-networkd.service" ];
+  };
+
+  sops.secrets.wg-psk-koen = {
+    sopsFile = /${flakeRoot}/secrets/wireguard/koen/psk.secret;
+    format = "binary";
+    reloadUnits = [ "systemd-networkd.service" ];
+  };
+}

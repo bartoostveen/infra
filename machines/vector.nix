@@ -45,6 +45,8 @@
     ../modules/infra/system-specific/vector/vert.nix
     ../modules/infra/system-specific/vector/wordpress.nix
     # keep-sorted end
+
+    ../modules/infra/koen
   ];
 
   facter.reportPath = ./vector.json;

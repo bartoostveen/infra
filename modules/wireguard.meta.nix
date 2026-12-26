@@ -74,6 +74,13 @@ rec {
       ];
       # endpoint = "${connectivity.ipsFor "prism" |> first}:${toString listenPort}";
     };
+
+    beacon = {
+      ips = [
+        "10.0.0.9/32"
+        "fd42:42:42::9/128"
+      ];
+    };
   };
 
   primaryIpOf =

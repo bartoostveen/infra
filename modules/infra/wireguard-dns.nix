@@ -103,6 +103,7 @@ in
         "sentinel"
         "vector"
         "prism"
+        # "beacon"
       ];
       description = "Hostnames of authoritative nameservers for the zone.";
     };
