@@ -53,6 +53,12 @@ in
       description = "Replication role of this authoritative DNS server.";
     };
 
+    interface = mkOption {
+      type = str;
+      default = config.infra.wireguard.interface or "wg-infra";
+      description = "WireGuard interface name to read host IPs from.";
+    };
+
     domain = mkOption {
       type = str;
       default = "infra";
