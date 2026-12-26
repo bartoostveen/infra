@@ -139,7 +139,10 @@ in
       domains = mkOption {
         description = "Search and routing domains for the WireGuard interface";
         type = listOf str;
-        default = [ "infra" ];
+        default = [
+          "infra"
+          "koen"
+        ];
       };
     };
   };

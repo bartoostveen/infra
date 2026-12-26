@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  wireguard,
+  inputs,
   ...
 }:
 
@@ -26,8 +26,14 @@ let
     # keep-sorted end
     ;
 
-  host = config.infra.wireguard.host;
+  host = config.networking.hostName;
   otherHosts = builtins.filter (name: name != host) cfg.nameservers;
+
+  stripCidr = cidr: builtins.head (splitString "/" cidr);
+  ipsOf =
+    name:
+    inputs.self.nixosConfigurations.${name}.config.networking.wireguard.interfaces.${cfg.interface}.ips;
+  primaryIpOf = name: stripCidr (builtins.head (ipsOf name));
 in
 {
   imports = [
@@ -45,6 +51,12 @@ in
       ];
       default = "autosecondary";
       description = "Replication role of this authoritative DNS server.";
+    };
+
+    interface = mkOption {
+      type = str;
+      default = config.infra.wireguard.interface or "wg-infra";
+      description = "WireGuard interface name to read host IPs from.";
     };
 
     domain = mkOption {
@@ -73,13 +85,14 @@ in
   config = mkIf cfg.enable {
     assertions = [
       {
-        assertion = config.infra.wireguard.enable;
-        message = "infra.dnsCluster requires infra.wireguard.enable = true.";
+        assertion = config.networking.wireguard.interfaces ? ${cfg.interface};
+        message = "infra.dnsCluster requires networking.wireguard.interfaces.${cfg.interface} to be configured.";
       }
     ];
 
     infra.wireguardDns = {
       enable = cfg.role == "primary";
+      interfaces = [ cfg.interface ];
       inherit (cfg)
         domain
         nameservers
@@ -90,18 +103,18 @@ in
     infra.powerdns = {
       enable = true;
       inherit (cfg) role;
-      listenAddresses = map (cidr: builtins.head (splitString "/" cidr)) wireguard.nodes.${host}.ips;
+      listenAddresses = map stripCidr (ipsOf host);
       allowAxfrIps = mkIf (cfg.role == "primary") (
         [
           "127.0.0.0/8"
           "::1"
         ]
-        ++ builtins.concatMap (name: wireguard.nodes.${name}.ips) otherHosts
+        ++ builtins.concatMap ipsOf otherHosts
       );
-      alsoNotify = mkIf (cfg.role == "primary") (map wireguard.primaryIpOf otherHosts);
+      alsoNotify = mkIf (cfg.role == "primary") (map primaryIpOf otherHosts);
       autoprimaries = mkIf (cfg.role == "autosecondary") [
         {
-          ip = wireguard.primaryIpOf cfg.primary;
+          ip = primaryIpOf cfg.primary;
           nameserver = "${cfg.primary}.${cfg.domain}.";
         }
       ];

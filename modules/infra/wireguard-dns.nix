@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  inputs,
   ...
 }:
 
@@ -15,6 +16,7 @@ let
     mkIf
     mkOption
     optionalAttrs
+    removePrefix
     removeSuffix
     types
     # keep-sorted end
@@ -28,8 +30,98 @@ let
     # keep-sorted end
     ;
 
-  wgIface = config.networking.wireguard.interfaces.${cfg.interface};
-  localHostName = config.infra.wireguard.host or config.networking.hostName;
+  entriesForInterface =
+    iface:
+    let
+      hostsWithIface =
+        inputs.self.nixosConfigurations
+        |> builtins.attrNames
+        |> builtins.filter (
+          name: inputs.self.nixosConfigurations.${name}.config.networking.wireguard.interfaces ? ${iface}
+        );
+    in
+    builtins.concatMap (
+      name:
+      let
+        wgIface = inputs.self.nixosConfigurations.${name}.config.networking.wireguard.interfaces.${iface};
+        localEntry = {
+          inherit name;
+          value = extractRecords wgIface.ips;
+        };
+        peerEntries =
+          wgIface.peers
+          |> builtins.filter (peer: peer.name != null)
+          |> map (peer: {
+            inherit (peer) name;
+            value = extractRecords peer.allowedIPs;
+          });
+      in
+      [ localEntry ] ++ peerEntries
+    ) hostsWithIface;
+
+  zoneForInterface =
+    iface:
+    let
+      domain = removePrefix "wg-" iface;
+    in
+    {
+      name = domain;
+      value = {
+        SOA = {
+          nameServer = "${cfg.primary}.${cfg.domain}.";
+          inherit (cfg) adminEmail;
+          serial = 1;
+        };
+        NS = map (ns: "${ns}.${cfg.domain}.") cfg.nameservers;
+        subdomains = builtins.listToAttrs (entriesForInterface iface);
+      };
+    };
+
+  mkPtrZone =
+    {
+      ip,
+      fqdn,
+    }:
+    let
+      revName =
+        if hasInfix ":" ip then
+          inputs.dns.lib.mkIPv6ReverseRecord ip
+        else
+          inputs.dns.lib.mkIPv4ReverseRecord ip;
+    in
+    {
+      name = revName;
+      value = {
+        SOA = {
+          nameServer = "${cfg.primary}.${cfg.domain}.";
+          inherit (cfg) adminEmail;
+          serial = 1;
+        };
+        NS = map (ns: "${ns}.${cfg.domain}.") cfg.nameservers;
+        PTR = [
+          {
+            ptrdname = "${fqdn}.";
+            inherit (cfg) ttl;
+          }
+        ];
+      };
+    };
+
+  ptrZonesForInterface =
+    iface:
+    let
+      domain = removePrefix "wg-" iface;
+      entries = entriesForInterface iface;
+    in
+    builtins.concatMap (
+      entry:
+      let
+        fqdn = "${entry.name}.${domain}";
+        v4s = map (r: r.address) (entry.value.A or [ ]);
+        v6s = map (r: r.address) (entry.value.AAAA or [ ]);
+      in
+      map (ip: mkPtrZone { inherit ip fqdn; }) (v4s ++ v6s)
+    ) entries;
 
   stripHostCidr =
     cidr:
@@ -61,28 +153,15 @@ let
         inherit (cfg) ttl;
       }) ipv6s;
     };
-
-  peerEntries =
-    wgIface.peers
-    |> builtins.filter (peer: peer.name != null)
-    |> map (peer: {
-      inherit (peer) name;
-      value = extractRecords peer.allowedIPs;
-    });
-
-  localEntry = {
-    name = localHostName;
-    value = extractRecords wgIface.ips;
-  };
 in
 {
   options.infra.wireguardDns = {
     enable = mkEnableOption "Synchronize WireGuard interface peers to PowerDNS";
 
-    interface = mkOption {
-      type = str;
-      default = config.infra.wireguard.interface or "wg-infra";
-      description = "WireGuard interface in networking.wireguard.interfaces to read hosts and peers from.";
+    interfaces = mkOption {
+      type = listOf str;
+      default = [ (config.infra.wireguard.interface or "wg-infra") ];
+      description = "WireGuard interfaces in networking.wireguard.interfaces to read hosts and peers from.";
     };
 
     domain = mkOption {
@@ -122,14 +201,8 @@ in
   };
 
   config = mkIf cfg.enable {
-    infra.powerdns.zones.${cfg.domain} = {
-      SOA = {
-        nameServer = "${cfg.primary}.${cfg.domain}.";
-        inherit (cfg) adminEmail;
-        serial = 1;
-      };
-      NS = map (ns: "${ns}.${cfg.domain}.") cfg.nameservers;
-      subdomains = builtins.listToAttrs ([ localEntry ] ++ peerEntries);
-    };
+    infra.powerdns.zones = builtins.listToAttrs (
+      map zoneForInterface cfg.interfaces ++ builtins.concatMap ptrZonesForInterface cfg.interfaces
+    );
   };
 }
