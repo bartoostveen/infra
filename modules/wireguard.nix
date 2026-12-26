@@ -74,13 +74,25 @@ let
 
       let
         endpoint = if (value ? endpoint) then value.endpoint else null;
+        c = configs.${name}.config;
       in
       {
         inherit name;
         publicKey = pubkeyOf name;
         allowedIPs =
           (
-            if endpoint == null then
+            # Do not add allowed ips if there is no direct way to reach the host, unless wgap will manage the existance of the route
+            if
+              endpoint == null
+              # In the latter case, wgap should be enabled on both hosts
+              && !(
+                configs ? ${name}
+                && config.services ? wgap
+                && c.services ? wgap
+                && config.services.wgap.enable
+                && c.services.wgap.enable
+              )
+            then
               [ ]
             else if (value ? allowedIPs && !(nodes.${hostname} ? allowedIPs)) then
               value.allowedIPs
@@ -90,7 +102,7 @@ let
           ++ (
             # Route wg-koen ips through wg-infra, if wg-koen exists, this is nasty, TODO: maybe clean up
             let
-              wg = configs.${name}.config.networking.wireguard.interfaces;
+              wg = c.networking.wireguard.interfaces;
             in
             if (configs ? ${name} && wg ? wg-koen) then wg.wg-koen.ips else [ ]
           );
