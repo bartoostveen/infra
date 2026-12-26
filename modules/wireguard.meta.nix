@@ -5,11 +5,11 @@ let
     splitString
     ;
   first = list: builtins.elemAt list 0;
-in
-rec {
-  listenPort = 51820;
 
+  listenPort = 51820;
   connectivity = import ./connectivity.meta.nix { inherit lib; };
+
+  endpointFor = hostname: "${connectivity.ipsFor hostname |> first}:${toString listenPort}";
 
   nodes = {
     sentinel = {
@@ -21,7 +21,7 @@ rec {
         "10.0.0.0/24"
         "fd42:42:42::/64"
       ];
-      endpoint = "${connectivity.ipsFor "sentinel" |> first}:${toString listenPort}";
+      endpoint = endpointFor "sentinel";
     };
 
     bart-laptop-new = {
@@ -50,7 +50,7 @@ rec {
         "10.0.0.5/32"
         "fd42:42:42::5/128"
       ];
-      endpoint = "${connectivity.ipsFor "vector" |> first}:${toString listenPort}";
+      endpoint = endpointFor "vector";
     };
 
     bart-windows-vm = {
@@ -72,7 +72,7 @@ rec {
         "10.0.0.8/32"
         "fd42:42:42::8/128"
       ];
-      # endpoint = "${connectivity.ipsFor "prism" |> first}:${toString listenPort}";
+      # endpoint = endpointFor "prism";
     };
 
     beacon = {
@@ -89,4 +89,12 @@ rec {
     |> first
     |> splitString "/"
     |> first;
+in
+{
+  inherit
+    listenPort
+    connectivity
+    nodes
+    primaryIpOf
+    ;
 }

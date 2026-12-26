@@ -30,7 +30,7 @@
   ];
 
   facter.reportPath = ./beacon.json;
-  
+
   infra.wireguard.enable = true;
 
   infra.dnsCluster = {

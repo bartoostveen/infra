@@ -68,6 +68,7 @@ let
   peersFor =
     hostname:
     attrsToList nodes
+    |> filter ({ name, ... }: name != hostname)
     |> map (
       { name, value }:
 
@@ -75,7 +76,14 @@ let
         inherit name;
         publicKey = pubkeyOf name;
         allowedIPs =
-          if (value ? allowedIPs && !(nodes.${hostname} ? allowedIPs)) then value.allowedIPs else value.ips;
+          (if (value ? allowedIPs && !(nodes.${hostname} ? allowedIPs)) then value.allowedIPs else value.ips)
+          ++ (
+            # Route wg-koen ips through wg-infra, if wg-koen exists, this is nasty, TODO: maybe clean up
+            let
+              wg = configs.${name}.config.networking.wireguard.interfaces;
+            in
+            if (configs ? ${name} && wg ? wg-koen) then wg.wg-koen.ips else [ ]
+          );
         endpoint = if (value ? endpoint) then value.endpoint else null;
         persistentKeepalive = 25;
       }

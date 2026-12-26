@@ -6,8 +6,8 @@
 
 let
   ip = {
-    vector = "10.94.8.128/32";
-    beacon = "10.94.8.129/32";
+    vector = "10.94.8.128";
+    beacon = "10.94.8.129";
   };
 in
 {
@@ -15,7 +15,7 @@ in
     useNetworkd = true;
     interfaces.wg-koen = {
       ips = [
-        ip.${config.networking.hostName}
+        "${ip.${config.networking.hostName}}/32"
       ];
       listenPort = 51822;
       privateKeyFile = config.sops.secrets.wg-secret-koen.path;
@@ -31,6 +31,8 @@ in
         }
       ];
     };
+
+    interfaces.wg-infra.ips = config.networking.wireguard.interfaces.wg-koen.ips;
   };
 
   sops.secrets.wg-secret-koen = {
