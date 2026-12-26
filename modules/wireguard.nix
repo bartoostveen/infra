@@ -75,6 +75,8 @@ let
       let
         endpoint = if (value ? endpoint) then value.endpoint else null;
         c = configs.${name}.config;
+
+        isReachable = nodes.${hostname} ? endpoint && nodes.${hostname}.endpoint != null;
       in
       {
         inherit name;
@@ -84,6 +86,9 @@ let
             # Do not add allowed ips if there is no direct way to reach the host, unless wgap will manage the existance of the route
             if
               endpoint == null
+              # If we have an endpoint ourselves, we should obviously still allow their IPs to be able to route them
+              # TODO: move to module system, so we can get rid of all these attribute existance checks
+              && !isReachable
               # In the latter case, wgap should be enabled on both hosts
               && !(
                 configs ? ${name}
