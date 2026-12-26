@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798204216,
-        "narHash": "sha256-ALbChDVkBfecaSmm3+t9xOblLYgw/Oznb+r/D8dkLRA=",
+        "lastModified": 1798299392,
+        "narHash": "sha256-cuClSsFUXbLpQsAcLslIp/dlQyy+OdzIw0hWTlL24Dc=",
         "ref": "refs/heads/master",
-        "rev": "6fb6441360c4a2c87304ac2c288747fc6a45b151",
-        "revCount": 501,
+        "rev": "30f64461b2f101d53e977859dadc51ee47f5315e",
+        "revCount": 503,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/nix-packages.git"
       },
@@ -362,11 +362,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798081427,
-        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
+        "lastModified": 1798249372,
+        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
+        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
         "type": "github"
       },
       "original": {
@@ -456,11 +456,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797774392,
-        "narHash": "sha256-slmst3HYvXpQZvLGvXalSSk5BwWK5t1lQPMYAngm/6w=",
+        "lastModified": 1798299468,
+        "narHash": "sha256-f/vsZH2KJswpmwAANpJsKUh/UQZPrJNM26/h/QCQskM=",
         "ref": "refs/heads/master",
-        "rev": "4b713f8cbfeeecb51e71fab887a19936e843e378",
-        "revCount": 169,
+        "rev": "a845510e8e6e3bd139d0af70c292a289a3f33d61",
+        "revCount": 170,
         "type": "git",
         "url": "https://git.bartoostveen.nl/bart/invoice.git"
       },
@@ -632,11 +632,11 @@
     },
     "nixos-small": {
       "locked": {
-        "lastModified": 1798086939,
-        "narHash": "sha256-Mc6ANAQnCVw3upnHWRe4lQ5E3GE7q3Y3ANIU4fvZTJ0=",
+        "lastModified": 1798232758,
+        "narHash": "sha256-CELxWOxHg/49VR3daXxXuYTRKbwOAohwq0m7MQizS9I=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "6303457f2fb12eb269851596f8f82b0a5997de1d",
+        "rev": "639da4827192e53f112e920158bb19041ca045b4",
         "type": "github"
       },
       "original": {
