@@ -2,6 +2,7 @@
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.graphics.enable = true;
   hardware.nvidia-container-toolkit.enable = true;
+  hardware.nvidia.open = false;
 
   virtualisation.oci-containers.containers.immichd-ml = {
     image = "ghcr.io/immich-app/immich-machine-learning:v4.0.1-cuda";
