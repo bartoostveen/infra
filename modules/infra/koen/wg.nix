@@ -17,9 +17,11 @@ in
       iptables -I FORWARD -o wg-koen -j DROP
       iptables -I FORWARD -o wg-koen -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
       iptables -I FORWARD -i wg-infra -o wg-koen -d 10.94.8.0/25 -j ACCEPT
+      iptables -I FORWARD -i podman0 -o wg-koen -d 10.94.8.0/25 -j ACCEPT
       iptables -t nat -A POSTROUTING -d 10.94.8.0/25 -o wg-koen -j MASQUERADE
     '';
     extraStopCommands = ''
+      iptables -D FORWARD -i podman0 -o wg-koen -d 10.94.8.0/25 -j ACCEPT 2>/dev/null || true
       iptables -D FORWARD -i wg-infra -o wg-koen -d 10.94.8.0/25 -j ACCEPT 2>/dev/null || true
       iptables -D FORWARD -o wg-koen -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT 2>/dev/null || true
       iptables -D FORWARD -o wg-koen -j DROP 2>/dev/null || true
