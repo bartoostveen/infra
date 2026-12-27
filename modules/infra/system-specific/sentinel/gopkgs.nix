@@ -37,6 +37,7 @@ in
           "cpanel-matrix"
           "invoice"
           "meowbot"
+          "nix-oci-lock"
           # keep-sorted end
         ]
         (
