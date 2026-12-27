@@ -28,6 +28,9 @@
         sshUser = "bart";
         ip = wireguard.primaryIpOf "bart-pc";
       };
+      beacon = {
+        sshUser = "root";
+      };
       # atlas = {
       #   sshUser = "root";
       #   system = "aarch64-linux";
