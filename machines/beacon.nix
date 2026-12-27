@@ -19,7 +19,6 @@
     ../modules/infra/dns-cluster.nix
     ../modules/infra/dns.nix
     ../modules/infra/fail2ban.nix
-    ../modules/infra/forgejo-actions.nix
     ../modules/infra/git.nix
     ../modules/infra/networking.nix
     ../modules/infra/nix.nix
@@ -37,11 +36,6 @@
   infra.dnsCluster = {
     enable = true;
     role = "autosecondary";
-  };
-
-  infra.forgejo-actions = {
-    enable = true;
-    amount = 2;
   };
 
   infra.backup.enableDefaults = true;
