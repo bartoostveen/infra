@@ -27,6 +27,7 @@
     # keep-sorted end
 
     ../modules/infra/koen
+    ../modules/infra/koen/immichd-ml.nix
   ];
 
   facter.reportPath = ./beacon.json;
