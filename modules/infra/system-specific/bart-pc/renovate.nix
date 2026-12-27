@@ -45,7 +45,10 @@ in
         }
         {
           matchManagers = [ "github-actions" ];
-          matchPackageNames = [ "actions/setup-home" ];
+          matchPackageNames = [
+            "actions/setup-home"
+            "actions/fj-nix-auto-review"
+          ];
           overrideDatasource = "forgejo-tags";
           automerge = true;
           minimumReleaseAge = "1 second";
