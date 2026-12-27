@@ -27,11 +27,7 @@ let
     ;
 
   stripCidr = ip: head (splitString "/" ip);
-  firstIpv4 =
-    ips:
-    ips
-    |> findFirst (ip: !(hasInfix ":" ip)) (head ips)
-    |> stripCidr;
+  firstIpv4 = ips: ips |> findFirst (ip: !(hasInfix ":" ip)) (head ips) |> stripCidr;
 
   interfacePeers =
     inputs.self.nixosConfigurations
