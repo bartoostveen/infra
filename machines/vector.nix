@@ -47,6 +47,7 @@
     # keep-sorted end
 
     ../modules/infra/koen
+    ../modules/infra/koen/immichd-postgres-secondary.nix
   ];
 
   facter.reportPath = ./vector.json;
