@@ -9,6 +9,7 @@
       ];
       server = [
         # "atlas"
+        "beacon"
         "vector"
         "prism"
         "sentinel"
