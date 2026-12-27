@@ -6,6 +6,7 @@
 
 {
   virtualisation.oci-containers.containers.immichd-secondary-db = {
+    # renovate: datasource=docker
     image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0";
     environment = {
       POSTGRES_USER = "immichd-secondary";

@@ -16,6 +16,14 @@
       "autoReplaceStringTemplate": "\"{{{prefix}}}{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}\"",
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Annotated OCI images in Nix files",
+      "managerFilePatterns": ["/\\.nix$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+)\\s+image\\s*=\\s*\"(?<depName>[^\":]+):(?<currentValue>[^\"@]+)\";"
+      ]
     }
   ],
   "packageRules": [
@@ -29,6 +37,17 @@
       "schedule": [
         "before 8am on monday"
       ]
+    },
+    {
+      "description": "Keep the Postgres major fixed and track VectorChord only",
+      "matchDepNames": ["ghcr.io/immich-app/postgres"],
+      "versioning": "regex:^(?<compatibility>\\d+)-vectorchord(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "Require approval for bigger VectorChord jumps",
+      "matchDepNames": ["ghcr.io/immich-app/postgres"],
+      "matchUpdateTypes": ["major", "minor"],
+      "dependencyDashboardApproval": true
     }
   ]
 }

@@ -5,6 +5,7 @@
   hardware.nvidia.open = false;
 
   virtualisation.oci-containers.containers.immichd-ml = {
+    # renovate: datasource=docker
     image = "ghcr.io/immich-app/immich-machine-learning:v4.0.1-cuda";
     volumes = [ "immichd-ml-model-cache:/cache" ];
     extraOptions = [ "--device=nvidia.com/gpu=0" ];
