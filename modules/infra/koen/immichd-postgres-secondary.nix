@@ -15,7 +15,7 @@
     environmentFiles = [ config.sops.secrets.immichd-secondary-db-env.path ];
     volumes = [
       "immichd-secondary-db-data:/var/lib/postgresql"
-      "${config.sops.secrets.immichd-secondary-db-conf.path}:/etc/postgresql/postgresql.conf"
+      "${config.sops.secrets.immichd-secondary-db-conf.path}:/etc/postgresql/postgresql.override.conf"
     ];
     ports = [ "10.94.8.128:5432:5432" ];
   };
