@@ -18,7 +18,7 @@ let
         "fd42:42:42::1/128"
       ];
       allowedIPs = [
-        "10.0.0.0/24"
+        "10.0.0.1/24"
         "fd42:42:42::/64"
       ];
       endpoint = endpointFor "sentinel";
