@@ -44,10 +44,7 @@
     amount = 2;
   };
 
-  infra.backup = {
-    enableDefaults = true;
-    postgres.enable = true;
-  };
+  infra.backup.enableDefaults = true;
 
   system.stateVersion = "27.05";
 }
