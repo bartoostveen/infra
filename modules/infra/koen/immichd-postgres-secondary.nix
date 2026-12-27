@@ -10,7 +10,7 @@
     environment = {
       POSTGRES_USER = "immichd-secondary";
       POSTGRES_DB = "immichd-secondary";
-      POSTGRES_INITDB_ARGS = "data-checksums";
+      POSTGRES_INITDB_ARGS = "--data-checksums";
     };
     environmentFiles = [ config.sops.secrets.immichd-secondary-db-env.path ];
     volumes = [
