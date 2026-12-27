@@ -15,6 +15,7 @@ let
     mkOption
     splitString
     types
+    unique
     # keep-sorted end
     ;
 
@@ -95,7 +96,7 @@ in
     infra.powerdns = {
       enable = true;
       inherit (cfg) role;
-      listenAddresses = map stripCidr (ipsOf host);
+      listenAddresses = unique (map stripCidr (ipsOf host));
       allowAxfrIps = mkIf (cfg.role == "primary") (
         [
           "127.0.0.0/8"
