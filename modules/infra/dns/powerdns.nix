@@ -23,6 +23,7 @@ let
     mkOption
     optionalString
     types
+    unique
     # keep-sorted end
     ;
 
@@ -80,7 +81,7 @@ let
             map (zoneName: ''
               if ! printf '%s\n' "$existing_zones" | grep -qxF ${escapeShellArg zoneName}; then
                 pdnsutil --config-dir=/etc/pdns zone create-secondary ${escapeShellArg zoneName} ${
-                  concatStringsSep " " (map (ap: escapeShellArg ap.ip) cfg.autoprimaries)
+                  concatStringsSep " " (map escapeShellArg (unique (map (ap: ap.ip) cfg.autoprimaries)))
                 }
               fi
             '') cfg.secondaryZones

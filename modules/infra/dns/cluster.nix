@@ -2,6 +2,7 @@
   config,
   lib,
   inputs,
+  connectivity,
   ...
 }:
 
@@ -10,6 +11,7 @@ let
 
   inherit (lib)
     # keep-sorted start
+    concatMap
     mkEnableOption
     mkIf
     mkOption
@@ -35,6 +37,11 @@ let
     name:
     inputs.self.nixosConfigurations.${name}.config.networking.wireguard.interfaces.${cfg.interface}.ips;
   primaryIpOf = name: stripCidr (builtins.head (ipsOf name));
+
+  primaryZones = inputs.self.nixosConfigurations.${cfg.primary}.config.infra.powerdns.zones;
+  primaryNameservers = unique (
+    concatMap (zone: map (ns: ns.nsdname) (zone.NS or [ ])) (builtins.attrValues primaryZones)
+  );
 in
 {
   imports = [
@@ -85,6 +92,11 @@ in
   };
 
   config = mkIf cfg.enable {
+    networking.firewall = {
+      allowedTCPPorts = [ 53 ];
+      allowedUDPPorts = [ 53 ];
+    };
+
     infra.wireguardDns = {
       enable = cfg.role == "primary";
       inherit (cfg)
@@ -97,7 +109,7 @@ in
     infra.powerdns = {
       enable = true;
       inherit (cfg) role;
-      listenAddresses = unique (map stripCidr (ipsOf host));
+      listenAddresses = unique ((map stripCidr (ipsOf host)) ++ connectivity.ipsFor host);
       allowAxfrIps = mkIf (cfg.role == "primary") (
         [
           "127.0.0.0/8"
@@ -106,13 +118,13 @@ in
         ++ builtins.concatMap ipsOf otherHosts
       );
       alsoNotify = mkIf (cfg.role == "primary") (map primaryIpOf otherHosts);
-      autoprimaries = mkIf (cfg.role == "autosecondary") [
-        {
+      autoprimaries = mkIf (cfg.role == "autosecondary") (
+        map (nameserver: {
           ip = primaryIpOf cfg.primary;
-          nameserver = "${cfg.primary}.${cfg.domain}.";
-        }
-      ];
-      secondaryZones = mkIf (cfg.role == "autosecondary") [ cfg.domain ];
+          inherit nameserver;
+        }) primaryNameservers
+      );
+      secondaryZones = mkIf (cfg.role == "autosecondary") (builtins.attrNames primaryZones);
     };
   };
 }
