@@ -37,14 +37,14 @@ in
         private-domain = [ "infra." ];
       };
       forward-zone =
-        (map (attrNames config.infra.powerdns.zones) (name: {
+        (map (name: {
           inherit name;
           forward-addr = [
             # TODO: look for better solution here
             (wireguard.primaryIpOf "sentinel")
             (wireguard.primaryIpOf "vector")
           ];
-        }))
+        }) (attrNames config.infra.powerdns.zones))
         ++ optionals (system != "x86_64-linux") [
           {
             name = ".";
