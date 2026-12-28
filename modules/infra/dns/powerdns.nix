@@ -114,11 +114,11 @@ let
 
             if [ "$desired_hash" != "$current_hash" ] || [ "$zone_exists" -eq 0 ]; then
               prev_serial="$(cat "${serialFile}" 2>/dev/null || echo 0)"
-              now_serial="$(date +%s)"
-              if [ "$now_serial" -le "$prev_serial" ]; then
+              base_serial="$(date +%Y%m%d)01"
+              if [ "$base_serial" -le "$prev_serial" ]; then
                 new_serial=$((prev_serial + 1))
               else
-                new_serial="$now_serial"
+                new_serial="$base_serial"
               fi
 
               tmp_zone="$(mktemp)"
