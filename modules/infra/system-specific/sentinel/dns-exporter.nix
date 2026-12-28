@@ -36,7 +36,9 @@ in
 
   services.dns-exporter = {
     enable = true;
-    package = inputs'.bart-packages.packages.dns-exporter;
+    package = inputs'.bart-packages.packages.dns-exporter.overrideAttrs {
+      patches = [ ./0001-feat-support-multiple-queries-at-once.patch ];
+    };
     listenAddress = "0.0.0.0";
     settings.modules = {
       cloudflare = {

@@ -1,0 +1,188 @@
+From 1b44d051046b87882d9f5f71bcba4a9976aaec27 Mon Sep 17 00:00:00 2001
+From: Bart Oostveen <bart@bartoostveen.nl>
+Date: Mon, 28 Dec 2026 20:35:17 +0100
+Subject: [PATCH] feat: support multiple queries at once
+
+---
+ src/dns_exporter/collector.py | 31 +++++++++++++
+ src/dns_exporter/exporter.py  | 87 +++++++++++++++++++++++++----------
+ 2 files changed, 94 insertions(+), 24 deletions(-)
+
+diff --git a/src/dns_exporter/collector.py b/src/dns_exporter/collector.py
+index 596415a..f8c7731 100644
+--- a/src/dns_exporter/collector.py
++++ b/src/dns_exporter/collector.py
+@@ -842,6 +842,37 @@ class DNSCollector(Collector):
+         return
+ 
+ 
++class MultiDNSCollector(Collector):
++    """Collector wrapper that merges metrics from multiple DNSCollector instances."""
++
++    def __init__(self, collectors: list[DNSCollector]) -> None:
++        """Save the DNSCollector instances to run during collect()."""
++        self.collectors = collectors
++
++    def describe(self) -> Iterator[CounterMetricFamily | GaugeMetricFamily]:
++        """Describe the metrics returned by the wrapped collectors."""
++        if self.collectors:
++            yield from self.collectors[0].describe()
++
++    def collect(self) -> Iterator[CounterMetricFamily | GaugeMetricFamily]:
++        """Run all collectors and yield merged metric families."""
++        families: dict[str, CounterMetricFamily | GaugeMetricFamily] = {}
++        seen: dict[str, set[tuple[str, tuple[tuple[str, str], ...]]]] = {}
++        for collector in self.collectors:
++            for family in collector.collect():
++                samples = family.samples
++                if family.name not in families:
++                    families[family.name] = family
++                    family.samples = []
++                    seen[family.name] = set()
++                for sample in samples:
++                    key = (sample.name, tuple(sorted(sample.labels.items())))
++                    if key not in seen[family.name]:
++                        seen[family.name].add(key)
++                        families[family.name].samples.append(sample)
++        yield from families.values()
++
++
+ class FailCollector(DNSCollector):
+     """Custom collector class used to handle pre-DNSCollector failures, like configuration issues."""
+ 
+diff --git a/src/dns_exporter/exporter.py b/src/dns_exporter/exporter.py
+index 8a5696b..481819f 100644
+--- a/src/dns_exporter/exporter.py
++++ b/src/dns_exporter/exporter.py
+@@ -15,6 +15,7 @@ Made with love by Thomas Steen Rasmussen/Tykling, 2023.
+ from __future__ import annotations
+ 
+ import ipaddress
++import json
+ import logging
+ import random
+ import socket
+@@ -33,7 +34,7 @@ import dns.resolver
+ import socks  # type: ignore[import-untyped]
+ from prometheus_client import CollectorRegistry, MetricsHandler, exposition
+ 
+-from dns_exporter.collector import DNSCollector, FailCollector
++from dns_exporter.collector import DNSCollector, FailCollector, MultiDNSCollector
+ from dns_exporter.config import Config, ConfigDict, RFValidator, RRValidator
+ from dns_exporter.exceptions import ConfigError
+ from dns_exporter.metrics import QTIME_LABELS, dnsexp_http_requests_total, dnsexp_http_responses_total
+@@ -598,12 +599,43 @@ class DNSExporter(MetricsHandler):
+         # parse incoming request
+         url = urllib.parse.urlsplit(self.path)
+         parsed_qs = urllib.parse.parse_qs(url.query)
++        # allow rrtype/rrname (and plural forms) as aliases for query_type/query_name
++        for alias, canonical in (
++            ("rrtype", "query_type"),
++            ("rrtypes", "query_type"),
++            ("rrname", "query_name"),
++            ("rrnames", "query_name"),
++        ):
++            if alias in parsed_qs:
++                parsed_qs.setdefault(canonical, []).extend(parsed_qs.pop(alias))
++        # keep the full parsed querystring so repeated query_name/query_type values can be expanded
++        self.parsed_qs = parsed_qs
+         # querystring values are all lists when returned from parse_qs(),
+-        # so take the first item only (since multiple values are not supported)
+-        # behold, a valid usecase for dict comprehension!
++        # so take the first item for single-value settings.
+         qs: dict[str, str] = {k: v[0] for k, v in parsed_qs.items()}
+         return url, qs
+ 
++    def build_final_configs(self, qs: dict[str, str]) -> list[Config]:
++        """Build one final config for each combination of query_name and query_type."""
++        parsed_qs = getattr(self, "parsed_qs", {})
++        query_names = parsed_qs.get("query_name") or ([qs["query_name"]] if "query_name" in qs else [None])
++        query_types = parsed_qs.get("query_type") or ([qs["query_type"]] if "query_type" in qs else [None])
++        configs: list[Config] = []
++        for query_name in query_names:
++            for query_type in query_types:
++                item_qs = dict(qs)
++                if query_name is None:
++                    item_qs.pop("query_name", None)
++                else:
++                    item_qs["query_name"] = query_name
++                if query_type is None:
++                    item_qs.pop("query_type", None)
++                else:
++                    item_qs["query_type"] = query_type
++                self.build_final_config(qs=item_qs)
++                configs.append(self.config)
++        return configs
++
+     def handle_query_request(self) -> None:
+         """Handle incoming HTTP GET requests to /query or /config."""
+         logger.debug(
+@@ -623,7 +655,7 @@ class DNSExporter(MetricsHandler):
+ 
+         # build and validate configuration for this scrape from defaults, config file and request querystring
+         try:
+-            self.build_final_config(qs=self.qs)
++            configs = self.build_final_configs(qs=self.qs)
+         except ConfigError as E:
+             self.handle_failure(self.fail_registry, str(E), labels=self.labels)
+             # something is wrong with the config, send error response and bail out
+@@ -635,29 +667,36 @@ class DNSExporter(MetricsHandler):
+             logger.debug("returning config")
+             self.send_response(200)
+             self.end_headers()
+-            self.wfile.write(self.config.json().encode("utf-8"))
++            if len(configs) == 1:
++                payload = self.config.json()
++            else:
++                payload = json.dumps([json.loads(config.json()) for config in configs])
++            self.wfile.write(payload.encode("utf-8"))
+             return
+ 
+-        # config is ready for action, begin the labels dict
+-        self.labels.update(
+-            {
+-                "server": str(self.config.server.geturl()),  # type: ignore[union-attr]
+-                "ip": str(self.config.ip),
+-                "port": str(self.config.server.port),  # type: ignore[union-attr]
+-                "protocol": str(self.config.protocol),
+-                "family": str(self.config.family),
+-                "proxy": str(self.config.proxy.geturl()) if self.config.proxy else "none",
+-                "query_name": str(self.config.query_name),
+-                "query_type": str(self.config.query_type),
+-            }
+-        )
++        # create one DNSCollector for each requested query
++        collectors: list[DNSCollector] = []
++        for config in configs:
++            labels = dict(self.labels)
++            labels.update(
++                {
++                    "server": str(config.server.geturl()),  # type: ignore[union-attr]
++                    "ip": str(config.ip),
++                    "port": str(config.server.port),  # type: ignore[union-attr]
++                    "protocol": str(config.protocol),
++                    "family": str(config.family),
++                    "proxy": str(config.proxy.geturl()) if config.proxy else "none",
++                    "query_name": str(config.query_name),
++                    "query_type": str(config.query_type),
++                }
++            )
++            collectors.append(DNSCollector(config=config, query=get_query(config=config), labels=labels))
+ 
+-        # get query message
+-        q = get_query(config=self.config)
+-
+-        # register the DNSCollector in dnsexp_registry
+-        dns_collector = DNSCollector(config=self.config, query=q, labels=self.labels)
+-        dnsexp_registry.register(dns_collector)
++        # register the collector(s) in dnsexp_registry
++        if len(collectors) == 1:
++            dnsexp_registry.register(collectors[0])
++        else:
++            dnsexp_registry.register(MultiDNSCollector(collectors))
+         # send the response (which triggers the collect)
+         logger.debug("Returning DNS query metrics")
+         self.send_metric_response(registry=dnsexp_registry, query=self.qs)
+-- 
+2.56.1
+
