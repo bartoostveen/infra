@@ -11,6 +11,7 @@ let
 
   inherit (lib)
     # keep-sorted start
+    attrNames
     concatStringsSep
     escapeShellArg
     getExe
@@ -44,6 +45,9 @@ let
   zonesStateDir = "${stateDir}/zones";
 
   zoneFiles = mapAttrs (name: zone: pkgs.writeText "${name}.zone" (toString zone)) cfg.zones;
+
+  dnssecNsec3Params = "1 0 0 -";
+  dnssecZones = attrNames cfg.zones;
 
   initScript = pkgs.writeShellApplication {
     name = "pdns-init";
@@ -115,6 +119,10 @@ let
 
             if [ "$desired_hash" != "$current_hash" ] || [ "$zone_exists" -eq 0 ]; then
               prev_serial="$(cat "${serialFile}" 2>/dev/null || echo 0)"
+              live_serial="$(pdnsutil --config-dir=/etc/pdns zone list ${escapeShellArg zoneName} 2>/dev/null | awk '$4 == "SOA" { print $7; exit }' || true)"
+              if [[ "$live_serial" =~ ^[0-9]+$ ]] && [ "$live_serial" -gt "$prev_serial" ]; then
+                prev_serial="$live_serial"
+              fi
               base_serial="$(date +%Y%m%d)01"
               if [ "$base_serial" -le "$prev_serial" ]; then
                 new_serial=$((prev_serial + 1))
@@ -149,6 +157,303 @@ let
           ''
         ) zoneFiles
       )}
+    '';
+  };
+
+  dnssecScript = pkgs.writeShellApplication {
+    name = "pdns-dnssec";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.gawk
+      pkgs.gnused
+      pkgs.pdns
+    ];
+    text = ''
+      zones=(${concatStringsSep " " (map escapeShellArg dnssecZones)})
+
+      for zone in "''${zones[@]}"; do
+        echo "Checking DNSSEC for $zone"
+        if ! zone_show="$(pdnsutil --config-dir=/etc/pdns zone show "$zone" 2>/dev/null)"; then
+          echo "error: unable to read zone '$zone'" >&2
+          exit 1
+        fi
+
+        changed=0
+
+        secured="$(printf '%s\n' "$zone_show" | awk '/^ID = / && $17 == "Active" { found = 1 } END { print found + 0 }')"
+        if [ "$secured" -eq 0 ]; then
+          echo "Securing zone $zone"
+          pdnsutil --config-dir=/etc/pdns zone secure "$zone"
+          changed=1
+        fi
+
+        current_nsec3="$(pdnsutil --config-dir=/etc/pdns metadata get "$zone" NSEC3PARAM 2>/dev/null | sed -n 's/^NSEC3PARAM = //p' | head -n 1 || true)"
+        if [ "$current_nsec3" != ${escapeShellArg dnssecNsec3Params} ]; then
+          echo "Enabling NSEC3 for zone $zone"
+          pdnsutil --config-dir=/etc/pdns zone set-nsec3 "$zone" ${escapeShellArg dnssecNsec3Params}
+          changed=1
+        fi
+
+        if [ "$changed" -eq 1 ]; then
+          pdnsutil --config-dir=/etc/pdns zone increase-serial "$zone"
+          pdnsutil --config-dir=/etc/pdns zone rectify "$zone"
+
+          if [ -S "${socketDir}/pdns.controlsocket" ]; then
+            pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" purge || true
+            pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" rediscover || true
+            pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" notify "$zone" || true
+          fi
+
+          pdnsutil --config-dir=/etc/pdns zone show "$zone"
+        fi
+      done
+    '';
+  };
+
+  rolloverScript = pkgs.writeShellApplication {
+    name = "pdns-rollover";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.gawk
+      pkgs.pdns
+    ];
+    text = ''
+      usage() {
+        cat >&2 <<'EOF'
+      Usage: pdns-rollover <zone> <zsk|ksk> <prepare|activate|finish>
+
+      Staged DNSSEC key rollover for a PowerDNS zone.
+
+      ZSK rollover:
+        prepare   Add an inactive, published ZSK with the active ZSK's algorithm.
+                  Wait for the DNSKEY TTL to expire everywhere before activating.
+        activate  Activate the prepared ZSK and deactivate the old ZSK.
+                  Wait for the DNSKEY and signature TTLs before finishing.
+        finish    Remove the deactivated old ZSK.
+
+      KSK rollover:
+        prepare   Add an active, published KSK with the active KSK's algorithm
+                  and print the new DS records. Publish the new DS in the parent
+                  zone, wait for it to propagate, and remove the old DS before
+                  finishing.
+        finish    Keep the newest active KSK and remove all older KSKs. Only do
+                  this after the new DS is live everywhere and the old DS is gone.
+      EOF
+      }
+
+      if [ "$#" -ne 3 ]; then
+        usage
+        exit 2
+      fi
+
+      zone="$1"
+      key_type="$2"
+      phase="$3"
+
+      if [ -z "$zone" ]; then
+        echo "error: zone must not be empty" >&2
+        exit 2
+      fi
+
+      case "$key_type" in
+        zsk|ksk) ;;
+        *)
+          echo "error: key type must be 'zsk' or 'ksk'" >&2
+          usage
+          exit 2
+          ;;
+      esac
+
+      case "$phase" in
+        prepare|activate|finish) ;;
+        *)
+          echo "error: phase must be 'prepare', 'activate' or 'finish'" >&2
+          usage
+          exit 2
+          ;;
+      esac
+
+      if [ "$key_type" = "ksk" ] && [ "$phase" = "activate" ]; then
+        echo "error: a prepared KSK is already active; 'activate' is only for ZSK rollovers" >&2
+        exit 2
+      fi
+
+      refresh_zone() {
+        if ! zone_show="$(pdnsutil --config-dir=/etc/pdns zone show "$zone")"; then
+          echo "error: unable to read zone '$zone'" >&2
+          exit 1
+        fi
+
+        keys="$(printf '%s\n' "$zone_show" | awk '
+          /^ID = / {
+            type = tolower($4)
+            gsub(/[(),]/, "", type)
+            active = ($17 == "Active") ? "active" : "inactive"
+            published = ($18 == "Published") ? "published" : "unpublished"
+            printf "%s %s %s %s %s\n", $3, type, active, published, $20
+          }
+        ')"
+      }
+
+      count_keys() {
+        printf '%s\n' "$keys" | awk -v type="$1" -v state="$2" -v pub="$3" '
+          NF >= 5 && $2 == type && (state == "any" || $3 == state) && (pub == "any" || $4 == pub) { count++ }
+          END { print count + 0 }
+        '
+      }
+
+      active_key_field() {
+        printf '%s\n' "$keys" | awk -v type="$1" -v field="$2" '
+          $2 == type && $3 == "active" { print $field; exit }
+        '
+      }
+
+      reload_zone() {
+        pdnsutil --config-dir=/etc/pdns zone increase-serial "$zone"
+        pdnsutil --config-dir=/etc/pdns zone rectify "$zone"
+
+        if [ -S "${socketDir}/pdns.controlsocket" ]; then
+          pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" purge || true
+          pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" rediscover || true
+          pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" notify "$zone" || true
+        fi
+
+        refresh_zone
+        printf '%s\n' "$zone_show"
+      }
+
+      refresh_zone
+
+      if [ "$key_type" = "zsk" ] && [ "$phase" = "prepare" ]; then
+        if [ "$(count_keys zsk any any)" -ne 1 ] || [ "$(count_keys zsk active any)" -ne 1 ]; then
+          echo "error: ZSK prepare requires exactly one existing active ZSK; found $(count_keys zsk any any) ZSK(s)" >&2
+          exit 1
+        fi
+
+        algo="$(active_key_field zsk 5)"
+        new_id="$(pdnsutil --config-dir=/etc/pdns zone add-key "$zone" zsk inactive published "$algo")"
+        if ! [[ "$new_id" =~ ^[0-9]+$ ]]; then
+          echo "error: unexpected key ID from pdnsutil: '$new_id'" >&2
+          exit 1
+        fi
+
+        echo "Prepared inactive ZSK $new_id with algorithm $algo"
+        reload_zone
+        echo "Wait for the DNSKEY TTL before running: pdns-rollover $zone zsk activate"
+
+      elif [ "$key_type" = "zsk" ] && [ "$phase" = "activate" ]; then
+        if [ "$(count_keys zsk any any)" -ne 2 ] \
+          || [ "$(count_keys zsk active any)" -ne 1 ] \
+          || [ "$(count_keys zsk inactive published)" -ne 1 ]; then
+          echo "error: ZSK activate requires one active ZSK and one inactive, published ZSK" >&2
+          exit 1
+        fi
+
+        old_id="$(printf '%s\n' "$keys" | awk '$2 == "zsk" && $3 == "active" { print $1; exit }')"
+        new_id="$(printf '%s\n' "$keys" | awk '$2 == "zsk" && $3 == "inactive" { print $1; exit }')"
+
+        echo "Activating ZSK $new_id and deactivating old ZSK $old_id"
+        pdnsutil --config-dir=/etc/pdns zone activate-key "$zone" "$new_id"
+        pdnsutil --config-dir=/etc/pdns zone deactivate-key "$zone" "$old_id"
+        reload_zone
+        echo "Wait for the old signatures to expire, then run: pdns-rollover $zone zsk finish"
+
+      elif [ "$key_type" = "zsk" ] && [ "$phase" = "finish" ]; then
+        if [ "$(count_keys zsk active any)" -ne 1 ] \
+          || [ "$(count_keys zsk active published)" -ne 1 ] \
+          || [ "$(count_keys zsk inactive any)" -lt 1 ]; then
+          echo "error: ZSK finish requires one active, published ZSK and at least one inactive ZSK" >&2
+          exit 1
+        fi
+
+        removed=0
+        while IFS= read -r old_id; do
+          if [ -n "$old_id" ]; then
+            echo "Removing inactive ZSK $old_id"
+            pdnsutil --config-dir=/etc/pdns zone remove-key "$zone" "$old_id"
+            removed=1
+          fi
+        done < <(printf '%s\n' "$keys" | awk '$2 == "zsk" && $3 == "inactive" { print $1 }')
+
+        if [ "$removed" -eq 0 ]; then
+          echo "error: no inactive ZSK found to remove" >&2
+          exit 1
+        fi
+
+        reload_zone
+
+      elif [ "$key_type" = "ksk" ] && [ "$phase" = "prepare" ]; then
+        if [ "$(count_keys ksk any any)" -ne 1 ] || [ "$(count_keys ksk active published)" -ne 1 ]; then
+          echo "error: KSK prepare requires exactly one existing active, published KSK; found $(count_keys ksk any any) KSK(s)" >&2
+          exit 1
+        fi
+
+        algo="$(active_key_field ksk 5)"
+        new_id="$(pdnsutil --config-dir=/etc/pdns zone add-key "$zone" ksk active published "$algo")"
+        if ! [[ "$new_id" =~ ^[0-9]+$ ]]; then
+          echo "error: unexpected key ID from pdnsutil: '$new_id'" >&2
+          exit 1
+        fi
+
+        echo "Prepared active KSK $new_id with algorithm $algo"
+        reload_zone
+
+        new_tag="$(printf '%s\n' "$zone_show" | awk -v id="$new_id" '
+          $1 == "ID" && $3 == id {
+            for (i = 1; i <= NF; i++) {
+              if ($i == "tag") {
+                tag = $(i + 2)
+                gsub(/,/, "", tag)
+                print tag
+                exit
+              }
+            }
+          }
+        ')"
+        echo "New KSK $new_id has key tag $new_tag; publish its DS record(s) above in the parent zone"
+        echo "Wait for the new DS to propagate and the old DS to be removed, then run: pdns-rollover $zone ksk finish"
+
+      elif [ "$key_type" = "ksk" ] && [ "$phase" = "finish" ]; then
+        if [ "$(count_keys ksk any any)" -lt 2 ]; then
+          echo "error: KSK finish requires at least two KSKs; run 'pdns-rollover $zone ksk prepare' first" >&2
+          exit 1
+        fi
+
+        newest_id="$(printf '%s\n' "$keys" | awk '
+          $2 == "ksk" {
+            id = $1 + 0
+            if (id > max) {
+              max = id
+              newest = $1
+            }
+          }
+          END { if (newest != "") print newest }
+        ')"
+        newest_state="$(printf '%s\n' "$keys" | awk -v keep="$newest_id" '
+          $1 == keep && $2 == "ksk" { print $3 " " $4; exit }
+        ')"
+
+        if [ "$newest_state" != "active published" ]; then
+          echo "error: newest KSK $newest_id is not active and published ($newest_state)" >&2
+          exit 1
+        fi
+
+        removed=0
+        while IFS= read -r old_id; do
+          if [ -n "$old_id" ]; then
+            echo "Removing old KSK $old_id (keeping KSK $newest_id)"
+            pdnsutil --config-dir=/etc/pdns zone remove-key "$zone" "$old_id"
+            removed=1
+          fi
+        done < <(printf '%s\n' "$keys" | awk -v keep="$newest_id" '$2 == "ksk" && $1 != keep { print $1 }')
+
+        if [ "$removed" -eq 0 ]; then
+          echo "error: no old KSK found to remove" >&2
+          exit 1
+        fi
+
+        reload_zone
+      fi
     '';
   };
 in
@@ -258,6 +563,9 @@ in
       extraConfig = ''
         launch=gsqlite3
         gsqlite3-database=${dbPath}
+        gsqlite3-dnssec=yes
+        default-ksk-algorithm=ecdsa256
+        default-zsk-algorithm=ecdsa256
         socket-dir=${socketDir}
         non-local-bind=yes
         ${optionalString (
@@ -309,6 +617,27 @@ in
         ExecStart = getExe syncScript;
       };
     };
+
+    systemd.services.pdns-dnssec = mkIf (cfg.role == "primary" && dnssecZones != [ ]) {
+      description = "Secure (only Nix-managed) DNS zones with DNSSEC and NSEC3";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "pdns-sync.service" ];
+      requires = [ "pdns-sync.service" ];
+      restartTriggers = mapAttrsToList (_: z: z) zoneFiles ++ [ dnssecScript ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "pdns";
+        Group = "pdns";
+        StateDirectory = "pdns";
+        StateDirectoryMode = "0750";
+        ExecStart = getExe dnssecScript;
+      };
+    };
+
+    environment.systemPackages = mkIf (cfg.role == "primary") [
+      rolloverScript
+      dnssecScript
+    ];
 
     infra.backup.jobs.state.paths = [ stateDir ];
   };
