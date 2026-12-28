@@ -112,7 +112,7 @@ in
 {
   infra.powerdns.zones = lib.mkIf (config.infra.dnsCluster.role == "primary") {
     "bartoostveen.nl" = sentinel // {
-      SOA = soa 2055014115;
+      SOA = soa 1;
       NS = authoritativeNs;
       CAA = letsEncrypt "postmaster@bartoostveen.nl";
       MX = mxTo "mx.bartoostveen.nl.";
@@ -154,7 +154,7 @@ in
     };
 
     "boostveen.nl" = sentinel // {
-      SOA = soa 2055014116;
+      SOA = soa 1;
       NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "boostveen.nl.") ++ (ldapSrv "auth.boostveen.nl.");
@@ -182,7 +182,7 @@ in
     };
 
     "vitune.app" = sentinel // {
-      SOA = soa 2055014118;
+      SOA = soa 1;
       NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "vitune.app.";
@@ -202,7 +202,7 @@ in
     };
 
     "omeduostuurcentenneef.nl" = sentinel // {
-      SOA = soa 2055014116;
+      SOA = soa 1;
       NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "omeduostuurcentenneef.nl.";
@@ -218,7 +218,7 @@ in
     };
 
     "popkoorklankkleur.nl" = vector // {
-      SOA = soa 2055014117;
+      SOA = soa 1;
       NS = authoritativeNs;
       CAA = letsEncrypt "postmaster@popkoorklankkleur.nl";
       MX = mxTo "mx.popkoorklankkleur.nl.";
