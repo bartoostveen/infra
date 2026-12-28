@@ -37,6 +37,7 @@ in
   services.dns-exporter = {
     enable = true;
     package = inputs'.bart-packages.packages.dns-exporter;
+    listenAddress = "0.0.0.0";
     settings.modules = {
       cloudflare = {
         protocol = "udp";
