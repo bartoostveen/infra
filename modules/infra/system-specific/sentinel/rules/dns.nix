@@ -63,6 +63,36 @@
           for = "5m";
           labels.severity = "warning";
         }
+        {
+          alert = "DNSSOASerialMismatch";
+          annotations = {
+            description = "Zone {{ $labels.query_name }} has different SOA records (serial mismatch) across dns-exporter jobs.";
+            summary = "SOA serial mismatch for {{ $labels.query_name }}";
+          };
+          expr = ''count by (query_name) (count by (query_name, rr_value) (dnsexp_dns_response_rr_ttl_seconds{rr_type="SOA"})) > 1'';
+          for = "5m";
+          labels.severity = "warning";
+        }
+        {
+          alert = "DNSSECKeyMissing";
+          annotations = {
+            description = "Zone {{ $labels.query_name }} has no DNSKEY record returned by {{ $labels.server }} ({{ $labels.job }}).";
+            summary = "DNSKEY missing for {{ $labels.query_name }}";
+          };
+          expr = ''dnsexp_dns_query_success{query_type="DNSKEY"} unless on (job, query_name) dnsexp_dns_response_rr_ttl_seconds{rr_type="DNSKEY"}'';
+          for = "5m";
+          labels.severity = "warning";
+        }
+        {
+          alert = "DNSSECDSMissing";
+          annotations = {
+            description = "Zone {{ $labels.query_name }} has no DS record returned by {{ $labels.server }} ({{ $labels.job }}).";
+            summary = "DS record missing for {{ $labels.query_name }}";
+          };
+          expr = ''dnsexp_dns_query_success{query_type="DS"} unless on (job, query_name) dnsexp_dns_response_rr_ttl_seconds{rr_type="DS"}'';
+          for = "5m";
+          labels.severity = "warning";
+        }
       ];
     }
   ];

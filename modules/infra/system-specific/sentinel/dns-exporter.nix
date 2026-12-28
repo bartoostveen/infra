@@ -20,8 +20,11 @@ let
     "AAAA"
     "CAA"
     "CNAME"
+    "DNSKEY"
+    "DS"
     "MX"
     "NS"
+    "SOA"
     "SRV"
     "TLSA"
     "TXT"
@@ -44,11 +47,13 @@ in
       cloudflare = {
         protocol = "udp";
         server = "1.1.1.1";
+        edns_do = true;
       };
       powerdns = {
         protocol = "udp";
         server = powerdnsAddr;
         recursion_desired = false;
+        edns_do = true;
       };
     };
   };
