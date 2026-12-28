@@ -33,6 +33,16 @@
           for = "5m";
           labels.severity = "warning";
         }
+        {
+          alert = "DNSZoneNotAuthoritative";
+          annotations = {
+            description = "Zone {{ $labels.query_name }} is not delegated to our authoritative nameservers (found NS {{ $labels.rr_value }} on Cloudflare).";
+            summary = "Zone {{ $labels.query_name }} is not authoritative on our nameservers";
+          };
+          expr = ''dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_type="NS",rr_value!~"ns[12]\\.bartoostveen\\.nl\\.?"}'';
+          for = "5m";
+          labels.severity = "warning";
+        }
       ];
     }
   ];

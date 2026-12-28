@@ -25,21 +25,20 @@ let
   vector = addrsFor "vector";
   prism = addrsFor "prism";
 
-  # Keep Cloudflare NS/SOA metadata for now; update when cutting over authoritative NS.
-  cfSoa = nameServer: serial: {
-    inherit nameServer serial;
-    adminEmail = "dns.cloudflare.com.";
+  soa = serial: {
+    inherit serial;
+    nameServer = "ns1.bartoostveen.nl.";
+    adminEmail = "dns@bartoostveen.nl";
     refresh = 10000;
     retry = 2400;
     expire = 604800;
     minimum = 3600;
   };
 
-  cfNs = ns: "${ns}.ns.cloudflare.com.";
-  keira = cfNs "keira";
-  vern = cfNs "vern";
-  dimitris = cfNs "dimitris";
-  peaches = cfNs "peaches";
+  authoritativeNs = [
+    "ns1.bartoostveen.nl."
+    "ns2.bartoostveen.nl."
+  ];
 
   mxTo = exchange: [
     {
@@ -113,11 +112,8 @@ in
 {
   infra.powerdns.zones = lib.mkIf (config.infra.dnsCluster.role == "primary") {
     "bartoostveen.nl" = sentinel // {
-      SOA = cfSoa keira 2055014115;
-      NS = [
-        keira
-        vern
-      ];
+      SOA = soa 2055014115;
+      NS = authoritativeNs;
       CAA = letsEncrypt "postmaster@bartoostveen.nl";
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "bartoostveen.nl.") ++ (ldapSrv "auth.bartoostveen.nl.");
@@ -130,6 +126,8 @@ in
         "*".CNAME = [ "bartoostveen.nl." ];
         "bart-server" = sentinel;
         "mx" = sentinel;
+        "ns1" = sentinel;
+        "ns2" = vector;
         "prism" = prism;
         "vector" = vector;
         "continuwuity-old".CNAME = [ "vector.bartoostveen.nl." ];
@@ -156,11 +154,8 @@ in
     };
 
     "boostveen.nl" = sentinel // {
-      SOA = cfSoa keira 2055014116;
-      NS = [
-        keira
-        vern
-      ];
+      SOA = soa 2055014116;
+      NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "boostveen.nl.") ++ (ldapSrv "auth.boostveen.nl.");
       TXT = [ spf ];
@@ -187,11 +182,8 @@ in
     };
 
     "vitune.app" = sentinel // {
-      SOA = cfSoa dimitris 2055014118;
-      NS = [
-        dimitris
-        peaches
-      ];
+      SOA = soa 2055014118;
+      NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "vitune.app.";
       TXT = [
@@ -210,11 +202,8 @@ in
     };
 
     "omeduostuurcentenneef.nl" = sentinel // {
-      SOA = cfSoa dimitris 2055014116;
-      NS = [
-        dimitris
-        peaches
-      ];
+      SOA = soa 2055014116;
+      NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "omeduostuurcentenneef.nl.";
       TXT = [ spf ];
@@ -229,11 +218,8 @@ in
     };
 
     "popkoorklankkleur.nl" = vector // {
-      SOA = cfSoa dimitris 2055014117;
-      NS = [
-        dimitris
-        peaches
-      ];
+      SOA = soa 2055014117;
+      NS = authoritativeNs;
       CAA = letsEncrypt "postmaster@popkoorklankkleur.nl";
       MX = mxTo "mx.popkoorklankkleur.nl.";
       SRV = (mailSrv "popkoorklankkleur.nl.") ++ (ldapSrv "auth.popkoorklankkleur.nl.");
