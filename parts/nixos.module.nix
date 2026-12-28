@@ -4,6 +4,7 @@
   withSystem,
   config,
   wireguard,
+  connectivity,
   flakeRoot,
   ...
 }:
@@ -86,11 +87,15 @@ in
   config = {
     _module.args = {
       wireguard = import ../modules/wireguard.meta.nix { inherit lib; };
+      inherit (wireguard) connectivity;
       flakeRoot = ../.;
     };
 
     flake = {
-      inherit wireguard;
+      inherit
+        wireguard
+        connectivity
+        ;
 
       nixosConfigurations =
         (mapAttrs (
@@ -121,6 +126,7 @@ in
                   inputs'
                   smallPkgs
                   wireguard
+                  connectivity
                   # keep-sorted end
                   ;
               };

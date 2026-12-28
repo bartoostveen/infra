@@ -32,6 +32,7 @@ let
     enum
     lines
     listOf
+    path
     str
     submodule
     # keep-sorted end
@@ -233,6 +234,13 @@ in
       type = lines;
       default = "";
       description = "Additional configuration lines appended to pdns.conf.";
+    };
+
+    zoneFiles = mkOption {
+      type = attrsOf path;
+      default = zoneFiles;
+      description = "Read-only option to introspect generated zone files.";
+      readOnly = true;
     };
   };
 

@@ -39,7 +39,8 @@ in
 {
   imports = [
     ./powerdns.nix
-    ./wireguard-dns.nix
+    ./wireguard.nix
+    ./zones.nix
   ];
 
   options.infra.dnsCluster = {

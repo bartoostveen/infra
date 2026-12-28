@@ -19,7 +19,7 @@
     ../modules/infra/backshots.nix
     ../modules/infra/backup
     ../modules/infra/common.nix
-    ../modules/infra/dns.nix
+    ../modules/infra/dns/dns.nix
     ../modules/infra/git.nix
     ../modules/infra/networking.nix
     ../modules/infra/podman.nix
