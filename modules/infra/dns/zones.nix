@@ -156,7 +156,10 @@ in
       NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "boostveen.nl.") ++ (ldapSrv "auth.boostveen.nl.");
-      TXT = [ spf ];
+      TXT = [
+        spf
+        "google-site-verification=wSpV_vr5WrutJ-1-xyqg95jiWJKMouY6MRA_oOTitlw"
+      ];
       subdomains = {
         "prism.node" = prism;
         "sentinel.node" = sentinel;
@@ -206,7 +209,10 @@ in
       NS = authoritativeNs;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "omeduostuurcentenneef.nl.";
-      TXT = [ spf ];
+      TXT = [
+        spf
+        "google-site-verification=nv-QDIEoI0YMt5A_lE3dl3wXUmI4yE5NbBy-A78Pbk0"
+      ];
       subdomains = {
         "*".CNAME = [ "omeduostuurcentenneef.nl." ];
         "_discord".TXT = [ "dh=ff35ac29fc131154c4cc3ccfbeb4a26945b68f70" ];
