@@ -75,6 +75,8 @@ let
   tlsrptTxt = rua: [ "v=TLSRPTv1; rua=mailto:${rua}" ];
   spf = "v=spf1 mx -all";
 
+  caa = letsEncrypt "security@bartoostveen.nl";
+
   mailSrv = target: [
     {
       service = "imaps";
@@ -126,7 +128,7 @@ in
     "bartoostveen.nl" = sentinel // {
       SOA = soa 1;
       NS = ns;
-      CAA = letsEncrypt "postmaster@bartoostveen.nl";
+      CAA = caa;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "bartoostveen.nl.") ++ (ldapSrv "auth.bartoostveen.nl.");
       TXT = [
@@ -176,6 +178,7 @@ in
     "boostveen.nl" = sentinel // {
       SOA = soa 1;
       NS = ns;
+      CAA = caa;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "boostveen.nl.") ++ (ldapSrv "auth.boostveen.nl.");
       TXT = [
@@ -218,6 +221,7 @@ in
     "vitune.app" = sentinel // {
       SOA = soa 1;
       NS = ns;
+      CAA = caa;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "vitune.app.";
       TXT = [
@@ -239,6 +243,7 @@ in
     "omeduostuurcentenneef.nl" = sentinel // {
       SOA = soa 1;
       NS = ns;
+      CAA = caa;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "omeduostuurcentenneef.nl.";
       TXT = [
