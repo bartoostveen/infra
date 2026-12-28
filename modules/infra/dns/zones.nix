@@ -176,6 +176,7 @@ in
         "mail._domainkey".TXT = [
           "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqZ4ShN29iXBziEVHV+nJaaj4asv+Ir7f84ov/05xh67HDrLiFnMEk4qVpZWo8deAGGBOAXo9tQrattxRAEGQKs80kuQZxdD4n62TRGIyrOIMejnZ0CmpHgFJ+3tasb9xqZQgk9kcr9Nuoe8lKtbyUr+EGejvWjISuuDE4EJfP0GMvGJOgpiiltFSkUAyrLM8K5ve4KLhiVKHYeAb9hJOB1K0chDB7vAxmeA/kTB8T4RPVnQspRxtmWJY0ZFItw+susTkKN3EBjWNDCO9Kp1m9DX0NW1e/CFDTVnA+sL3WKdnKZNQd5wdpNSvK/rymWXDnM0dCp6ZdPIvL6xhmrOnQIDAQAB"
         ];
+        "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
       };
     };
 
@@ -196,6 +197,7 @@ in
         "mail._domainkey".TXT = [
           "v=DKIM1;p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDJA09RgbQLdic3QrT8YFfXt2lgjn9ERPf/t//bhoTLZqGGkXSKFSZPqGs9393QbND1mCloe+USWklc3j8jr42sij5GfYJv7H6EqVL9b77A6ZMbECLTnqYya+PQikUnrT5IRW1xa2JdTe9dlUimlLPNodGtvWGm2UzfRbWtQ48EUQIDAQAB"
         ];
+        "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
       };
     };
 
@@ -212,6 +214,7 @@ in
         "mail._domainkey".TXT = [
           "v=DKIM1;p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCuLIDQD+8h8oJOwdw0LRY4VGhozq/osLrIDOLbbpzit2jDxOyNWcBw4woAy3n+DQ/Hsunj71E0K2a9KeX6KoyoHP8hE6AOiOGvIQeI9LI4YT2OvZPQ1+gg2TVMiPTJ9gcepnrWv0jZY0KN+vxv6lHgzkukt5AV3ZEgGEPA7ee8VwIDAQAB"
         ];
+        "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
       };
     };
 
