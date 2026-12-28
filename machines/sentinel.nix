@@ -63,6 +63,7 @@ in
     ../modules/infra/nix.nix
     ../modules/infra/php.nix
     ../modules/infra/podman.nix
+    ../modules/infra/prometheus-scrape-failures.nix
     # keep-sorted end
   ];
 
