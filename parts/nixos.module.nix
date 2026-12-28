@@ -120,13 +120,13 @@ in
               specialArgs = {
                 inherit
                   # keep-sorted start
+                  connectivity
                   continuwuityPkgs
                   flakeRoot
                   inputs
                   inputs'
                   smallPkgs
                   wireguard
-                  connectivity
                   # keep-sorted end
                   ;
               };
