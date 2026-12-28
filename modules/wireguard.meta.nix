@@ -19,7 +19,7 @@ let
       ];
       allowedIPs = [
         "10.0.0.1/24"
-        "fd42:42:42::/64"
+        "fd42:42:42::1/64"
       ];
       endpoint = endpointFor "sentinel";
     };
