@@ -67,7 +67,7 @@
           alert = "DNSSOASerialMismatch";
           annotations = {
             description = "Zone {{ $labels.query_name }} has different SOA records (serial mismatch) across dns-exporter jobs.";
-            summary = "SOA serial mismatch for {{ $labels.query_name }}";
+            summary = ''SOA serial mismatch for {{ $labels.query_name }}: {{ range $i, $r := printf `dnsexp_dns_response_rr_ttl_seconds{query_name="%s",rr_type="SOA"}` $labels.query_name | query }}{{ if $i }}, {{ end }}{{ $r.Labels.server }}={{ $r.Labels.rr_value }}{{ end }}'';
           };
           expr = ''count by (query_name) (count by (query_name, rr_value) (dnsexp_dns_response_rr_ttl_seconds{rr_type="SOA"})) > 1'';
           for = "5m";
