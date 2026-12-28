@@ -130,12 +130,10 @@ in
         "ns2" = vector;
         "prism" = prism;
         "vector" = vector;
-        "continuwuity-old".CNAME = [ "vector.bartoostveen.nl." ];
         "hydra".CNAME = [ "vector.bartoostveen.nl." ];
         "images".CNAME = [ "vector.bartoostveen.nl." ];
         "queue.hydra".CNAME = [ "vector.bartoostveen.nl." ];
         "sentinel".CNAME = [ "bart-server.bartoostveen.nl." ];
-        "server.continuwuity-old".CNAME = [ "vector.bartoostveen.nl." ];
         "vault".CNAME = [ "vector.bartoostveen.nl." ];
         "_25._tcp.mx".TLSA = daneTlsa "5f8f1be21f1532c309ddc3f55f76d5c4923dfcdf41f8ab23522e47f081182730";
         "_dmarc".TXT = dmarcTxt "postmaster@bartoostveen.nl";
