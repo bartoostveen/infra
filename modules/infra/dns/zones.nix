@@ -35,6 +35,8 @@ let
       AAAA = filter (hasInfix ":") ips;
     };
 
+  genAttrsS = names: a: genAttrs names (_: a);
+
   sentinel = addrsFor "sentinel";
   vector = addrsFor "vector";
   prism = addrsFor "prism";
@@ -167,12 +169,12 @@ in
             "https://git.bartoostveen.nl/bart/build-helm-chart.nix.git"
           ];
         }
-        // (genAttrs [
+        // (genAttrsS [
           "hydra"
           "queue.hydra"
           "vault"
         ] { CNAME = [ "vector.bartoostveen.nl." ]; })
-        // (genAttrs
+        // (genAttrsS
           [
             "_git-pages-forge-allowlist.nix-vert"
             "_git-pages-forge-allowlist.test.nix-vert"
@@ -205,15 +207,15 @@ in
           ];
           "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
         }
-        // (genAttrs [
+        // (genAttrsS [
           "isola"
           "paste"
         ] { CNAME = [ "vector.node.boostveen.nl." ]; })
-        // (genAttrs [
+        // (genAttrsS [
           "search"
           "test.search"
         ] { CNAME = [ "pages.bartoostveen.nl." ]; })
-        // (genAttrs
+        // (genAttrsS
           [
             "_git-pages-forge-allowlist.search"
             "_git-pages-forge-allowlist.test.search"
