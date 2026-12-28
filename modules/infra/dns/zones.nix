@@ -208,7 +208,7 @@ in
       SRV = mailSrv "omeduostuurcentenneef.nl.";
       TXT = [ spf ];
       subdomains = {
-        "*".A = sentinel.A;
+        "*".CNAME = [ "omeduostuurcentenneef.nl." ];
         "_discord".TXT = [ "dh=ff35ac29fc131154c4cc3ccfbeb4a26945b68f70" ];
         "_dmarc".TXT = dmarcTxt "postmaster@omeduostuurcentenneef.nl";
         "mail._domainkey".TXT = [
