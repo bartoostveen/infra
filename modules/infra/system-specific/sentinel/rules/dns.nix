@@ -6,7 +6,7 @@
         {
           alert = "DNSQueryFailed";
           annotations = {
-            description = "DNS query for {{ $labels.query_name }} ({{ $labels.query_type }}) against Cloudflare failed.";
+            description = "DNS query for {{ $labels.query_name }} ({{ $labels.query_type }}) against {{ $labels.server }} failed.";
             summary = "DNS query failed for {{ $labels.query_name }}";
           };
           expr = "dnsexp_dns_query_success == 0";
@@ -14,12 +14,22 @@
           labels.severity = "warning";
         }
         {
-          alert = "DNSDeviatesFromCloudflare";
+          alert = "DNSMissingFromPowerDNS";
           annotations = {
-            description = "DNS record {{ $labels.query_name }} ({{ $labels.query_type }}) deviates from Cloudflare.";
-            summary = "DNS deviation from Cloudflare for {{ $labels.query_name }}";
+            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} {{ $labels.rr_value }} is present on Cloudflare but missing from PowerDNS.";
+            summary = "DNS RR missing from PowerDNS for {{ $labels.rr_name }} ({{ $labels.rr_type }})";
           };
-          expr = ''dnsexp_dns_response_rr_ttl_seconds{server="1.1.1.1"} unless dnsexp_dns_response_rr_ttl_seconds{server!="1.1.1.1"}'';
+          expr = ''dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare"} unless on (query_name, query_type, rr_name, rr_type, rr_value) dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns"}'';
+          for = "5m";
+          labels.severity = "warning";
+        }
+        {
+          alert = "DNSExtraInPowerDNS";
+          annotations = {
+            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} {{ $labels.rr_value }} is present in PowerDNS but missing from Cloudflare.";
+            summary = "Extra DNS RR in PowerDNS for {{ $labels.rr_name }} ({{ $labels.rr_type }})";
+          };
+          expr = ''dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns"} unless on (query_name, query_type, rr_name, rr_type, rr_value) dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare"}'';
           for = "5m";
           labels.severity = "warning";
         }
