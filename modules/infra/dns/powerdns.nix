@@ -38,9 +38,10 @@ let
     # keep-sorted end
     ;
 
-  dbPath = "/var/lib/pdns/pdns.sqlite3";
+  stateDir = "/var/lib/pdns";
+  dbPath = "${stateDir}/pdns.sqlite3";
   socketDir = "/run/pdns";
-  zonesStateDir = "/var/lib/pdns/zones";
+  zonesStateDir = "${stateDir}/zones";
 
   zoneFiles = mapAttrs (name: zone: pkgs.writeText "${name}.zone" (toString zone)) cfg.zones;
 
@@ -308,5 +309,7 @@ in
         ExecStart = getExe syncScript;
       };
     };
+
+    infra.backup.jobs.state.paths = [ stateDir ];
   };
 }
