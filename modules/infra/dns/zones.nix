@@ -15,7 +15,9 @@ let
     # keep-sorted start
     genAttrs
     hasInfix
+    mapAttrs'
     mkIf
+    nameValuePair
     # keep-sorted end
     ;
 
@@ -36,6 +38,16 @@ let
   sentinel = addrsFor "sentinel";
   vector = addrsFor "vector";
   prism = addrsFor "prism";
+
+  nodes = {
+    inherit
+      sentinel
+      vector
+      prism
+      ;
+  };
+
+  nodesBoostveen = mapAttrs' (name: value: nameValuePair "${name}.node" value);
 
   soa = serial: {
     inherit serial;
@@ -136,43 +148,41 @@ in
         "ircnet-cloak-verification=d1748c96-81a1-4ecb-a4f4-0c6d6c825e6c"
         "google-site-verification=NHcZyZtDpw26GtEm4xnGbwdtYRxpZC5uMdmlAzOtB9s"
       ];
-      subdomains = {
-        "*".CNAME = [ "bartoostveen.nl." ];
-        "mx" = sentinel;
-        "_25._tcp.mx".TLSA = daneTlsa "5f8f1be21f1532c309ddc3f55f76d5c4923dfcdf41f8ab23522e47f081182730";
-        "_dmarc".TXT = dmarcTxt "postmaster@bartoostveen.nl";
-        "mail._domainkey".TXT = [
-          "v=DKIM1;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwwc/4uVHJc60nUrBn6DgRq5oE6ZslMQowirG36R0nr6jPoLvsxbmapHBBWJuGIfQCk564Ug70l+OZ7B/NdVGUaUQZkRFKlgs+yGme7O9H/4N6NDw6hR9OlmirQmz8vFUVrOD5QCTHONH3OcaXjvAFYaZPSX62k4UTwDJRnjgVPTFCEPcg94+0mL3MPwxNVHC8t67wTCcO/wQ+oFVWQ2CxTpTUWejJjjj2wAAhzm30OBL+nLxYtYW8LcF6UY8BQjwLUCiw3fqJQeZKkhJiqDinHKhLMD6L8sOteQX+qe2MH2GOOVbW4VQqQgKHqAce+zQBmn3W+UCe+E33KR9T0BrlQIDAQAB"
-        ];
-        "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
+      subdomains =
+        nodes
+        // {
+          "*".CNAME = [ "bartoostveen.nl." ];
+          "mx" = sentinel;
+          "_25._tcp.mx".TLSA = daneTlsa "5f8f1be21f1532c309ddc3f55f76d5c4923dfcdf41f8ab23522e47f081182730";
+          "_dmarc".TXT = dmarcTxt "postmaster@bartoostveen.nl";
+          "mail._domainkey".TXT = [
+            "v=DKIM1;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwwc/4uVHJc60nUrBn6DgRq5oE6ZslMQowirG36R0nr6jPoLvsxbmapHBBWJuGIfQCk564Ug70l+OZ7B/NdVGUaUQZkRFKlgs+yGme7O9H/4N6NDw6hR9OlmirQmz8vFUVrOD5QCTHONH3OcaXjvAFYaZPSX62k4UTwDJRnjgVPTFCEPcg94+0mL3MPwxNVHC8t67wTCcO/wQ+oFVWQ2CxTpTUWejJjjj2wAAhzm30OBL+nLxYtYW8LcF6UY8BQjwLUCiw3fqJQeZKkhJiqDinHKhLMD6L8sOteQX+qe2MH2GOOVbW4VQqQgKHqAce+zQBmn3W+UCe+E33KR9T0BrlQIDAQAB"
+          ];
+          "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
 
-        "prism" = prism;
-        "sentinel" = sentinel;
-        "vector" = vector;
+          "ns1" = sentinel;
+          "ns2" = vector;
 
-        "ns1" = sentinel;
-        "ns2" = vector;
-
-        "_git-pages-forge-allowlist.build-helm-chart".TXT = [
-          "https://git.bartoostveen.nl/bart/build-helm-chart.nix.git"
-        ];
-      }
-      // (genAttrs [
-        "hydra"
-        "queue.hydra"
-        "vault"
-      ] { CNAME = [ "vector.bartoostveen.nl." ]; })
-      // (genAttrs
-        [
-          "_git-pages-forge-allowlist.nix-vert"
-          "_git-pages-forge-allowlist.test.nix-vert"
-        ]
-        {
-          TXT = [
-            "https://git.bartoostveen.nl/bart/vert-nix.git"
+          "_git-pages-forge-allowlist.build-helm-chart".TXT = [
+            "https://git.bartoostveen.nl/bart/build-helm-chart.nix.git"
           ];
         }
-      );
+        // (genAttrs [
+          "hydra"
+          "queue.hydra"
+          "vault"
+        ] { CNAME = [ "vector.bartoostveen.nl." ]; })
+        // (genAttrs
+          [
+            "_git-pages-forge-allowlist.nix-vert"
+            "_git-pages-forge-allowlist.test.nix-vert"
+          ]
+          {
+            TXT = [
+              "https://git.bartoostveen.nl/bart/vert-nix.git"
+            ];
+          }
+        );
     };
 
     "boostveen.nl" = sentinel // {
@@ -185,37 +195,35 @@ in
         spf
         "google-site-verification=wSpV_vr5WrutJ-1-xyqg95jiWJKMouY6MRA_oOTitlw"
       ];
-      subdomains = {
-        "autoconfig".CNAME = [ "autoconfig.bartoostveen.nl." ];
-        "_dmarc".TXT = dmarcTxt "postmaster@bartoostveen.nl";
-        "mail._domainkey".TXT = [
-          "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqZ4ShN29iXBziEVHV+nJaaj4asv+Ir7f84ov/05xh67HDrLiFnMEk4qVpZWo8deAGGBOAXo9tQrattxRAEGQKs80kuQZxdD4n62TRGIyrOIMejnZ0CmpHgFJ+3tasb9xqZQgk9kcr9Nuoe8lKtbyUr+EGejvWjISuuDE4EJfP0GMvGJOgpiiltFSkUAyrLM8K5ve4KLhiVKHYeAb9hJOB1K0chDB7vAxmeA/kTB8T4RPVnQspRxtmWJY0ZFItw+susTkKN3EBjWNDCO9Kp1m9DX0NW1e/CFDTVnA+sL3WKdnKZNQd5wdpNSvK/rymWXDnM0dCp6ZdPIvL6xhmrOnQIDAQAB"
-        ];
-        "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
-
-        "prism.node" = prism;
-        "sentinel.node" = sentinel;
-        "vector.node" = vector;
-      }
-      // (genAttrs [
-        "isola"
-        "paste"
-      ] { CNAME = [ "vector.node.boostveen.nl." ]; })
-      // (genAttrs [
-        "search"
-        "test.search"
-      ] { CNAME = [ "pages.bartoostveen.nl." ]; })
-      // (genAttrs
-        [
-          "_git-pages-forge-allowlist.search"
-          "_git-pages-forge-allowlist.test.search"
-        ]
-        {
-          TXT = [
-            "https://git.bartoostveen.nl/bart/search.boostveen.nl.git"
+      subdomains =
+        nodesBoostveen
+        // {
+          "autoconfig".CNAME = [ "autoconfig.bartoostveen.nl." ];
+          "_dmarc".TXT = dmarcTxt "postmaster@bartoostveen.nl";
+          "mail._domainkey".TXT = [
+            "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqZ4ShN29iXBziEVHV+nJaaj4asv+Ir7f84ov/05xh67HDrLiFnMEk4qVpZWo8deAGGBOAXo9tQrattxRAEGQKs80kuQZxdD4n62TRGIyrOIMejnZ0CmpHgFJ+3tasb9xqZQgk9kcr9Nuoe8lKtbyUr+EGejvWjISuuDE4EJfP0GMvGJOgpiiltFSkUAyrLM8K5ve4KLhiVKHYeAb9hJOB1K0chDB7vAxmeA/kTB8T4RPVnQspRxtmWJY0ZFItw+susTkKN3EBjWNDCO9Kp1m9DX0NW1e/CFDTVnA+sL3WKdnKZNQd5wdpNSvK/rymWXDnM0dCp6ZdPIvL6xhmrOnQIDAQAB"
           ];
+          "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
         }
-      );
+        // (genAttrs [
+          "isola"
+          "paste"
+        ] { CNAME = [ "vector.node.boostveen.nl." ]; })
+        // (genAttrs [
+          "search"
+          "test.search"
+        ] { CNAME = [ "pages.bartoostveen.nl." ]; })
+        // (genAttrs
+          [
+            "_git-pages-forge-allowlist.search"
+            "_git-pages-forge-allowlist.test.search"
+          ]
+          {
+            TXT = [
+              "https://git.bartoostveen.nl/bart/search.boostveen.nl.git"
+            ];
+          }
+        );
     };
 
     "vitune.app" = sentinel // {
