@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  inputs',
   ...
 }:
 
@@ -20,6 +21,7 @@ in
 
   services.dns-exporter = {
     enable = true;
+    package = inputs'.bart-packages.packages.dns-exporter;
     settings.modules.cloudflare = {
       protocol = "udp";
       server = "1.1.1.1";
