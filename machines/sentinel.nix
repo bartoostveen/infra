@@ -28,6 +28,7 @@ in
     ../modules/infra/system-specific/sentinel/attic.nix
     ../modules/infra/system-specific/sentinel/containers/tcs-bot.nix
     ../modules/infra/system-specific/sentinel/containers/web.nix
+    ../modules/infra/system-specific/sentinel/dns-exporter.nix
     ../modules/infra/system-specific/sentinel/forgejo.nix
     ../modules/infra/system-specific/sentinel/git-pages.nix
     ../modules/infra/system-specific/sentinel/gopkgs.nix

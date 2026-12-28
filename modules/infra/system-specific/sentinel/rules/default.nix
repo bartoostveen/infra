@@ -79,6 +79,7 @@ in
         imports = [
           ./basic.nix
           ./borg.nix
+          ./dns.nix
           ./golang.nix
           ./loki.nix
           ./maubot.nix
