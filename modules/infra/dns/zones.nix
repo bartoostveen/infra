@@ -49,7 +49,7 @@ let
       ;
   };
 
-  nodesBoostveen = mapAttrs' (name: value: nameValuePair "${name}.node" value);
+  nodesBoostveen = mapAttrs' (name: value: nameValuePair "${name}.node" value) nodes;
 
   soa = serial: {
     inherit serial;
