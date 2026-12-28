@@ -7,6 +7,18 @@
 }:
 
 let
+  inherit (builtins)
+    filter
+    ;
+
+  inherit (lib)
+    # keep-sorted start
+    genAttrs
+    hasInfix
+    mkIf
+    # keep-sorted end
+    ;
+
   inherit (inputs.dns.lib.combinators)
     letsEncrypt
     ;
@@ -17,8 +29,8 @@ let
       ips = connectivity.ipsFor host;
     in
     {
-      A = builtins.filter (ip: !(lib.hasInfix ":" ip)) ips;
-      AAAA = builtins.filter (lib.hasInfix ":") ips;
+      A = filter (ip: !(hasInfix ":" ip)) ips;
+      AAAA = filter (hasInfix ":") ips;
     };
 
   sentinel = addrsFor "sentinel";
@@ -35,7 +47,7 @@ let
     minimum = 3600;
   };
 
-  authoritativeNs = [
+  ns = [
     "ns1.bartoostveen.nl."
     "ns2.bartoostveen.nl."
   ];
@@ -110,10 +122,10 @@ let
   ];
 in
 {
-  infra.powerdns.zones = lib.mkIf (config.infra.dnsCluster.role == "primary") {
+  infra.powerdns.zones = mkIf (config.infra.dnsCluster.role == "primary") {
     "bartoostveen.nl" = sentinel // {
       SOA = soa 1;
-      NS = authoritativeNs;
+      NS = ns;
       CAA = letsEncrypt "postmaster@bartoostveen.nl";
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "bartoostveen.nl.") ++ (ldapSrv "auth.bartoostveen.nl.");
@@ -124,36 +136,46 @@ in
       ];
       subdomains = {
         "*".CNAME = [ "bartoostveen.nl." ];
-        "bart-server" = sentinel;
         "mx" = sentinel;
-        "ns1" = sentinel;
-        "ns2" = vector;
-        "prism" = prism;
-        "vector" = vector;
-        "hydra".CNAME = [ "vector.bartoostveen.nl." ];
-        "images".CNAME = [ "vector.bartoostveen.nl." ];
-        "queue.hydra".CNAME = [ "vector.bartoostveen.nl." ];
-        "sentinel".CNAME = [ "bart-server.bartoostveen.nl." ];
-        "vault".CNAME = [ "vector.bartoostveen.nl." ];
         "_25._tcp.mx".TLSA = daneTlsa "5f8f1be21f1532c309ddc3f55f76d5c4923dfcdf41f8ab23522e47f081182730";
         "_dmarc".TXT = dmarcTxt "postmaster@bartoostveen.nl";
-        "_git-pages-forge-allowlist.build-helm-chart".TXT = [
-          "https://git.bartoostveen.nl/bart/build-helm-chart.nix.git"
-        ];
-        "_git-pages-forge-allowlist.nix-vert".TXT = [ "https://git.bartoostveen.nl/bart/vert-nix.git" ];
-        "_git-pages-forge-allowlist.test.nix-vert".TXT = [
-          "https://git.bartoostveen.nl/bart/vert-nix.git"
-        ];
         "mail._domainkey".TXT = [
           "v=DKIM1;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwwc/4uVHJc60nUrBn6DgRq5oE6ZslMQowirG36R0nr6jPoLvsxbmapHBBWJuGIfQCk564Ug70l+OZ7B/NdVGUaUQZkRFKlgs+yGme7O9H/4N6NDw6hR9OlmirQmz8vFUVrOD5QCTHONH3OcaXjvAFYaZPSX62k4UTwDJRnjgVPTFCEPcg94+0mL3MPwxNVHC8t67wTCcO/wQ+oFVWQ2CxTpTUWejJjjj2wAAhzm30OBL+nLxYtYW8LcF6UY8BQjwLUCiw3fqJQeZKkhJiqDinHKhLMD6L8sOteQX+qe2MH2GOOVbW4VQqQgKHqAce+zQBmn3W+UCe+E33KR9T0BrlQIDAQAB"
         ];
         "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
-      };
+
+        "prism" = prism;
+        "sentinel" = sentinel;
+        "vector" = vector;
+
+        "ns1" = sentinel;
+        "ns2" = vector;
+
+        "_git-pages-forge-allowlist.build-helm-chart".TXT = [
+          "https://git.bartoostveen.nl/bart/build-helm-chart.nix.git"
+        ];
+      }
+      // (genAttrs [
+        "hydra"
+        "queue.hydra"
+        "vault"
+      ] { CNAME = [ "vector.bartoostveen.nl." ]; })
+      // (genAttrs
+        [
+          "_git-pages-forge-allowlist.nix-vert"
+          "_git-pages-forge-allowlist.test.nix-vert"
+        ]
+        {
+          TXT = [
+            "https://git.bartoostveen.nl/bart/vert-nix.git"
+          ];
+        }
+      );
     };
 
     "boostveen.nl" = sentinel // {
       SOA = soa 1;
-      NS = authoritativeNs;
+      NS = ns;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = (mailSrv "boostveen.nl.") ++ (ldapSrv "auth.boostveen.nl.");
       TXT = [
@@ -161,31 +183,41 @@ in
         "google-site-verification=wSpV_vr5WrutJ-1-xyqg95jiWJKMouY6MRA_oOTitlw"
       ];
       subdomains = {
-        "prism.node" = prism;
-        "sentinel.node" = sentinel;
-        "vector.node" = vector;
-        "autoconfig".CNAME = [ "sentinel.node.boostveen.nl." ];
-        "isola".CNAME = [ "vector.node.boostveen.nl." ];
-        "paste".CNAME = [ "vector.node.boostveen.nl." ];
-        "search".CNAME = [ "pages.bartoostveen.nl." ];
-        "test.search".CNAME = [ "pages.bartoostveen.nl." ];
+        "autoconfig".CNAME = [ "autoconfig.bartoostveen.nl." ];
         "_dmarc".TXT = dmarcTxt "postmaster@bartoostveen.nl";
-        "_git-pages-forge-allowlist.search".TXT = [
-          "https://git.bartoostveen.nl/bart/search.boostveen.nl.git"
-        ];
-        "_git-pages-forge-allowlist.test.search".TXT = [
-          "https://git.bartoostveen.nl/bart/search.boostveen.nl.git"
-        ];
         "mail._domainkey".TXT = [
           "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqZ4ShN29iXBziEVHV+nJaaj4asv+Ir7f84ov/05xh67HDrLiFnMEk4qVpZWo8deAGGBOAXo9tQrattxRAEGQKs80kuQZxdD4n62TRGIyrOIMejnZ0CmpHgFJ+3tasb9xqZQgk9kcr9Nuoe8lKtbyUr+EGejvWjISuuDE4EJfP0GMvGJOgpiiltFSkUAyrLM8K5ve4KLhiVKHYeAb9hJOB1K0chDB7vAxmeA/kTB8T4RPVnQspRxtmWJY0ZFItw+susTkKN3EBjWNDCO9Kp1m9DX0NW1e/CFDTVnA+sL3WKdnKZNQd5wdpNSvK/rymWXDnM0dCp6ZdPIvL6xhmrOnQIDAQAB"
         ];
         "_smtp._tls".TXT = tlsrptTxt "postmaster@bartoostveen.nl";
-      };
+
+        "prism.node" = prism;
+        "sentinel.node" = sentinel;
+        "vector.node" = vector;
+      }
+      // (genAttrs [
+        "isola"
+        "paste"
+      ] { CNAME = [ "vector.node.boostveen.nl." ]; })
+      // (genAttrs [
+        "search"
+        "test.search"
+      ] { CNAME = [ "pages.bartoostveen.nl." ]; })
+      // (genAttrs
+        [
+          "_git-pages-forge-allowlist.search"
+          "_git-pages-forge-allowlist.test.search"
+        ]
+        {
+          TXT = [
+            "https://git.bartoostveen.nl/bart/search.boostveen.nl.git"
+          ];
+        }
+      );
     };
 
     "vitune.app" = sentinel // {
       SOA = soa 1;
-      NS = authoritativeNs;
+      NS = ns;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "vitune.app.";
       TXT = [
@@ -206,7 +238,7 @@ in
 
     "omeduostuurcentenneef.nl" = sentinel // {
       SOA = soa 1;
-      NS = authoritativeNs;
+      NS = ns;
       MX = mxTo "mx.bartoostveen.nl.";
       SRV = mailSrv "omeduostuurcentenneef.nl.";
       TXT = [
@@ -226,7 +258,7 @@ in
 
     "popkoorklankkleur.nl" = vector // {
       SOA = soa 1;
-      NS = authoritativeNs;
+      NS = ns;
       CAA = letsEncrypt "postmaster@popkoorklankkleur.nl";
       MX = mxTo "mx.popkoorklankkleur.nl.";
       SRV = (mailSrv "popkoorklankkleur.nl.") ++ (ldapSrv "auth.popkoorklankkleur.nl.");
@@ -236,8 +268,8 @@ in
       ];
       subdomains = {
         "*".CNAME = [ "popkoorklankkleur.nl." ];
-        "mx" = vector;
         "www".CNAME = [ "popkoorklankkleur.nl." ];
+        "mx" = vector;
         "_25._tcp.mx".TLSA = daneTlsa "d5e844990f57e7b71ccc6f5eec3de51e962d296d72c328d370f9120e67e09e57";
         "_dmarc".TXT = dmarcTxt "postmaster@popkoorklankkleur.nl";
         "mail._domainkey".TXT = [
