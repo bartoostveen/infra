@@ -174,6 +174,10 @@ in
           "queue.hydra"
           "vault"
         ] { CNAME = [ "vector.bartoostveen.nl." ]; })
+        // (genAttrsS [
+          "nix-vert"
+          "test.nix-vert"
+        ] { CNAME = [ "pages.bartoostveen.nl." ]; })
         // (genAttrsS
           [
             "_git-pages-forge-allowlist.nix-vert"
