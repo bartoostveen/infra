@@ -22,6 +22,7 @@ let
     mkIf
     mkOption
     optionalString
+    optionals
     types
     unique
     # keep-sorted end
@@ -635,7 +636,10 @@ in
       };
     };
 
-    environment.systemPackages = mkIf (cfg.role == "primary") [
+    environment.systemPackages = [
+      pkgs.pdns
+    ]
+    ++ optionals (cfg.role == "primary") [
       rolloverScript
       dnssecScript
     ];
