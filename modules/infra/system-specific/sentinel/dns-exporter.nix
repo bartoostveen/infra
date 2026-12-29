@@ -2,10 +2,16 @@
   config,
   inputs,
   inputs',
+  lib,
   ...
 }:
 
 let
+  inherit (lib)
+    nameValuePair
+    genAttrs'
+    ;
+
   zones = [
     "bartoostveen.nl"
     "boostveen.nl"
@@ -58,24 +64,16 @@ in
     };
   };
 
-  infra.extraScrapeConfigs = {
-    dns-exporter-cloudflare = {
+  infra.extraScrapeConfigs = genAttrs' [ "cloudflare" "powerdns" ] (
+    name:
+    nameValuePair "dns-exporter-${name}" {
       port = config.services.dns-exporter.port;
       metrics_path = "/query";
       params = {
-        module = [ "cloudflare" ];
+        module = [ name ];
         query_name = zones;
         query_type = rrTypes;
       };
-    };
-    dns-exporter-powerdns = {
-      port = config.services.dns-exporter.port;
-      metrics_path = "/query";
-      params = {
-        module = [ "powerdns" ];
-        query_name = zones;
-        query_type = rrTypes;
-      };
-    };
-  };
+    }
+  );
 }
