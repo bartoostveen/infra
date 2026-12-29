@@ -132,6 +132,8 @@ let
                 new_serial="$base_serial"
               fi
 
+              echo "Previous serial was $prev_serial, live serial was $live_serial, new serial will be $new_serial"
+
               tmp_zone="$(mktemp)"
               trap 'rm -f "$tmp_zone"' EXIT
               sed -E "s/(IN SOA [^ ]+ [^ ]+ \()[0-9]+/\1$new_serial/" "${zoneFile}" > "$tmp_zone"
