@@ -687,11 +687,11 @@
     },
     "nixpkgs-continuwuity": {
       "locked": {
-        "lastModified": 1798581617,
-        "narHash": "sha256-hhpUI6b8xbM5hlCVpkIvlKUZ24WP/ayDET9XUTNOM6Y=",
+        "lastModified": 1798581903,
+        "narHash": "sha256-YNjudPNkYPI8u6RZr3FFxP7BZRIbZTylhny0g8KVRcc=",
         "owner": "bartoostveen",
         "repo": "nixpkgs",
-        "rev": "a56de278de7be40f88c2cdda4826d17a8dc1fb38",
+        "rev": "93bd575876bd3a032fe03c8673c2d493b8798cf4",
         "type": "github"
       },
       "original": {
