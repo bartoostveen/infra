@@ -21,11 +21,11 @@
           };
           expr = ''
             max by (query_name, query_type, rr_name, rr_type, rr_value) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
             unless on (query_name, query_type, rr_name, rr_type, rr_value)
             max by (query_name, query_type, rr_name, rr_type, rr_value) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
           '';
           for = "5m";
@@ -39,11 +39,11 @@
           };
           expr = ''
             max by (query_name, query_type, rr_name, rr_type, rr_value) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
             unless on (query_name, query_type, rr_name, rr_type, rr_value)
             max by (query_name, query_type, rr_name, rr_type, rr_value) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
           '';
           for = "5m";
@@ -58,16 +58,16 @@
           expr = ''
             (
               max by (query_name, query_type, rr_name, rr_type, rr_value) (
-                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare"}
+                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
               )
               unless on (query_name, query_type, rr_name, rr_type, rr_value)
               max by (query_name, query_type, rr_name, rr_type, rr_value) (
-                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns"}
+                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
               )
             )
             and on (query_name, query_type, rr_name, rr_type)
             max by (query_name, query_type, rr_name, rr_type) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
           '';
           for = "5m";
@@ -82,16 +82,16 @@
           expr = ''
             (
               max by (query_name, query_type, rr_name, rr_type, rr_value) (
-                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns"}
+                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-powerdns",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
               )
               unless on (query_name, query_type, rr_name, rr_type, rr_value)
               max by (query_name, query_type, rr_name, rr_type, rr_value) (
-                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare"}
+                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
               )
             )
             and on (query_name, query_type, rr_name, rr_type)
             max by (query_name, query_type, rr_name, rr_type) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
           '';
           for = "5m";
@@ -103,7 +103,7 @@
             description = "Zone {{ $labels.query_name }} is not delegated to our authoritative nameservers (found NS {{ $labels.rr_value }} on Cloudflare).";
             summary = "Zone {{ $labels.query_name }} is not authoritative on our nameservers";
           };
-          expr = ''max by (query_name, rr_name, rr_type, rr_value) (dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_type="NS",rr_value!~"ns[12]\\.bartoostveen\\.nl\\.?"})'';
+          expr = ''max by (query_name, rr_name, rr_type, rr_value) (dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type="NS",rr_value!~"ns[12]\\.bartoostveen\\.nl\\.?"})'';
           for = "5m";
           labels.severity = "warning";
         }
@@ -111,9 +111,9 @@
           alert = "DNSSOASerialMismatch";
           annotations = {
             description = "Zone {{ $labels.query_name }} has different SOA records (serial mismatch) across dns-exporter jobs.";
-            summary = ''SOA serial mismatch for {{ $labels.query_name }}: {{ range $i, $r := printf `dnsexp_dns_response_rr_ttl_seconds{query_name="%s",rr_type="SOA"}` $labels.query_name | query }}{{ if $i }}, {{ end }}{{ $r.Labels.server }}={{ $r.Labels.rr_value }}{{ end }}'';
+            summary = ''SOA serial mismatch for {{ $labels.query_name }}: {{ range $i, $r := printf `max by (server, rr_value) (dnsexp_dns_response_rr_ttl_seconds{query_name="%s",query_type="SOA",rr_section="answer",rr_type="SOA"})` $labels.query_name | query }}{{ if $i }}, {{ end }}{{ $r.Labels.server }}={{ $r.Labels.rr_value }}{{ end }}'';
           };
-          expr = ''count by (query_name) (count by (query_name, rr_value) (dnsexp_dns_response_rr_ttl_seconds{rr_type="SOA"})) > 1'';
+          expr = ''count by (query_name) (count by (query_name, rr_value) (dnsexp_dns_response_rr_ttl_seconds{query_type="SOA",rr_section="answer",rr_type="SOA"})) > 1'';
           for = "5m";
           labels.severity = "warning";
         }
@@ -123,7 +123,15 @@
             description = "Zone {{ $labels.query_name }} has no DNSKEY record returned by {{ $labels.server }} ({{ $labels.job }}).";
             summary = "DNSKEY missing for {{ $labels.query_name }}";
           };
-          expr = ''dnsexp_dns_query_success{query_type="DNSKEY"} unless on (job, query_name) dnsexp_dns_response_rr_ttl_seconds{rr_type="DNSKEY"}'';
+          expr = ''
+            max by (job, server, query_name, query_type) (
+              dnsexp_dns_query_success{query_type="DNSKEY"} == 1
+            )
+            unless on (job, server, query_name)
+            max by (job, server, query_name) (
+              dnsexp_dns_response_rr_ttl_seconds{query_type="DNSKEY",rr_section="answer",rr_type="DNSKEY"}
+            )
+          '';
           for = "5m";
           labels.severity = "warning";
         }
@@ -133,7 +141,15 @@
             description = "Zone {{ $labels.query_name }} has no DS record returned by {{ $labels.server }} ({{ $labels.job }}).";
             summary = "DS record missing for {{ $labels.query_name }}";
           };
-          expr = ''dnsexp_dns_query_success{query_type="DS"} unless on (job, query_name) dnsexp_dns_response_rr_ttl_seconds{rr_type="DS"}'';
+          expr = ''
+            max by (job, server, query_name, query_type) (
+              dnsexp_dns_query_success{job="sentinel-dns-exporter-cloudflare",query_type="DS"} == 1
+            )
+            unless on (job, server, query_name)
+            max by (job, server, query_name) (
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",query_type="DS",rr_section="answer",rr_type="DS"}
+            )
+          '';
           for = "5m";
           labels.severity = "warning";
         }

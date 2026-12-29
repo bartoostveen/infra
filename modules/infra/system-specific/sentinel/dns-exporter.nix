@@ -46,7 +46,10 @@ in
   services.dns-exporter = {
     enable = true;
     package = inputs'.bart-packages.packages.dns-exporter.overrideAttrs {
-      patches = [ ./0001-feat-support-multiple-queries-at-once.patch ];
+      patches = [
+        ./0001-feat-support-multiple-queries-at-once.patch
+        ./0002-fix-query-success-metric-labels.patch
+      ];
     };
     listenAddress = "0.0.0.0";
     settings.modules = {

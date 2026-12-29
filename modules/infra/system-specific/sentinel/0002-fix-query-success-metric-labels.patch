@@ -1,0 +1,105 @@
+From 2605a96fa9e6f11eecf4f15eb8515b3db7962509 Mon Sep 17 00:00:00 2001
+From: Bart Oostveen <bart@bartoostveen.nl>
+Date: Tue, 29 Dec 2026 03:00:08 +0100
+Subject: [PATCH 2/2] fix: query success metric labels
+
+---
+ src/dns_exporter/collector.py |  8 ++++----
+ src/dns_exporter/metrics.py   | 30 +++++++++++++++++++++++++++---
+ 2 files changed, 31 insertions(+), 7 deletions(-)
+
+diff --git a/src/dns_exporter/collector.py b/src/dns_exporter/collector.py
+index f8c7731..6471793 100644
+--- a/src/dns_exporter/collector.py
++++ b/src/dns_exporter/collector.py
+@@ -218,7 +218,7 @@ class DNSCollector(Collector):
+             yield from (
+                 get_dns_qtime_metric(),
+                 get_dns_ttl_metric(),
+-                get_dns_success_metric(value=0),
++                get_dns_success_metric(value=0, labels=self.labels),
+             )
+             return None
+ 
+@@ -271,11 +271,11 @@ class DNSCollector(Collector):
+         try:
+             self.validate_response(response=response)
+             self.increase_failure_reason_metric(failure_reason="", labels=self.labels)
+-            yield get_dns_success_metric(1)
++            yield get_dns_success_metric(value=1, labels=self.labels)
+         except ValidationError as E:
+             logger.debug(f"Validation failed: {E.args[1]}")
+             self.increase_failure_reason_metric(failure_reason=E.args[1], labels=self.labels)
+-            yield get_dns_success_metric(0)
++            yield get_dns_success_metric(value=0, labels=self.labels)
+ 
+     def handle_response_options(self, response: Message) -> None:
+         """Handle response edns."""
+@@ -888,5 +888,5 @@ class FailCollector(DNSCollector):
+         logger.debug(f"FailCollector returning failure reason: {self.reason}")
+         yield get_dns_qtime_metric()
+         yield get_dns_ttl_metric()
+-        yield get_dns_success_metric(value=0)
++        yield get_dns_success_metric(value=0, labels=self.labels)
+         self.increase_failure_reason_metric(failure_reason=self.reason, labels=self.labels)
+diff --git a/src/dns_exporter/metrics.py b/src/dns_exporter/metrics.py
+index b707fa5..0705f40 100644
+--- a/src/dns_exporter/metrics.py
++++ b/src/dns_exporter/metrics.py
+@@ -48,6 +48,18 @@ QTIME_LABELS = [
+ if not os.getenv("DNSEXP_CONNECTION_LABEL"):
+     del QTIME_LABELS[-1]
+ 
++# the labels used in the query success metric
++SUCCESS_LABELS = [
++    "server",
++    "ip",
++    "port",
++    "protocol",
++    "family",
++    "proxy",
++    "query_name",
++    "query_type",
++]
++
+ # additional labels used in the per-RR TTL metrics
+ TTL_LABELS = [
+     "rr_section",  # answer, authority or additional
+@@ -116,7 +128,10 @@ def get_dns_qtime_metric() -> GaugeMetricFamily:
+     )
+ 
+ 
+-def get_dns_success_metric(value: int | None = None) -> GaugeMetricFamily:
++def get_dns_success_metric(
++    value: int | None = None,
++    labels: dict[str, str] | None = None,
++) -> GaugeMetricFamily:
+     """``dnsexp_dns_query_success`` is a Gauge set to 1 when a DNS query is successful, or 0 otherwise.
+ 
+     A DNS query is considered failed in the following cases:
+@@ -128,11 +143,20 @@ def get_dns_success_metric(value: int | None = None) -> GaugeMetricFamily:
+     A DNS query is considered a success if a DNS query response is received and any configured
+     validation logic passes.
+     """
+-    return GaugeMetricFamily(
++    metric = GaugeMetricFamily(
+         name="dnsexp_dns_query_success",
+         documentation="Gauge: Was this DNS query successful or not, 1 for success or 0 for failure.",
+-        value=value,
++        labels=SUCCESS_LABELS,
+     )
++    if value is not None:
++        metric.add_metric(
++            labels=[
++                labels[label] if labels is not None and label in labels else "none"
++                for label in SUCCESS_LABELS
++            ],
++            value=value,
++        )
++    return metric
+ 
+ 
+ def get_dns_ttl_metric() -> GaugeMetricFamily:
+-- 
+2.56.1
+
