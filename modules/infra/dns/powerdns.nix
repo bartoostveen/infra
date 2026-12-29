@@ -51,6 +51,19 @@ let
   dnssecNsec3Params = "1 0 0 -";
   dnssecZones = attrNames cfg.zones;
 
+  flushUnboundCache =
+    zone:
+    let
+      unboundControlSocket = config.services.unbound.localControlSocketPath;
+    in
+    optionalString
+      (config.services.unbound.enable && unboundControlSocket != null)
+      ''
+        if [ -S ${escapeShellArg unboundControlSocket} ]; then
+          unbound-control -c /etc/unbound/unbound.conf flush_zone ${zone} || true
+        fi
+      '';
+
   initScript = pkgs.writeShellApplication {
     name = "pdns-init";
     runtimeInputs = [
@@ -95,6 +108,7 @@ let
   syncScript = pkgs.writeShellApplication {
     name = "pdns-sync";
     runtimeInputs = [
+      config.services.unbound.package
       pkgs.coreutils
       pkgs.gawk
       pkgs.gnugrep
@@ -157,6 +171,8 @@ let
                   pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" notify ${escapeShellArg zoneName} || true
                 ''}
               fi
+
+              ${flushUnboundCache (escapeShellArg zoneName)}
             fi
           ''
         ) zoneFiles
@@ -167,6 +183,7 @@ let
   dnssecScript = pkgs.writeShellApplication {
     name = "pdns-dnssec";
     runtimeInputs = [
+      config.services.unbound.package
       pkgs.coreutils
       pkgs.gawk
       pkgs.gnused
@@ -208,6 +225,8 @@ let
             pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" notify "$zone" || true
           fi
 
+          ${flushUnboundCache ''"$zone"''}
+
           pdnsutil --config-dir=/etc/pdns zone show "$zone"
         fi
       done
@@ -217,6 +236,7 @@ let
   rolloverScript = pkgs.writeShellApplication {
     name = "pdns-rollover";
     runtimeInputs = [
+      config.services.unbound.package
       pkgs.coreutils
       pkgs.gawk
       pkgs.pdns
@@ -321,6 +341,8 @@ let
           pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" rediscover || true
           pdns_control --config-dir=/etc/pdns --socket-dir="${socketDir}" notify "$zone" || true
         fi
+
+        ${flushUnboundCache ''"$zone"''}
 
         refresh_zone
         printf '%s\n' "$zone_show"
@@ -619,6 +641,9 @@ in
         StateDirectory = "pdns";
         StateDirectoryMode = "0750";
         ExecStart = getExe syncScript;
+      }
+      // lib.optionalAttrs config.services.unbound.enable {
+        SupplementaryGroups = [ "unbound" ];
       };
     };
 
@@ -635,6 +660,9 @@ in
         StateDirectory = "pdns";
         StateDirectoryMode = "0750";
         ExecStart = getExe dnssecScript;
+      }
+      // lib.optionalAttrs config.services.unbound.enable {
+        SupplementaryGroups = [ "unbound" ];
       };
     };
 
