@@ -16,12 +16,12 @@
         {
           alert = "DNSMissingFromPowerDNS";
           annotations = {
-            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} {{ $labels.rr_value }} is present on Cloudflare but missing from PowerDNS.";
+            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} {{ $labels.rr_value }} is present in public DNS (Unbound) but missing from PowerDNS.";
             summary = "DNS RR missing from PowerDNS for {{ $labels.rr_name }} ({{ $labels.rr_type }})";
           };
           expr = ''
             max by (query_name, query_type, rr_name, rr_type, rr_value) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-unbound",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
             unless on (query_name, query_type, rr_name, rr_type, rr_value)
             max by (query_name, query_type, rr_name, rr_type, rr_value) (
@@ -34,7 +34,7 @@
         {
           alert = "DNSExtraInPowerDNS";
           annotations = {
-            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} {{ $labels.rr_value }} is present in PowerDNS but missing from Cloudflare.";
+            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} {{ $labels.rr_value }} is present in PowerDNS but missing from public DNS (Unbound).";
             summary = "Extra DNS RR in PowerDNS for {{ $labels.rr_name }} ({{ $labels.rr_type }})";
           };
           expr = ''
@@ -43,7 +43,7 @@
             )
             unless on (query_name, query_type, rr_name, rr_type, rr_value)
             max by (query_name, query_type, rr_name, rr_type, rr_value) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-unbound",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
           '';
           for = "5m";
@@ -52,13 +52,13 @@
         {
           alert = "DNSValueMismatchInPowerDNS";
           annotations = {
-            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} has value {{ $labels.rr_value }} on Cloudflare which differs from PowerDNS.";
+            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} has value {{ $labels.rr_value }} in public DNS (Unbound) which differs from PowerDNS.";
             summary = "DNS RR value mismatch in PowerDNS for {{ $labels.rr_name }} ({{ $labels.rr_type }})";
           };
           expr = ''
             (
               max by (query_name, query_type, rr_name, rr_type, rr_value) (
-                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
+                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-unbound",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
               )
               unless on (query_name, query_type, rr_name, rr_type, rr_value)
               max by (query_name, query_type, rr_name, rr_type, rr_value) (
@@ -74,10 +74,10 @@
           labels.severity = "warning";
         }
         {
-          alert = "DNSValueMismatchInCloudflare";
+          alert = "DNSValueMismatchInUnbound";
           annotations = {
-            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} has value {{ $labels.rr_value }} in PowerDNS which differs from Cloudflare.";
-            summary = "DNS RR value mismatch in Cloudflare for {{ $labels.rr_name }} ({{ $labels.rr_type }})";
+            description = "RR {{ $labels.rr_name }} {{ $labels.rr_type }} has value {{ $labels.rr_value }} in PowerDNS which differs from public DNS (Unbound).";
+            summary = "DNS RR value mismatch in Unbound for {{ $labels.rr_name }} ({{ $labels.rr_type }})";
           };
           expr = ''
             (
@@ -86,12 +86,12 @@
               )
               unless on (query_name, query_type, rr_name, rr_type, rr_value)
               max by (query_name, query_type, rr_name, rr_type, rr_value) (
-                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
+                dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-unbound",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
               )
             )
             and on (query_name, query_type, rr_name, rr_type)
             max by (query_name, query_type, rr_name, rr_type) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-unbound",rr_section="answer",rr_type!~"RRSIG|NSEC|NSEC3|DS"}
             )
           '';
           for = "5m";
@@ -100,10 +100,10 @@
         {
           alert = "DNSZoneNotAuthoritative";
           annotations = {
-            description = "Zone {{ $labels.query_name }} is not delegated to our authoritative nameservers (found NS {{ $labels.rr_value }} on Cloudflare).";
+            description = "Zone {{ $labels.query_name }} is not delegated to our authoritative nameservers (found NS {{ $labels.rr_value }} in public DNS (Unbound)).";
             summary = "Zone {{ $labels.query_name }} is not authoritative on our nameservers";
           };
-          expr = ''max by (query_name, rr_name, rr_type, rr_value) (dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",rr_section="answer",rr_type="NS",rr_value!~"ns[12]\\.bartoostveen\\.nl\\.?"})'';
+          expr = ''max by (query_name, rr_name, rr_type, rr_value) (dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-unbound",rr_section="answer",rr_type="NS",rr_value!~"ns[12]\\.bartoostveen\\.nl\\.?"})'';
           for = "5m";
           labels.severity = "warning";
         }
@@ -111,9 +111,9 @@
           alert = "DNSSOASerialMismatch";
           annotations = {
             description = "Zone {{ $labels.query_name }} has different SOA records (serial mismatch) across dns-exporter jobs.";
-            summary = ''SOA serial mismatch for {{ $labels.query_name }}: {{ range $i, $r := printf `max by (server, rr_value) (dnsexp_dns_response_rr_ttl_seconds{query_name="%s",query_type="SOA",rr_section="answer",rr_type="SOA"})` $labels.query_name | query }}{{ if $i }}, {{ end }}{{ $r.Labels.server }}={{ $r.Labels.rr_value }}{{ end }}'';
+            summary = ''SOA serial mismatch for {{ $labels.query_name }}: {{ range $i, $r := printf `max by (server, rr_value) (dnsexp_dns_response_rr_ttl_seconds{job=~"sentinel-dns-exporter-(unbound|powerdns)",query_name="%s",query_type="SOA",rr_section="answer",rr_type="SOA"})` $labels.query_name | query }}{{ if $i }}, {{ end }}{{ $r.Labels.server }}={{ $r.Labels.rr_value }}{{ end }}'';
           };
-          expr = ''count by (query_name) (count by (query_name, rr_value) (dnsexp_dns_response_rr_ttl_seconds{query_type="SOA",rr_section="answer",rr_type="SOA"})) > 1'';
+          expr = ''count by (query_name) (count by (query_name, rr_value) (dnsexp_dns_response_rr_ttl_seconds{job=~"sentinel-dns-exporter-(unbound|powerdns)",query_type="SOA",rr_section="answer",rr_type="SOA"})) > 1'';
           for = "5m";
           labels.severity = "warning";
         }
@@ -143,11 +143,11 @@
           };
           expr = ''
             max by (job, server, query_name, query_type) (
-              dnsexp_dns_query_success{job="sentinel-dns-exporter-cloudflare",query_type="DS"} == 1
+              dnsexp_dns_query_success{job="sentinel-dns-exporter-unbound",query_type="DS"} == 1
             )
             unless on (job, server, query_name)
             max by (job, server, query_name) (
-              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-cloudflare",query_type="DS",rr_section="answer",rr_type="DS"}
+              dnsexp_dns_response_rr_ttl_seconds{job="sentinel-dns-exporter-unbound",query_type="DS",rr_section="answer",rr_type="DS"}
             )
           '';
           for = "5m";

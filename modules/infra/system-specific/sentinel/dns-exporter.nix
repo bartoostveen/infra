@@ -20,7 +20,7 @@ let
     "popkoorklankkleur.nl"
   ];
 
-  # Cloudflare (1.1.1.1) returns RFC 8482 minimal responses for ANY, so query each RR type explicitly.
+  # Query each RR type explicitly as some resolvers return minimal responses for ANY
   rrTypes = [
     "A"
     "AAAA"
@@ -53,21 +53,23 @@ in
     };
     listenAddress = "0.0.0.0";
     settings.modules = {
-      cloudflare = {
+      unbound = {
         protocol = "udp";
-        server = "1.1.1.1";
+        server = "127.0.0.1";
+        family = "ipv4";
         edns_do = true;
       };
       powerdns = {
         protocol = "udp";
         server = powerdnsAddr;
+        family = "ipv4";
         recursion_desired = false;
         edns_do = true;
       };
     };
   };
 
-  infra.extraScrapeConfigs = genAttrs' [ "cloudflare" "powerdns" ] (
+  infra.extraScrapeConfigs = genAttrs' [ "unbound" "powerdns" ] (
     name:
     nameValuePair "dns-exporter-${name}" {
       port = config.services.dns-exporter.port;
