@@ -56,13 +56,11 @@ let
     let
       unboundControlSocket = config.services.unbound.localControlSocketPath;
     in
-    optionalString
-      (config.services.unbound.enable && unboundControlSocket != null)
-      ''
-        if [ -S ${escapeShellArg unboundControlSocket} ]; then
-          unbound-control -c /etc/unbound/unbound.conf flush_zone ${zone} || true
-        fi
-      '';
+    optionalString (config.services.unbound.enable && unboundControlSocket != null) ''
+      if [ -S ${escapeShellArg unboundControlSocket} ]; then
+        unbound-control -c /etc/unbound/unbound.conf flush_zone ${zone} || true
+      fi
+    '';
 
   initScript = pkgs.writeShellApplication {
     name = "pdns-init";
