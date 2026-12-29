@@ -85,8 +85,12 @@
           persistentKeepalive = 25;
         }
       ];
-      extraOptions.DNS = [ "10.89.149.19" ];
     };
+  };
+
+  systemd.network.networks."40-wg-snt" = {
+    dns = [ "10.89.149.19" ];
+    domains = [ "snt" ];
   };
 
   sops.secrets.wg-secret = {
