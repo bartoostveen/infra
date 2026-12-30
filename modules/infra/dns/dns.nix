@@ -18,10 +18,15 @@ let
   inherit (lib)
     foldl'
     optionals
+    max
     ;
 
   inherit (config.hardware.facter) report;
-  cores = if report == { } then 4 else report.hardware.cpu |> map (cpu: cpu.cores) |> foldl' add 0;
+  cores =
+    if report == { } || !(report ? hardware) || !(report.hardware ? cpu) then
+      4
+    else
+      report.hardware.cpu |> map (cpu: if cpu ? cores then cpu.cores else 1) |> foldl' add 0;
 in
 {
   services.resolved.enable = lib.mkForce false;
@@ -42,7 +47,7 @@ in
         log-servfail = true;
         domain-insecure = [ "infra." ];
         private-domain = [ "infra." ];
-        num-threads = cores;
+        num-threads = max 1 cores;
         so-reuseport = true;
       };
       forward-zone = [

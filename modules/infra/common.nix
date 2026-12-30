@@ -8,6 +8,10 @@
 }:
 
 let
+  inherit (builtins)
+    pathExists
+    ;
+
   inherit (lib)
     mkOption
     mkDefault
@@ -57,6 +61,18 @@ in
     };
 
     boot.kernelPackages = smallPkgs.linuxKernel.packages.linux_7_4;
+
+    hardware.facter =
+      let
+        path = ./../../machines/${config.networking.hostName}.json;
+      in
+      if pathExists path then
+        {
+          enable = true;
+          reportPath = path;
+        }
+      else
+        { };
 
     networking.useNetworkd = lib.mkForce true;
     networking.firewall.enable = lib.mkForce true;

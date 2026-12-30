@@ -27,11 +27,6 @@
     ../modules/infra/koen/immichd-ml.nix
   ];
 
-  # hardware.facter = {
-    # enable = true;
-    # reportPath = ./beacon.json;
-  # };
-
   infra.wireguard.enable = true;
 
   infra.dnsCluster = {

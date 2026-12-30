@@ -35,11 +35,6 @@
     # keep-sorted end
   ];
 
-  hardware.facter = {
-    enable = true;
-    reportPath = ./prism.json;
-  };
-
   networking.firewall.checkReversePath = "loose";
   systemd.network.networks."10-uplink" = {
     matchConfig.Name = "enp0s6";
