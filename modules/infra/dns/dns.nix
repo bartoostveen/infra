@@ -7,8 +7,21 @@
 }:
 
 let
-  inherit (pkgs.stdenv.hostPlatform) system;
-  inherit (lib) optionals;
+  inherit (pkgs.stdenv.hostPlatform)
+    system
+    ;
+
+  inherit (builtins)
+    add
+    ;
+
+  inherit (lib)
+    foldl'
+    optionals
+    ;
+
+  inherit (config.hardware.facter) report;
+  cores = if report == { } then 4 else report.hardware.cpu |> map (cpu: cpu.cores) |> foldl' add 0;
 in
 {
   services.resolved.enable = lib.mkForce false;
@@ -29,6 +42,8 @@ in
         log-servfail = true;
         domain-insecure = [ "infra." ];
         private-domain = [ "infra." ];
+        num-threads = cores;
+        so-reuseport = true;
       };
       forward-zone = [
         {
