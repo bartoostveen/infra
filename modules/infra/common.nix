@@ -86,6 +86,7 @@ in
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMdc+Tbt0d+pHMYrDjrT3Ui09NV38T3bFWk/OMEL4Dp6 u0_a374@bart-phone"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAJ38XOn6VETxKPzT5SS1s3GexJmUV4P9aTNSe71DpFW bart@bart-pc"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE4zwjOqILG37umIJNYYSMjveYzmwjOw/pTdfLbcsaSP bart@bart-laptop-new"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEFHyCsYt3lNVF8hvIEmWARGKBs5SQB2vPSF0e1+Vw0J vault@bartoostveen.nl"
     ];
 
     services.redis.package = lib.mkDefault pkgs.valkey;
