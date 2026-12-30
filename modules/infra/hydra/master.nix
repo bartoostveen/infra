@@ -107,7 +107,6 @@ in
             proxy_busy_buffers_size 24k;
           '';
         };
-        "/static/".alias = "${config.services.hydra-dev.package}/libexec/hydra/root/static/";
         "=/robots.txt".alias = pkgs.writeText "hydra.bartoostveen.nl-robots.txt" ''
           User-agent: *
           Disallow: /
