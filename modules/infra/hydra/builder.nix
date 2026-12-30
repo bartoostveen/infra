@@ -22,10 +22,10 @@ in
     enable = true;
     queueRunnerAddr = "https://queue.hydra.bartoostveen.nl";
     authorizationFile = config.sops.secrets.queue-runner-token.path;
-    inherit maxJobs;
-    supportedFeatures = config.nix.settings.system-features;
     settings = {
-      use-substitutes = true;
+      inherit maxJobs;
+      supportedFeatures = config.nix.settings.system-features;
+      useSubstitutes = true;
     };
   };
 

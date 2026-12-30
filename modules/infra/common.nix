@@ -13,31 +13,17 @@ let
     ;
 
   inherit (lib)
-    mkOption
     mkDefault
-    types
     mkAfter
-    ;
-
-  inherit (types)
-    attrsOf
-    attrs
     ;
 in
 {
   imports = [
     inputs.sops-nix.nixosModules.sops
     inputs.nix-oci-lock.nixosModules.default
+    ./monitoring.nix
     ../sops-age-keygen.nix
   ];
-
-  options.infra = {
-    extraScrapeConfigs = mkOption {
-      description = "List of targets that can be monitored by Prometheus on this host";
-      type = attrsOf attrs;
-      default = { };
-    };
-  };
 
   config = {
     nix.settings.experimental-features = [
