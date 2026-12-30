@@ -172,6 +172,7 @@ in
           ];
         }
         // (genAttrsS [
+          "cache"
           "hydra"
           "queue.hydra"
           "vault"

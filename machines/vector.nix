@@ -16,6 +16,7 @@
     ../modules/infra/anubis.nix
     ../modules/infra/autokuma-config.nix
     ../modules/infra/backup
+    ../modules/infra/cache.nix
     ../modules/infra/common.nix
     ../modules/infra/dns/cluster.nix
     ../modules/infra/dns/dns.nix
@@ -33,6 +34,7 @@
 
     # keep-sorted start
     ../modules/infra/system-specific/vector/auth.nix
+    ../modules/infra/system-specific/vector/cache.nix
     ../modules/infra/system-specific/vector/cloud.nix
     ../modules/infra/system-specific/vector/isola.nix
     ../modules/infra/system-specific/vector/mail

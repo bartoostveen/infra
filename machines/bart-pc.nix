@@ -5,6 +5,7 @@
     # keep-sorted start
     ../modules/infra/backshots.nix
     ../modules/infra/backup
+    ../modules/infra/cache.nix
     ../modules/infra/forgejo-actions.nix
     ../modules/infra/hydra/builder.nix
     ../modules/infra/hydra/master.nix

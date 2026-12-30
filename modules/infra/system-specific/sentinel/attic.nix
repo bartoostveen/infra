@@ -7,7 +7,6 @@
 
 let
   vHost = "attic.bartoostveen.nl";
-  serverAliases = [ "cache.bartoostveen.nl" ];
 
   user = "atticd";
 in
@@ -21,7 +20,7 @@ in
     environmentFile = config.sops.secrets.attic-env.path;
 
     settings = {
-      allowed-hosts = [ vHost ] ++ serverAliases;
+      allowed-hosts = [ vHost ];
       api-endpoint = "https://${vHost}/";
       listen = "127.0.0.1:64153";
       max-nar-info-size = 1048576;
@@ -68,8 +67,6 @@ in
   services.nginx.virtualHosts.${vHost} = {
     enableACME = true;
     forceSSL = true;
-
-    inherit serverAliases;
 
     locations."/" = {
       proxyPass = "http://${config.services.atticd.settings.listen}";

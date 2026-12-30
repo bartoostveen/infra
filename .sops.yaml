@@ -59,6 +59,7 @@ creation_rules:
           - *atlas
           - *bart-laptop-new
           - *bart-pc
+          - *beacon
           - *prism
           - *sentinel
           - *vector

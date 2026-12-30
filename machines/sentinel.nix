@@ -48,6 +48,7 @@ in
     ../modules/infra/authentik.nix
     ../modules/infra/autokuma-config.nix
     ../modules/infra/backup
+    ../modules/infra/cache.nix
     ../modules/infra/common.nix
     ../modules/infra/copyparty.nix
     ../modules/infra/dns/cluster.nix

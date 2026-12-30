@@ -10,6 +10,7 @@
     ./bart-laptop-new.hardware.nix
 
     ../modules/infra/backup
+    ../modules/infra/cache.nix
 
     ../modules/wireguard.nix
 

@@ -15,6 +15,7 @@
     ../modules/infra/anubis.nix
     # ../modules/infra/autokuma-config.nix
     ../modules/infra/backup
+    ../modules/infra/cache.nix
     ../modules/infra/common.nix
     ../modules/infra/dns/cluster.nix
     ../modules/infra/dns/dns.nix

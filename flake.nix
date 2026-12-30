@@ -3,9 +3,11 @@
 
   nixConfig = {
     extra-substituters = [
+      "https://cache.bartoostveen.nl"
       "https://nix-community.cachix.org"
     ];
     extra-trusted-public-keys = [
+      "cache.bartoostveen.nl-1:0gPERwddB9HV6CKUyojCw1693lVH2I4oWrxC/ntIlGU="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
   };
@@ -152,6 +154,11 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
       };
+    };
+
+    ncro = {
+      url = "github:manic-systems/ncro";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-index-database = {
