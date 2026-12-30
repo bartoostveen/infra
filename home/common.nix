@@ -52,6 +52,7 @@ in
       packages = [
         # keep-sorted start
         pkgs.bat
+        pkgs.bitwarden-desktop
         pkgs.btop
         pkgs.curl
         pkgs.ffmpeg
