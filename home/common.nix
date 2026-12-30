@@ -97,6 +97,20 @@ in
       recursive = true;
     };
 
+    systemd.user.services.bitwarden-desktop = {
+      Unit = {
+        Description = "Bitwarden Desktop";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
+      };
+      Service = {
+        ExecStart = "${pkgs.bitwarden-desktop}/bin/bitwarden --autostart";
+        Restart = "on-failure";
+        RestartSec = 5;
+      };
+      Install.WantedBy = [ "graphical-session.target" ];
+    };
+
     sshAuthSock = {
       enable = true;
       initialization = {
@@ -104,7 +118,7 @@ in
         fish = ''set -x SSH_AUTH_SOCK "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock"'';
         nushell = ''$env.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock"'';
       };
-      systemd.socketProviderUnit = "default.target";
+      systemd.socketProviderUnit = "bitwarden-desktop.service";
     };
 
     services.gpg-agent.pinentry = {
