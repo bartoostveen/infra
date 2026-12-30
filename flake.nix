@@ -168,8 +168,6 @@
       };
     };
 
-    nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
-
     nixos-mailserver = {
       # url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
       url = "git+https://git.bartoostveen.nl/mirror/nixos-mailserver.git?ref=ldap/email";

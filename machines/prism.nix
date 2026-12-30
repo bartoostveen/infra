@@ -5,7 +5,6 @@
     inputs.disko.nixosModules.disko
     ./prism.disk-config.nix
 
-    inputs.nixos-facter-modules.nixosModules.facter
     inputs.srvos.nixosModules.server
 
     ../modules/wireguard.nix
@@ -36,7 +35,11 @@
     # keep-sorted end
   ];
 
-  facter.reportPath = ./prism.json;
+  hardware.facter = {
+    enable = true;
+    reportPath = ./prism.json;
+  };
+
   networking.firewall.checkReversePath = "loose";
   systemd.network.networks."10-uplink" = {
     matchConfig.Name = "enp0s6";

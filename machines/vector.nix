@@ -5,8 +5,6 @@
     inputs.disko.nixosModules.disko
     ./vector.disk-config.nix
 
-    inputs.nixos-facter-modules.nixosModules.facter
-
     inputs.srvos.nixosModules.server
     inputs.srvos.nixosModules.hardware-hetzner-online-amd
 
@@ -50,7 +48,11 @@
     ../modules/infra/koen/immichd-postgres-secondary.nix
   ];
 
-  facter.reportPath = ./vector.json;
+  hardware.facter = {
+    enable = true;
+    reportPath = ./vector.json;
+  };
+
   systemd.network.networks."10-uplink".networkConfig.Address = "2a01:4f8:1c19:1cd2::1/128";
 
   infra.wireguard.enable = true;

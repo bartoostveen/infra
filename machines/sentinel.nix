@@ -16,8 +16,6 @@ in
     inputs.disko.nixosModules.disko
     ./sentinel.disk-config.nix
 
-    inputs.nixos-facter-modules.nixosModules.facter
-
     inputs.srvos.nixosModules.server
     inputs.srvos.nixosModules.hardware-hetzner-online-amd
 
@@ -67,7 +65,11 @@ in
     # keep-sorted end
   ];
 
-  facter.reportPath = ./sentinel.json;
+  hardware.facter = {
+    enable = true;
+    reportPath = ./sentinel.json;
+  };
+
   systemd.network.networks."10-uplink".networkConfig.Address = "2a01:4f8:c2c:2f66::1/128";
 
   srvos.prometheus.ruleGroups.srvosAlerts.alertRules = {

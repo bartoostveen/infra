@@ -5,8 +5,6 @@
     inputs.disko.nixosModules.disko
     ./beacon.disk-config.nix
 
-    # inputs.nixos-facter-modules.nixosModules.facter
-
     inputs.srvos.nixosModules.server
 
     ../modules/wireguard.nix
@@ -29,7 +27,10 @@
     ../modules/infra/koen/immichd-ml.nix
   ];
 
-  # facter.reportPath = ./beacon.json;
+  # hardware.facter = {
+    # enable = true;
+    # reportPath = ./beacon.json;
+  # };
 
   infra.wireguard.enable = true;
 
