@@ -36,7 +36,7 @@ let
     start_tls = yes
 
     search_base = ou=groups,${ldapBase}
-    query_filter = (&(objectClass=group)(sAMAccountName=%u)(!(|(mailBindIgnore=TRUE)(mailBindIgnore=true))))
+    query_filter = (&(objectClass=group)(${uidAttribute}=%u)(!(|(mailBindIgnore=TRUE)(mailBindIgnore=true))))
     special_result_attribute = member
     leaf_result_attribute = cn
     result_format = %s@${domain}
