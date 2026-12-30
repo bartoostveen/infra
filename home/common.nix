@@ -62,6 +62,7 @@ in
         pkgs.incus
         pkgs.invoice
         pkgs.jq
+        pkgs.local.downdoc-unstable
         pkgs.nano
         pkgs.nix-init
         pkgs.nix-update
