@@ -80,8 +80,6 @@ in
       metrics.ENABLED = true;
       packages.ENABLED = true;
     };
-    # TODO: restore script
-    dump.enable = true; # exists in statedir by default, so should get backed up
   };
 
   systemd.services.forgejo =
