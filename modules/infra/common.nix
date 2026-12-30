@@ -51,8 +51,6 @@ in
 
     nix.settings.nix-path = [ "nixpkgs=${inputs.nixpkgs}" ];
 
-    nixpkgs.hostPlatform.system = "x86_64-linux";
-
     boot.loader.grub = {
       enable = true;
 

@@ -133,7 +133,10 @@ in
 
               modules = [
                 inputs.sops-nix.nixosModules.sops
-                { networking.hostName = hostname; }
+                {
+                  networking.hostName = hostname;
+                  nixpkgs.hostPlatform = { inherit system; };
+                }
                 ../machines/${hostname}.nix
               ];
             }
