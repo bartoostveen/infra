@@ -97,6 +97,16 @@ in
       recursive = true;
     };
 
+    sshAuthSock = {
+      enable = true;
+      initialization = {
+        bash = ''export SSH_AUTH_SOCK="${config.home.homeDirectory}/.bitwarden-ssh-agent.sock"'';
+        fish = ''set -x SSH_AUTH_SOCK "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock"'';
+        nushell = ''$env.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock"'';
+      };
+      systemd.socketProviderUnit = "default.target";
+    };
+
     services.gpg-agent.pinentry = {
       package = pkgs.writeShellScriptBin "pinentry" ''
         if [ "$XDG_SESSION_TYPE" = "tty" ]; then
