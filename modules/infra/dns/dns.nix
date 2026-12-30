@@ -26,7 +26,7 @@ let
     if report == { } || !(report ? hardware) || !(report.hardware ? cpu) then
       4
     else
-      report.hardware.cpu |> map (cpu: if cpu ? cores then cpu.cores else 1) |> foldl' add 0;
+      report.hardware.cpu |> map (cpu: cpu.cores or (1)) |> foldl' add 0;
 in
 {
   services.resolved.enable = lib.mkForce false;
