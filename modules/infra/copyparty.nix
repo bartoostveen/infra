@@ -118,7 +118,7 @@ in
 
         # reverse proxy
         # Trust that nginx is configured correctly
-        xff-hdr = "x-forwarded-for";
+        xff-hdr = "x-real-ip";
         rproxy = 1;
         daw = true;
         dont-ban = "aa"; # Do not ban folks that have admin anywhere
