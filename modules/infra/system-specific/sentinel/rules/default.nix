@@ -83,6 +83,7 @@ in
           ./golang.nix
           ./loki.nix
           ./maubot.nix
+          ./ncro.nix
           ./node.nix
           ./postgres.nix
           ./tlsa.nix
