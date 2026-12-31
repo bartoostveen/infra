@@ -5,8 +5,8 @@
     inputs.disko.nixosModules.disko
     ./vector.disk-config.nix
 
-    inputs.srvos.nixosModules.server
-    inputs.srvos.nixosModules.hardware-hetzner-online-amd
+    ../modules/infra/server.nix
+    ../modules/infra/hetzner.nix
 
     ../modules/wireguard.nix
 

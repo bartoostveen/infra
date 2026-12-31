@@ -5,7 +5,7 @@
     inputs.disko.nixosModules.disko
     ./prism.disk-config.nix
 
-    inputs.srvos.nixosModules.server
+    ../modules/infra/server.nix
 
     ../modules/wireguard.nix
 

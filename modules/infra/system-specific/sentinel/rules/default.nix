@@ -1,6 +1,10 @@
 { config, lib, ... }:
 
 let
+  inherit (builtins)
+    listToAttrs
+    ;
+
   inherit (lib)
     mkDefault
     mkEnableOption
@@ -18,6 +22,10 @@ let
   cfg = config.infra.monitoring;
 in
 {
+  imports = [
+    ./srvos.nix
+  ];
+
   options.infra.monitoring = {
     groups = mkOption {
       description = "Prometheus monitoring groups";
@@ -118,9 +126,9 @@ in
                     enable = mkDefault rule.enable;
                   };
               })
-              |> builtins.listToAttrs;
+              |> listToAttrs;
           };
       })
-      |> builtins.listToAttrs;
+      |> listToAttrs;
   };
 }

@@ -6,7 +6,7 @@
     ./atlas.firmware.nix
     ./atlas.hardware.nix
 
-    inputs.srvos.nixosModules.server
+    ../modules/infra/server.nix
 
     # keep-sorted start
     ../modules/infra/system-specific/atlas/mc2mqtt.nix
@@ -27,7 +27,7 @@
     # keep-sorted end
   ];
 
-  srvos.boot.consoles = [ ];
+  infra.boot.consoles = [ ];
 
   nix.channel.enable = lib.mkForce false;
   nix.settings.experimental-features = [

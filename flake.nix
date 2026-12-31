@@ -217,11 +217,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    srvos = {
-      url = "github:nix-community/srvos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     systems.url = "github:nix-systems/default";
 
     ta-schedule = {

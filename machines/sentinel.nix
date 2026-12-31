@@ -16,8 +16,8 @@ in
     inputs.disko.nixosModules.disko
     ./sentinel.disk-config.nix
 
-    inputs.srvos.nixosModules.server
-    inputs.srvos.nixosModules.hardware-hetzner-online-amd
+    ../modules/infra/server.nix
+    ../modules/infra/hetzner.nix
 
     ../modules/wireguard.nix
 
@@ -68,7 +68,7 @@ in
 
   systemd.network.networks."10-uplink".networkConfig.Address = "2a01:4f8:c2c:2f66::1/128";
 
-  srvos.prometheus.ruleGroups.srvosAlerts.alertRules = {
+  infra.monitoring.groups.srvosAlerts.rules = {
     # keep-sorted start
     UnusualDiskReadLatency.enable = false;
     Uptime.enable = false;

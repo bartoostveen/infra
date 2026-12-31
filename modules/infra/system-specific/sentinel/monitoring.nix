@@ -11,6 +11,13 @@
 let
   grafanaVHost = "grafana.vitune.app";
 
+  inherit (builtins)
+    # keep-sorted start
+    filter
+    tryEval
+    # keep-sorted end
+    ;
+
   inherit (lib)
     # keep-sorted start
     attrNames
@@ -42,7 +49,7 @@ let
       |> filterAttrs (
         _: e:
         let
-          evaluated = builtins.tryEval e;
+          evaluated = tryEval e;
         in
         evaluated.success && e ? enable && e.enable
       )
@@ -90,8 +97,7 @@ let
 in
 {
   imports = [
-    inputs.srvos.nixosModules.mixins-telegraf
-    inputs.srvos.nixosModules.roles-prometheus
+    ../../telegraf.nix
 
     inputs.bart-packages.nixosModules.uptime-kuma-matrix
 
@@ -125,6 +131,7 @@ in
 
   services.prometheus = {
     enable = true;
+    checkConfig = "syntax-only";
 
     listenAddress = "127.0.0.1";
     port = 7070;
@@ -201,7 +208,7 @@ in
         inherit name;
         host = wireguard.primaryIpOf name;
       }
-    ) (builtins.filter (n: inputs.self.nixosConfigurations ? "${n}") (attrNames wireguard.nodes));
+    ) (filter (n: inputs.self.nixosConfigurations ? "${n}") (attrNames wireguard.nodes));
   };
 
   services.nginx.virtualHosts.${config.infra.authentik.domain}.serverAliases = [

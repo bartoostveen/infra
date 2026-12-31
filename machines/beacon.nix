@@ -5,7 +5,7 @@
     inputs.disko.nixosModules.disko
     ./beacon.disk-config.nix
 
-    inputs.srvos.nixosModules.server
+    ../modules/infra/server.nix
 
     ../modules/wireguard.nix
 

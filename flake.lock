@@ -881,7 +881,6 @@
         "plasma-manager": "plasma-manager",
         "software-systems-project": "software-systems-project",
         "sops-nix": "sops-nix",
-        "srvos": "srvos",
         "systems": "systems",
         "ta-schedule": "ta-schedule",
         "treefmt-nix": "treefmt-nix",
@@ -974,26 +973,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "srvos": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798169884,
-        "narHash": "sha256-GVPBVf1W/HwaICYmiPqXqTSns9tFxEB5FKj8tI9dzRQ=",
-        "owner": "nix-community",
-        "repo": "srvos",
-        "rev": "09c824a3f9fa15ba4c6a9cfd6a7242cdc8e50a69",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "srvos",
         "type": "github"
       }
     },

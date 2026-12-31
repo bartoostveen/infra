@@ -1,8 +1,8 @@
-{ inputs, ... }:
+{ ... }:
 
 {
   imports = [
-    inputs.srvos.nixosModules.mixins-telegraf
+    ../../telegraf.nix
   ];
 
   services.prometheus.exporters = {

@@ -1,18 +1,30 @@
 {
   lib,
-  inputs,
   ...
 }:
 
 let
-  inherit (lib) flatten reverseList mkDefault;
+  inherit (builtins)
+    # keep-sorted start
+    concatStringsSep
+    split
+    # keep-sorted end
+    ;
 
-  reverseString =
-    string: builtins.concatStringsSep "" (flatten (reverseList (builtins.split "" string)));
+  inherit (lib)
+    # keep-sorted start
+    flatten
+    mkDefault
+    reverseList
+    # keep-sorted end
+    ;
+
+  reverseString = string: concatStringsSep "" (flatten (reverseList (split "" string)));
 in
 {
-  imports = [
-    inputs.srvos.nixosModules.mixins-nginx
+  networking.firewall.allowedTCPPorts = [
+    443
+    80
   ];
 
   security.acme.acceptTerms = true;
@@ -37,6 +49,7 @@ in
     ];
 
     commonHttpConfig = ''
+      access_log syslog:server=unix:/dev/log;
       log_format main '$remote_addr - $remote_user [$time_local] '
                       '"$request" $status $body_bytes_sent '
                       '"$http_referer" "$http_user_agent" "$http_x_forwarded_for"';
