@@ -61,6 +61,7 @@ in
       machineFreeFn = "DynamicWithMaxJobLimit";
       stepSortFn = "WithCriticalPath";
       tokenPaths = map (machine: config.sops.secrets."${machine}-queue-runner-token".path) machines;
+      useSubstitutes = true;
     };
   };
 
