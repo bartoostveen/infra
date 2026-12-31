@@ -41,6 +41,8 @@ in
     authorizationFile = config.sops.secrets.queue-runner-token.path;
     settings = {
       inherit maxJobs;
+      # do not advertise binfmt-emulated platforms from Nix extra-platforms
+      systems = [ config.nixpkgs.hostPlatform.system ];
       supportedFeatures = config.nix.settings.system-features;
       useSubstitutes = true;
     };
