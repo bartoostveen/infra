@@ -35,7 +35,7 @@ in
     enable = true;
     queueRunnerAddr =
       if (cfg.enable or false) then
-        "http://${cfg.grpc.addr}:${toString cfg.grpc.port}"
+        "http://${cfg.grpc.address}:${toString cfg.grpc.port}"
       else
         "https://queue.hydra.bartoostveen.nl";
     authorizationFile = config.sops.secrets.queue-runner-token.path;
