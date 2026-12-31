@@ -18,19 +18,25 @@ let
   inherit (lib)
     mkBefore
     mkForce
+    mkIf
     trim
     ;
 
-  harmoniaPort = 5001;
+  harmoniaPort = 48719;
   harmoniaPublicKey = trim (readFile /${flakeRoot}/secrets/harmonia/signing-key.pub);
   harmoniaUpstreamExclude = [ "bart-laptop-new" ];
-
   harmoniaHosts = filter (
     name: !(elem name harmoniaUpstreamExclude) && inputs.self.nixosConfigurations ? ${name}
   ) (attrNames wireguard.nodes);
 
-  ncroPort = 8080;
+  ncroPort = 48720;
   ncroLocalListen = "127.0.0.1:${toString ncroPort}";
+
+  meshEnabled = !(elem config.networking.hostName harmoniaUpstreamExclude);
+  meshPort = 48721;
+  meshPublicKeyOf = name: trim (readFile /${flakeRoot}/secrets/ncro/mesh-key.${name}.public);
+  meshPeers = filter (name: name != config.networking.hostName) harmoniaHosts;
+  meshPrivateKey = "/run/credentials/ncro.service/mesh-key";
 in
 {
   imports = [
@@ -42,6 +48,12 @@ in
     format = "binary";
     sopsFile = /${flakeRoot}/secrets/harmonia/signing-key.secret;
     restartUnits = [ "harmonia.service" ];
+  };
+
+  sops.secrets.ncro-mesh-key = mkIf meshEnabled {
+    format = "binary";
+    sopsFile = /${flakeRoot}/secrets/ncro/mesh-key.${config.networking.hostName}.secret;
+    restartUnits = [ "ncro.service" ];
   };
 
   services.harmonia.cache = {
@@ -56,6 +68,20 @@ in
 
     settings = {
       server.listen = ncroLocalListen;
+
+      mesh = {
+        enabled = meshEnabled;
+        bind_addr = "${wireguard.primaryIpOf config.networking.hostName}:${toString meshPort}";
+        private_key = meshPrivateKey;
+        peers =
+          if meshEnabled then
+            map (name: {
+              addr = "${wireguard.primaryIpOf name}:${toString meshPort}";
+              public_key = meshPublicKeyOf name;
+            }) meshPeers
+          else
+            [ ];
+      };
 
       upstreams = [
         {
@@ -78,6 +104,10 @@ in
       }) harmoniaHosts;
     };
   };
+
+  systemd.services.ncro.serviceConfig.LoadCredential = mkIf meshEnabled [
+    "mesh-key:${config.sops.secrets.ncro-mesh-key.path}"
+  ];
 
   systemd.sockets.harmonia.socketConfig.FreeBind = true;
 
