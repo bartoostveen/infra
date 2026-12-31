@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  pkgs,
   wireguard,
   flakeRoot,
   ...
@@ -9,17 +10,23 @@
 
 let
   inherit (builtins)
+    # keep-sorted start
     attrNames
     elem
     filter
     readFile
+    # keep-sorted end
     ;
 
   inherit (lib)
+    # keep-sorted start
+    getExe'
     mkBefore
     mkForce
     mkIf
+    optionalAttrs
     trim
+    # keep-sorted end
     ;
 
   harmoniaPort = 48719;
@@ -37,6 +44,23 @@ let
   meshPublicKeyOf = name: trim (readFile /${flakeRoot}/secrets/ncro/mesh-key.${name}.public);
   meshPeers = filter (name: name != config.networking.hostName) harmoniaHosts;
   meshPrivateKey = "/run/credentials/ncro.service/mesh-key";
+
+  # https://github.com/manic-systems/ncro#mesh-mode
+  # The ncro service reads its key from LoadCredential, the post-build-hook (that runs as root) reads the decrypted SOPS secret directly instead
+  ncroAnnounceConfig = (pkgs.formats.toml { }).generate "ncro-announce.toml" (
+    config.services.ncro.settings
+    // {
+      mesh = config.services.ncro.settings.mesh // {
+        private_key = config.sops.secrets.ncro-mesh-key.path;
+      };
+    }
+  );
+
+  ncroPostBuildHook = pkgs.writeShellScript "ncro-post-build-hook" ''
+    set -f
+    # shellcheck disable=SC2086
+    ${getExe' config.services.ncro.package "ncro"} --config ${ncroAnnounceConfig} --announce-built $OUT_PATHS || true
+  '';
 in
 {
   imports = [
@@ -122,6 +146,9 @@ in
   nix.settings = {
     substituters = mkBefore [ "http://${ncroLocalListen}" ];
     trusted-public-keys = [ harmoniaPublicKey ];
+  }
+  // optionalAttrs meshEnabled {
+    post-build-hook = ncroPostBuildHook;
   };
 
   infra.extraScrapeConfigs.ncro.port = ncroPort;
