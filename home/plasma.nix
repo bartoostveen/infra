@@ -57,6 +57,7 @@
       "kwinrc"."Plugins"."wobblywindowsEnabled" = true;
       "kwinrc"."TabBox"."DesktopMode" = 0;
       "kwinrc"."Tiling"."padding" = 4;
+      "kwinrc"."Windows"."FocusStealingPreventionLevel" = 0;
       "kwinrc"."Windows"."RollOverDesktops" = true;
       "kwinrc"."Xwayland"."Scale" = 1.5;
       "kwinrc"."org.kde.kdecoration2".ButtonsOnLeft = "MSF";
